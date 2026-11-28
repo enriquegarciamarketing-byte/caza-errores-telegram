@@ -236,6 +236,11 @@
    "t": 1795885741,
    "slot": "tarde",
    "topic": "Tu día a día"
+  },
+  {
+   "t": 1795910160,
+   "slot": "manana",
+   "topic": "El bot por dentro"
   }
  ]
 }
