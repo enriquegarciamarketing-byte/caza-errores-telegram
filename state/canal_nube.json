@@ -10412,6 +10412,22 @@
    "title": "Cafetera Espresso Russell Hobbs Heaton para Cápsulas y Café Molido",
    "manual": true,
    "brand": "russell hobbs"
+  },
+  {
+   "asin": "B0GVP7XY36",
+   "jl_id": "",
+   "price": 229.0,
+   "reference": 379.0,
+   "t": 1795969092,
+   "url": "https://www.amazon.es/dp/B0GVP7XY36?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 811,
+   "photo_message_id": null,
+   "slides": [],
+   "caption": "💥 <b>CHOLLO EN AMAZON</b>\n\n<b>Aspiradora sin Cable Dyson V8 Origin con 130 AW y hasta 40 min de Autonomía</b>\n\n💶 PRECIO: <b>229€</b>\n❌ (Antes: <s>379€</s>)\n🔥 ¡Te ahorras <b>150€</b>! (40 % dto.)\nℹ️ Gran Oferta Black Friday con cabezal antienredos\n\n🕒 Precio a las 17:17 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GVP7XY36?tag=cazachollos0c-21\">amazon.es/dp/B0GVP7XY36</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Aspiradora sin Cable Dyson V8 Origin con 130 AW y hasta 40 min de Autonomía",
+   "manual": true,
+   "brand": "dyson"
   }
  ],
  "seen": {
@@ -33402,7 +33418,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1794998212,
   1794998283,
   1795002508,
   1795068183,
@@ -33451,17 +33466,18 @@
   1795863380,
   1795864579,
   1795872130,
-  1795955008
+  1795955008,
+  1795969097
  ],
  "x_recent": [
-  "alguien",
   "no-dura",
   "bot-aviso",
   "pregunta",
   "black-friday",
   "cartera",
   "cabeza",
-  "rapido"
+  "rapido",
+  "filtro"
  ],
  "jl_paused_until": 1794513122.695286,
  "amazon_search_index": 183,
@@ -264313,7 +264329,7 @@
    "2026-11-26": 6,
    "2026-11-27": 11,
    "2026-11-28": 5,
-   "2026-11-29": 2
+   "2026-11-29": 3
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -264329,8 +264345,8 @@
    "2026-11-26": 5,
    "2026-11-27": 11,
    "2026-11-28": 4,
-   "2026-11-29": 2
+   "2026-11-29": 3
   },
-  "last_deal": 1795955003
+  "last_deal": 1795969092
  }
 }
