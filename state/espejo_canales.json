@@ -3,7 +3,7 @@
   "erroresychollos": 125,
   "erroresycholloswarehouse": 35,
   "ErroresRutaYChollos": 293,
-  "erroresychollosropa": 143,
+  "erroresychollosropa": 144,
   "erroresychollosbasicos": 167
  },
  "publicados": [
@@ -954,6 +954,12 @@
    "origen": "https://t.me/erroresychollosropa/144",
    "message_id": 560,
    "t": 1795947064
+  },
+  {
+   "asin": "B07QL8WW2G",
+   "origen": "https://t.me/erroresychollosbasicos/168",
+   "message_id": 564,
+   "t": 1795954845
   }
  ],
  "sin_vista": [],
