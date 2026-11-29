@@ -1,6 +1,6 @@
 """Etiqueta de sección de cada post del premium (23/11/2026, Enrique): debajo de #ErrorDePrecio / #Chollo,
 un #Moda, #Reacondicionado, #Tecnología… para que la gente sepa de un vistazo qué es.
-Se decide por el tipo de canal (warehouse → #Reacondicionado) y por las palabras del título (primero el arranque,
+Se decide por el tipo de canal (ropa → #Moda) y por las palabras del título (primero el arranque,
 que dice qué es el producto; si no, el título entero)."""
 from __future__ import annotations
 
@@ -13,14 +13,20 @@ SECCIONES = [
                "desde 6 meses", "desde 4 meses", "infantil", "silla de coche"]),
     ("#Gaming", ["ps5", "ps4", "playstation", "xbox", "nintendo", "switch", "videojuego", "consola", "gaming",
                  "mando inalambrico", "steam deck"]),
-    ("#Tecnología", ["movil", "smartphone", "iphone", "samsung galaxy", "xiaomi redmi", "tablet", "ipad", "portatil",
-                     "ordenador", "monitor", "auriculares", "cascos", "airpods", "altavoz", "smartwatch", "reloj inteligente",
-                     "camara", "gopro", "insta360", "televisor", "smart tv", "tv", "ssd", "disco duro", "pendrive",
-                     "tarjeta microsd", "raton", "teclado", "router", "powerbank", "bateria externa", "cargador",
-                     "proyector", "kindle", "echo", "fire tv", "chromecast", "impresora", "dron", "drone"]),
-    ("#Hogar", ["aspirador", "aspiradora", "robot aspirador", "fregasuelos", "cafetera", "freidora", "microondas",
-                "lavadora", "secadora", "lavavajillas", "nevera", "frigorifico", "horno", "batidora", "robot de cocina",
-                "sofa", "colchon", "almohada", "edredon", "sabanas", "toalla", "sarten", "olla", "bateria de cocina",
+    ("#Móviles", ["movil", "smartphone", "iphone", "samsung galaxy", "xiaomi redmi", "redmi note", "pixel",
+                  "funda movil", "protector de pantalla"]),
+    ("#ImagenYSonido", ["auriculares", "cascos", "airpods", "altavoz", "barra de sonido", "televisor", "smart tv", "tv",
+                        "proyector", "camara", "gopro", "insta360", "dron", "drone", "fire tv", "chromecast", "echo"]),
+    ("#Informática", ["tablet", "ipad", "portatil", "ordenador", "monitor", "ssd", "disco duro", "my book", "nas",
+                      "pendrive", "tarjeta microsd", "raton", "teclado", "router", "impresora", "kindle",
+                      "smartwatch", "reloj inteligente", "powerbank", "bateria externa", "cargador", "hub usb"]),
+    ("#Cocina", ["cafetera", "freidora", "microondas", "horno", "batidora", "robot de cocina", "sarten", "olla",
+                 "bateria de cocina", "tostadora", "hervidor", "exprimidor", "cuchillo", "cuchillos", "termomix",
+                 "thermomix", "envasadora", "panificadora", "airfryer", "air fryer", "platos", "vajilla",
+                 "vasos", "cubiertos", "copas", "tupper", "taper"]),
+    ("#Hogar", ["aspirador", "aspiradora", "robot aspirador", "fregasuelos",
+                "lavadora", "secadora", "lavavajillas", "nevera", "frigorifico",
+                "sofa", "colchon", "almohada", "edredon", "sabanas", "toalla",
                 "lampara", "silla", "mesa", "estanteria", "purificador", "ventilador", "calefactor", "radiador",
                 "deshumidificador", "humidificador", "plancha de vapor", "vaporeta", "detergente", "suavizante",
                 "lavavajillas", "papel higienico", "bombilla", "taza", "mug", "termo", "botella termica"]),
@@ -38,12 +44,14 @@ SECCIONES = [
                     "brocas", "compresor", "hidrolimpiadora", "cortacesped"]),
     ("#Mascotas", ["perro", "perros", "gato", "gatos", "pienso", "arena para gatos", "mascota"]),
     ("#Motor", ["coche", "neumatico", "dashcam", "moto", "casco de moto", "aceite de motor"]),
-    ("#Alimentación", ["chocolate", "bombones", "cafe en grano", "cafe molido", "capsulas", "aceite de oliva", "aceite",
+    ("#Básicos", ["chocolate", "bombones", "cafe en grano", "cafe molido", "capsulas", "aceite de oliva", "aceite",
                        "cerveza", "vino", "galletas", "jerky", "snack", "patatas fritas", "leche", "refresco", "monster",
                        "red bull", "coca-cola", "agua mineral", "yogur", "cereales", "atun", "nestle", "colacao"]),
 ]
-POR_CANAL = {"warehouse": "#Reacondicionado", "ropa": "#Moda"}
-DEFECTO = {"basicos": "#DelDíaADía"}
+# 29/11/2026 (Enrique): la categoría sale del producto, no del canal. Solo el de ropa es siempre #Moda; el de
+# segunda mano (warehouse) lleva aparte el sello ♻️ #SegundaMano y la categoría según lo que sea.
+POR_CANAL = {"ropa": "#Moda"}
+DEFECTO = {"basicos": "#Básicos"}
 
 
 def _fold(text: str) -> str:

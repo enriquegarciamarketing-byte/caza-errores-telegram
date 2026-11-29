@@ -19,6 +19,10 @@ on:
         default: seco
         type: choice
         options: [seco, canal, privado]
+      max:
+        description: "Como mucho N posts (0 = todos; útil para pruebas al privado)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -34,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -52,7 +56,7 @@ jobs:
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
         run: |
-          ARGS=(--repasar "${{ inputs.canal }}" --dias "${{ inputs.dias }}")
+          ARGS=(--repasar "${{ inputs.canal }}" --dias "${{ inputs.dias }}" --max "${{ inputs.max || '0' }}")
           if [ "${{ inputs.modo }}" = "seco" ]; then ARGS+=(--seco); fi
           if [ "${{ inputs.modo }}" = "privado" ]; then ARGS+=(--privado); fi
           python -u espejo_canales.py "${ARGS[@]}"

@@ -271,35 +271,40 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
     return {"precio": precio, "beneficio": beneficio, "roi": round(beneficio / current * 100), "fuente": fuente}
 
 
+REVENTA_MIN_EUR = 15   # 29/11/2026 (Enrique): sello 🔄 #Reventa solo desde +15€ por unidad…
+REVENTA_MIN_ROI = 20   # …y ROI +20%; por debajo la línea 📈 sigue saliendo, pero sin sello
+
+
 def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None) -> str:
-    """Copy pensado para el móvil (23/11/2026): líneas cortas, el precio solo una vez y el ahorro en euros.
-    El botón «Comprar en Amazon» y el de WhatsApp van debajo (botones_premium.py)."""
+    """Copy pensado para el móvil (23/11/2026; reajustado el 29/11/2026):
+    1.ª línea: tipo de oferta + categoría del producto + -% («💎 #Chollo #Informática -41%»).
+    2.ª línea, solo si aplica: sellos 🔄 #Reventa (si da dinero de verdad) y ♻️ #SegundaMano · estado (warehouse).
+    Luego el título limpio, el bloque de precios y el enlace. Los botones van debajo (botones_premium.py)."""
     current, reference = live["price"], live.get("reference")
     pct = round((reference - current) / reference * 100) if reference else None
     error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
-    cabecera = "❗️ #ErrorDePrecio" if error else "💎 #Chollo"
-    if pct:
-        cabecera += f" · -{pct}%"
-
     import secciones
     seccion = secciones.seccion(f"{nombre} {live.get('title') or ''}", tipo)
-    lines = [cabecera] + ([seccion] if seccion else []) + ["", titulo_corto(nombre), ""]
+    cabecera = " ".join(x for x in ("❗️ #ErrorDePrecio" if error else "💎 #Chollo", seccion,
+                                    f"-{pct}%" if pct else "") if x)
+    sellos = []
+    if venta and venta["beneficio"] >= REVENTA_MIN_EUR and venta["roi"] >= REVENTA_MIN_ROI:
+        sellos.append("🔄 #Reventa")
+    if tipo == "warehouse":
+        estado = (extra.get("estado") or "").replace("Reacondicionado - ", "").strip()
+        sellos.append("♻️ #SegundaMano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
+    lines = [cabecera] + ([" · ".join(sellos)] if sellos else []) + ["", titulo_corto(nombre), ""]
     lines.append(f"💸 {eur(current)}" + (f" {eur(reference)}" if reference else ""))
     if reference:
         frente = " frente al nuevo" if tipo == "warehouse" else ""
         lines.append(f"💰 Te ahorras {eur(reference - current)}{frente}")
-    if venta:  # 23/11/2026: reventa y ROI (REVENTA_CANALES)
+    if venta:  # 23/11/2026: reventa y ROI (REVENTA_CANALES), siempre en una sola línea
         texto = f"{nombre} {live.get('title') or ''}".lower()
         unidad = "por par" if re.search(r"zapatill|zapato|bota|sandalia|deportiva|sneaker", texto) else "por unidad"
-        precio = f"{venta['precio']:.0f}€"
-        lines.append(f"💶 Se revende por unos {precio}" if tipo == "warehouse"
-                     else f"♻️ En segunda mano ronda los {precio}")
-        lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI +{venta['roi']}%")
+        lines.append(f"📈 Se revende por unos {venta['precio']:.0f}€ · +{venta['beneficio']:.0f}€ {unidad}"
+                     f" (ROI +{venta['roi']}%)")
 
     detalles = []
-    if tipo == "warehouse":
-        estado = (extra.get("estado") or "").replace("Reacondicionado - ", "").strip()
-        detalles.append("♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
     if tipo == "ropa" and extra.get("talla"):
         detalles.append(f"👕 Talla {extra['talla']}")
     if extra.get("aviso"):
@@ -540,6 +545,7 @@ class Callado:
     def __init__(self, tg):
         self.tg = tg
         self.saltados = 0
+        self.enviados = 0
 
     def call(self, method, params=None):
         if method == "sendMessage":
@@ -548,11 +554,12 @@ class Callado:
         return self.tg.call(method, params)
 
     def send_photo(self, *args, **kwargs):
+        self.enviados += 1
         return self.tg.send_photo(*args, **kwargs)
 
 
 def repasar(canal: str, dias: float, api, tg, state: dict, privado_: bool, seco: bool,
-            lector: "LectorCuenta | None") -> int:
+            lector: "LectorCuenta | None", maximo: int = 0) -> int:
     """23/11/2026: publica en el premium lo que un canal ya tenía y siga en stock (sin avisos de agotados)."""
     tipo = CANALES.get(canal, "general")
     posts = lector.leer(canal, limite=200) if lector else leer_canal(canal)
@@ -561,7 +568,9 @@ def repasar(canal: str, dias: float, api, tg, state: dict, privado_: bool, seco:
     log(f"Repaso {canal}: {len(posts)} posts de los últimos {dias:g} días")
     callado = Callado(tg)
     antes = len(state["publicados"])
-    for post in posts:
+    for post in reversed(posts) if maximo else posts:  # en pruebas, de lo más reciente hacia atrás
+        if maximo and callado.enviados >= maximo:
+            break
         try:
             procesar(post, tipo, api, callado, state, privado_, seco)
         except Exception as exc:
@@ -580,6 +589,7 @@ def main() -> int:
     parser.add_argument("--seco", action="store_true", help="Solo leer y decir qué publicaría")
     parser.add_argument("--repasar", help="Canal cuyos posts ya publicados repasar (publica lo que siga en stock)")
     parser.add_argument("--dias", type=float, default=30, help="Con --repasar: posts de los últimos N días")
+    parser.add_argument("--max", type=int, default=0, help="Con --repasar: como mucho N posts (pruebas)")
     args = parser.parse_args()
 
     from scanner import Telegram
@@ -599,7 +609,7 @@ def main() -> int:
     if lector is None:
         state["por_cuenta"] = []
     if args.repasar:
-        return repasar(args.repasar, args.dias, api, tg, state, args.privado, args.seco, lector)
+        return repasar(args.repasar, args.dias, api, tg, state, args.privado, args.seco, lector, args.max)
     fin = time.time() + args.minutos * 60
     log(f"Vigía en marcha {args.minutos:.0f} min sobre {', '.join(CANALES)}")
     while time.time() < fin:
