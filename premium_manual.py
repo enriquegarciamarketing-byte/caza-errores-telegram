@@ -7,6 +7,7 @@ Lo lanza el workflow «Post manual premium @caza_errores» con un JSON:
 
 Opcionales para el tweet de X que le llega a tu privado tras publicar: "x_titulo" (p. ej. «ASPIRADORA SIN CABLE
 VACTECHPRO») y "x_seccion" (p. ej. «#Hogar»); si no vienen, salen del título del copy.
+Solo el tweet, sin publicar: {"solo_x": true, "link": …, "reference": …, "current": …, "x_titulo": …}.
 
 - reference / current: precio recomendado y precio actual de la ficha de Amazon (solo datos de Amazon).
 - when: fecha y hora a la que se leyó el precio (sale en la tarjeta).
@@ -338,6 +339,12 @@ def main() -> int:
         return sold_out(int(spec["agotado"]), token)
     if spec.get("editar"):
         return editar(spec, token)
+    if spec.get("solo_x"):  # solo el GIF + copy de X a tu privado (sin publicar nada en el canal)
+        import aviso_x
+        aviso_x.avisar(token, spec.get("x_titulo") or titulo_copy(spec.get("copy") or ""), float(spec["current"]),
+                       float(spec["reference"]) if spec.get("reference") else None, spec["link"],
+                       spec.get("ref_label", "recomendado"), spec.get("x_seccion"), spec.get("asin") or "")
+        return 0
     return publish(spec, args.privado, token)
 
 
