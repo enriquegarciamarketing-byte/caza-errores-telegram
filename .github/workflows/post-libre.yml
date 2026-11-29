@@ -1,0 +1,32 @@
+name: Post libre (imagen + texto)
+
+on:
+  workflow_dispatch:
+    inputs:
+      datos:
+        description: "JSON: destino (free|privado), imagen, texto, botones, whatsapp, como_archivo (ver post_libre.py)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Publicar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DATOS: ${{ inputs.datos }}
+        run: python -u post_libre.py "$DATOS"

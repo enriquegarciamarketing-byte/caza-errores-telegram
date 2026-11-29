@@ -148,7 +148,7 @@ def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
     parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8")
              for k, v in fields.items()]
     parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{animacion.name}\"\r\n"
-                 "Content-Type: image/gif\r\n\r\n".encode("utf-8") + animacion.read_bytes() + b"\r\n")
+                 f"Content-Type: {'image/gif' if animacion.suffix == '.gif' else 'image/jpeg'}\r\n\r\n".encode("utf-8") + animacion.read_bytes() + b"\r\n")
     parts.append(f"--{boundary}--\r\n".encode("ascii"))
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendDocument", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
