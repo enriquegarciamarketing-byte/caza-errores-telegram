@@ -1357,8 +1357,9 @@ def x_worthy(deal: dict, rules: dict, state: dict, now: datetime) -> str:
 
 def send_x_draft(tg, state: dict, rules: dict, deal: dict, url: str, log=print, test: bool = False,
                  manual: bool = False) -> None:
-    """Te manda por privado el texto listo para pegar en X. La vista previa del enlace es la misma
-    tarjeta que pondrá X al publicarlo. Nunca va al canal."""
+    """Te manda por privado el post listo para X. Nunca va al canal.
+    29/11/2026 (Enrique): con precio, en el mismo formato que los de Caza Errores (GIF de precio con el marco de
+    Caza Chollos y copy «💎 #CHOLLO… POR MENOS DE X€ 🚨 / Amazon la baja de… ➡️… / 🛒 enlace»)."""
     if rules.get("x_drafts") is False:
         return
     if not manual:
@@ -1369,45 +1370,93 @@ def send_x_draft(tg, state: dict, rules: dict, deal: dict, url: str, log=print, 
     admin = admin_chat_id(state, rules, tg, log)
     if not admin:
         return
-    head = "🧪 PRUEBA · " if test else ""
-    text = (f"{head}🐦 <b>Para X</b> · mantén pulsado el texto para copiarlo y activa la bandera «Paid partnership» antes de publicar\n\n"
-            f"<pre>{html.escape(x_text(deal, url, rules, state))}</pre>")
     try:
-        tg.call("sendMessage", {"chat_id": admin, "text": text, "parse_mode": "HTML",
-                                "link_preview_options": {"url": url, "prefer_large_media": True}})
-        if not test:
+        if deal.get("price"):
+            sent = send_x_errores(tg, admin, deal.get("title") or "", float(deal["price"]),
+                                  float(deal["reference"]) if deal.get("reference") else None, url,
+                                  deal.get("asin") or "", log, test=test)
+        else:
+            head = "🧪 PRUEBA · " if test else ""
+            text = (f"{head}🐦 <b>Para X</b> · mantén pulsado el texto para copiarlo y activa la bandera «Paid partnership» antes de publicar\n\n"
+                    f"<pre>{html.escape(x_text(deal, url, rules, state))}</pre>")
+            tg.call("sendMessage", {"chat_id": admin, "text": text, "parse_mode": "HTML",
+                                    "link_preview_options": {"url": url, "prefer_large_media": True}})
+            sent = True
+        if sent and not test:
             state.setdefault("x_drafts", []).append(int(time.time()))
             state["x_drafts"] = state["x_drafts"][-50:]
     except Exception as exc:  # el post del canal ya ha salido; esto nunca debe tumbar la pasada
         log(f"  No he podido mandarte el texto de X ({exc})")
 
 
-def x_auto_text(link: str, rules: dict, log=print) -> tuple[str, str]:
-    """Post de X en estilo alerta a partir de un enlace o ASIN de Amazon, con precio y PVP de la API oficial.
-    Devuelve (texto, enlace con el tag de X) o ("", motivo) si no se puede montar."""
+def _bot_token(tg) -> str:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token and getattr(tg, "base", ""):
+        token = tg.base.rstrip("/").rsplit("/bot", 1)[-1]
+    return token
+
+
+def send_x_errores(tg, admin, title: str, price: float, reference: float | None, url: str, asin: str = "",
+                   log=print, test: bool = False) -> bool:
+    """Post de X de @cazachollos_com en el formato de Caza Errores: GIF + copy (aviso_x.py, marco Caza Chollos).
+    Si el GIF no sale, te llega al menos el copy en texto con la vista previa del enlace."""
+    import aviso_x
+    import secciones
+    token = _bot_token(tg)
+    if token and not test and aviso_x.avisar(token, title, price, reference, url, nombre=asin, canal="cazachollos",
+                                             chat=admin):
+        return True
+    enlace = aviso_x.enlace_con_tag(url, asin)
+    texto = aviso_x.copy_x(aviso_x.titulo_x(title), price, reference, enlace, secciones.seccion(title))
+    tg.call("sendMessage", {"chat_id": admin, "text": ("🧪 PRUEBA\n\n" if test else "") + texto,
+                            "link_preview_options": {"url": enlace, "prefer_large_media": True}})
+    log(f"Copy de X (formato Caza Errores, sin GIF) enviado a tu chat: {enlace}")
+    return True
+
+
+def x_auto_data(link: str, rules: dict, log=print, price: float | None = None, reference: float | None = None,
+                title: str = "") -> tuple[dict | None, str]:
+    """Datos del post de X a partir de un enlace o ASIN de Amazon: precio y PVP de la API oficial, salvo que
+    vengan dados (price / reference / title, p. ej. leídos de la ficha). Devuelve (datos, "") o (None, motivo)."""
     from affiliate import extract_asin
     from premium_vigilar import resolve_asin
-    from x_post import build_alert_post
     link = (link or "").strip()
     asin = link.upper() if re.fullmatch(r"[A-Za-z0-9]{10}", link) else (extract_asin(link) or resolve_asin(link))
     if not asin:
-        return "", f"no saco el ASIN de {link}"
+        return None, f"no saco el ASIN de {link}"
+    tag = rules.get("x_affiliate_tag") or rules.get("tag") or ""
+    url = f"https://www.amazon.es/dp/{asin}" + (f"?tag={tag}" if tag else "")
+    if price and title:
+        return {"asin": asin, "url": url, "title": title, "price": float(price),
+                "reference": float(reference) if reference else None}, ""
     api = API or CreatorsAPI.from_env(rules.get("tag") or "")
     if api is None:
-        return "", "faltan los secretos de la API de Amazon"
+        return None, "faltan los secretos de la API de Amazon"
     try:
         live = api.get_item(asin)
     except ApiError as exc:
-        return "", f"la API de Amazon no responde ({str(exc)[:80]})"
-    if not live or live.get("price") is None:
-        return "", f"Amazon no da precio para {asin}"
+        return None, f"la API de Amazon no responde ({str(exc)[:80]})"
+    if not live or (live.get("price") is None and not price):
+        return None, f"Amazon no da precio para {asin}"
     if not live.get("in_stock"):
         log(f"Ojo: Amazon da {asin} como {live.get('availability') or 'sin stock'}")
-    tag = rules.get("x_affiliate_tag") or rules.get("tag") or ""
-    url = f"https://www.amazon.es/dp/{asin}" + (f"?tag={tag}" if tag else "")
-    log(f"API Amazon: {asin} a {euro(live['price'])}, referencia {live.get('saving_basis')} "
+    log(f"API Amazon: {asin} a {live.get('price')}, referencia {live.get('saving_basis')} "
         f"({live.get('saving_basis_type') or 'sin tipo'})")
-    return build_alert_post(live.get("title") or "", url, float(live["price"]), live.get("saving_basis")), url
+    return {"asin": asin, "url": url, "title": title or live.get("title") or "",
+            "price": float(price or live["price"]),
+            "reference": float(reference) if reference else live.get("saving_basis")}, ""
+
+
+def x_auto_text(link: str, rules: dict, log=print) -> tuple[str, str]:
+    """Copy de X (formato Caza Errores) a partir de un enlace o ASIN. Devuelve (texto, enlace) o ("", motivo)."""
+    import aviso_x
+    import secciones
+    data, why = x_auto_data(link, rules, log)
+    if not data:
+        return "", why
+    enlace = aviso_x.enlace_con_tag(data["url"], data["asin"])
+    return aviso_x.copy_x(aviso_x.titulo_x(data["title"]), data["price"], data["reference"], enlace,
+                          secciones.seccion(data["title"])), enlace
 
 
 def send_x_text(tg, cfg: dict, state: dict, text: str, url: str = "", log=print) -> int:
@@ -1416,9 +1465,8 @@ def send_x_text(tg, cfg: dict, state: dict, text: str, url: str = "", log=print)
     if not admin:
         log("No encuentro tu chat privado con el bot: escríbele algo y vuelve a lanzarlo")
         return 1
-    body = (f"🐦 <b>Para X</b> · mantén pulsado el texto para copiarlo y activa la bandera «Paid partnership» antes de publicar\n\n"
-            f"<pre>{html.escape(text.strip())}</pre>")
-    payload = {"chat_id": admin, "text": body, "parse_mode": "HTML"}
+    # 29/11/2026: tal cual, como el copy de Caza Errores (sin cabecera), para copiarlo de una
+    payload = {"chat_id": admin, "text": text.strip()}
     if url:
         payload["link_preview_options"] = {"url": url, "prefer_large_media": True}
     message = tg.call("sendMessage", payload)
@@ -2838,8 +2886,11 @@ def main() -> int:
     parser.add_argument("--manual", default="", help="Post hecho a mano (JSON con asin, title, price, reference…)")
     parser.add_argument("--x-texto", default="", help="Solo te manda por privado este texto listo para X")
     parser.add_argument("--x-url", default="", help="Enlace para la vista previa del texto de X")
-    parser.add_argument("--x-auto", default="", help="Enlace o ASIN de Amazon: monta el post de X (estilo alerta) "
-                                                     "con el precio de la API y te lo manda por privado")
+    parser.add_argument("--x-auto", default="", help="Enlace o ASIN de Amazon: monta el post de X (formato Caza "
+                                                     "Errores: GIF + copy) y te lo manda por privado")
+    parser.add_argument("--x-precio", type=float, default=0, help="Precio de la ficha (si no, el de la API)")
+    parser.add_argument("--x-antes", type=float, default=0, help="Precio de referencia (si no, el PVP de la API)")
+    parser.add_argument("--x-titulo", default="", help="Nombre del producto para el titular de X")
     parser.add_argument("--whatsapp-ultimo", action="store_true",
                         help="Prueba: manda al canal de WhatsApp el último chollo de Telegram que sigue activo")
     parser.add_argument("--merge-state", default="", help="Junta la memoria local con la de este fichero y sale")
@@ -2869,13 +2920,26 @@ def main() -> int:
     if args.x_texto:
         code = send_x_text(tg, cfg, state, args.x_texto, args.x_url)
     elif args.x_auto:
-        text, url = x_auto_text(args.x_auto, rules_from(cfg))
-        if not text:
-            print(f"No he podido montar el post de X: {url}", file=sys.stderr)
+        rules = rules_from(cfg)
+        data, why = x_auto_data(args.x_auto, rules, price=args.x_precio or None, reference=args.x_antes or None,
+                                title=args.x_titulo)
+        if not data:
+            print(f"No he podido montar el post de X: {why}", file=sys.stderr)
             code = 1
+        elif args.dry_run:
+            import aviso_x
+            import secciones
+            print(aviso_x.copy_x(aviso_x.titulo_x(data["title"]), data["price"], data["reference"],
+                                 aviso_x.enlace_con_tag(data["url"], data["asin"]), secciones.seccion(data["title"])))
+            code = 0
         else:
-            print(text)
-            code = 0 if args.dry_run else send_x_text(tg, cfg, state, text, url)
+            admin = admin_chat_id(state, rules, tg)
+            if not admin:
+                print("No encuentro tu chat privado con el bot: escríbele algo y vuelve a lanzarlo")
+                code = 1
+            else:
+                send_x_errores(tg, admin, data["title"], data["price"], data["reference"], data["url"], data["asin"])
+                code = 0
     elif args.manual:
         code = run_manual(args, cfg, state, now, tg=tg)
     elif args.whatsapp_ultimo:

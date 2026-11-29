@@ -1,5 +1,7 @@
 """Tweet para X de cada post de @caza_errores (29/11/2026, Enrique): cada vez que sale algo en el premium, le llega
 a su chat privado con el bot el GIF de la etiqueta de precio y el copy de X, para subir él el tweet a mano.
+Desde el 29/11/2026 los posts de X de @cazachollos_com usan este mismo formato (canal="cazachollos": marco de
+Caza Chollos con t.me/cazachollos_com).
 
 Formato del copy (el que aprobó):
 
@@ -103,13 +105,21 @@ def copy_x(titulo: str, current: float, reference: float | None, link: str, secc
     return f"{cabecera}{_hashtag(seccion)}{dto}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
 
 
-def gif(current: float, reference: float | None, when: str, nombre: str) -> Path:
-    """GIF de venta propio (gif_x.py) dentro del marco de Caza Errores, guardado con la paleta limpia."""
+# 29/11/2026 (Enrique): los posts de X de Caza Chollos salen con el mismo formato que los de Caza Errores (mismo GIF
+# y mismo copy); solo cambia el marco, con la marca y el t.me de cada canal.
+MARCOS = {
+    "caza_errores": ("Caza Errores", "t.me/caza_errores"),
+    "cazachollos": ("Caza Chollos", "t.me/cazachollos_com"),
+}
+
+
+def gif(current: float, reference: float | None, when: str, nombre: str, canal: str = "caza_errores") -> Path:
+    """GIF de venta propio (gif_x.py) dentro del marco del canal, guardado con la paleta limpia."""
     import gif_precio
     import gif_x
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"{re.sub(r'[^A-Za-z0-9]', '', nombre) or 'precio'}_{round(current * 100)}e.gif"
-    gif_precio.save(con_marco(gif_x.frames(current, reference, when)), str(out))
+    out = OUT / f"{canal}_{re.sub(r'[^A-Za-z0-9]', '', nombre) or 'precio'}_{round(current * 100)}e.gif"
+    gif_precio.save(con_marco(gif_x.frames(current, reference, when), canal), str(out))
     return out
 
 
@@ -118,11 +128,12 @@ def gif(current: float, reference: float | None, when: str, nombre: str) -> Path
 HUECO = (1208, 570)
 
 
-def con_marco(frames: list) -> list:
+def con_marco(frames: list, canal: str = "caza_errores") -> list:
     import numpy as np
     from PIL import Image
     import marco_canal
-    plantilla = marco_canal.enmarcar(Image.new("RGB", HUECO, "white"), "Caza Errores", "t.me/caza_errores", "telegram")
+    plantilla = marco_canal.enmarcar(Image.new("RGB", HUECO, "white"), *MARCOS.get(canal, MARCOS["caza_errores"]),
+                                     "telegram")
     u = HUECO[0] / 1000
     x, y = round(marco_canal.BORDE * u), round((marco_canal.BORDE + marco_canal.AIRE) * u)
     base = np.array(plantilla)
@@ -166,30 +177,35 @@ def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
 
 
 def avisar(token: str, titulo: str, current: float, reference: float | None, link: str,
-           ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "", when: str = "") -> None:
-    """Manda a tu privado el GIF y el copy de X de un post recién publicado en @caza_errores. Nunca lanza error."""
+           ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "", when: str = "",
+           canal: str = "caza_errores", chat=None) -> bool:
+    """Manda a tu privado el GIF y el copy de X de un post recién publicado. Nunca lanza error: devuelve si salió.
+    canal: "caza_errores" (premium) o "cazachollos" (free), solo cambia el marco del GIF."""
     try:
         import privado
-        chat = privado.admin_id()
+        chat = chat or privado.admin_id()
         if not (token and chat):
             print("Tweet X: falta ADMIN_CHAT_ID o el token, no lo mando")
-            return
+            return False
         if seccion is None:
             import secciones
             seccion = secciones.seccion(titulo)
         enlace = enlace_con_tag(link, nombre)
         if f"tag={TAG}" not in enlace and not enlace.startswith("https://link.amazon"):
             print(f"Tweet X: el enlace {enlace} no lleva tu tag, no lo mando")
-            return
+            return False
         texto = copy_x(titulo_x(titulo), current, reference, enlace, seccion)
         if not when:
             from datetime import datetime
             from zoneinfo import ZoneInfo
             when = f"{datetime.now(ZoneInfo('Europe/Madrid')):%d/%m · %H:%M}"
-        res = enviar(token, chat, gif(current, reference, when, nombre), texto)
+        res = enviar(token, chat, gif(current, reference, when, nombre, canal), texto)
         tipo = "animación (Telegram lo pasó a MP4)" if "animation" in res else "archivo original"
         info = res.get("document") or {}
-        print(f"Tweet X enviado a tu privado como {tipo} · {info.get('file_name')} {info.get('mime_type')} "
+        print(f"Tweet X ({canal}) enviado a tu privado como {tipo} · {info.get('file_name')} {info.get('mime_type')} "
               f"{info.get('file_size')} B · enlace {enlace}")
+        print(texto)
+        return True
     except Exception as exc:  # noqa: BLE001 — el post del canal ya salió; esto es un extra
         print(f"Tweet X: no he podido mandarlo ({exc})")
+        return False

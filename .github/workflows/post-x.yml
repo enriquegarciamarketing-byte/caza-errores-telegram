@@ -9,7 +9,22 @@ on:
         type: string
         default: ""
       url:
-        description: "Enlace o ASIN de Amazon. Sin texto, el bot saca precio y PVP de la API y monta el post en estilo alerta"
+        description: "Enlace o ASIN de Amazon. Sin texto, el bot monta el post en formato Caza Errores (GIF + copy)"
+        required: false
+        type: string
+        default: ""
+      precio:
+        description: "Precio de la ficha (vacío = el de la API de Amazon)"
+        required: false
+        type: string
+        default: ""
+      antes:
+        description: "Precio de referencia, PVP o mínimo 30 días (vacío = el PVP de la API)"
+        required: false
+        type: string
+        default: ""
+      titulo:
+        description: "Nombre del producto para el titular (vacío = el de la API)"
         required: false
         type: string
         default: ""
@@ -37,11 +52,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TEXTO: ${{ inputs.texto }}
           URL: ${{ inputs.url }}
+          PRECIO: ${{ inputs.precio }}
+          ANTES: ${{ inputs.antes }}
+          TITULO: ${{ inputs.titulo }}
           AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}
           AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET || secrets.AMAZON_CREATORS_CLIENT_SECRET }}
         run: |
           if [ -n "$TEXTO" ]; then
             python -u canal_nube.py --x-texto "$TEXTO" --x-url "$URL"
           else
-            python -u canal_nube.py --x-auto "$URL"
+            python -u canal_nube.py --x-auto "$URL" --x-precio "${PRECIO:-0}" --x-antes "${ANTES:-0}" --x-titulo "$TITULO"
           fi

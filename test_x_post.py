@@ -265,3 +265,25 @@ class TagX(unittest.TestCase):
         text = cn.x_text(deal, "https://www.amazon.es/dp/B0TV?tag=cazadores_errores-21", rules)
         self.assertIn("tag=nuevo-21", text)
         self.assertNotIn("cazadores_errores-21", text)
+
+
+class FormatoCazaErroresEnChollos(unittest.TestCase):
+    """29/11/2026: los posts de X de @cazachollos_com salen con el formato de Caza Errores."""
+
+    def test_draft_con_precio_usa_copy_de_caza_errores(self):
+        tg = FakeTG()
+        deal = {"title": "Sudadera New Era NBA Oklahoma City Thunder", "asin": "B0D9FZS2YH", "price": 18.0,
+                "reference": 33.58}
+        cn.send_x_draft(tg, {"admin_chat_id": 42}, {"chat_id": "@cazachollos_com"}, deal,
+                        "https://www.amazon.es/dp/B0D9FZS2YH?tag=otro-21", log=lambda *_: None, manual=True)
+        text = tg.sent[0][1]["text"]
+        self.assertTrue(text.startswith("💎 #CHOLLO"))
+        self.assertIn("(-46%)", text.split("\n")[0])
+        self.assertIn("POR MENOS DE 19€ 🚨", text)
+        self.assertIn("Amazon la baja de 33,58€ ➡️ 18,00€", text)
+        self.assertIn("🛒 https://www.amazon.es/dp/B0D9FZS2YH?tag=cazachollos0c-21", text)
+        self.assertNotIn("otro-21", text)
+
+    def test_marco_de_caza_chollos(self):
+        import aviso_x
+        self.assertEqual(aviso_x.MARCOS["cazachollos"], ("Caza Chollos", "t.me/cazachollos_com"))
