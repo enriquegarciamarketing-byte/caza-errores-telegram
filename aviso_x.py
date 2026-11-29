@@ -184,7 +184,10 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
             from datetime import datetime
             from zoneinfo import ZoneInfo
             when = f"{datetime.now(ZoneInfo('Europe/Madrid')):%d/%m · %H:%M}"
-        enviar(token, chat, gif(current, reference, when, nombre), texto)
-        print(f"Tweet X enviado a tu privado · enlace {enlace}")
+        res = enviar(token, chat, gif(current, reference, when, nombre), texto)
+        tipo = "animación (Telegram lo pasó a MP4)" if "animation" in res else "archivo original"
+        info = res.get("document") or {}
+        print(f"Tweet X enviado a tu privado como {tipo} · {info.get('file_name')} {info.get('mime_type')} "
+              f"{info.get('file_size')} B · enlace {enlace}")
     except Exception as exc:  # noqa: BLE001 — el post del canal ya salió; esto es un extra
         print(f"Tweet X: no he podido mandarlo ({exc})")
