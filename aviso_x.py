@@ -64,6 +64,34 @@ def _hashtag(seccion: str | None) -> str:
     return " " + plano.upper()
 
 
+TAG = "cazachollos0c-21"
+
+
+def enlace_con_tag(link: str, asin: str = "", resolve=None) -> str:
+    """29/11/2026 (Enrique): el enlace del tweet SIEMPRE con su tag. El corto (link.amazon…) se deja solo si al
+    abrirlo lleva tag=cazachollos0c-21 y ningún otro tag; si no, o si no se puede comprobar, va el largo limpio
+    https://www.amazon.es/dp/ASIN?tag=cazachollos0c-21."""
+    import urllib.parse
+    import affiliate
+    link = (link or "").strip()
+    host = urllib.parse.urlparse(link).netloc.lower()
+    if not (affiliate.is_short_link(link) or "amazon." in host):
+        return link
+    final = link
+    if affiliate.is_short_link(link):
+        try:
+            final = (resolve or affiliate.resolve_redirects)(link)
+        except Exception:  # noqa: BLE001 — no se puede comprobar: mejor el largo con tu tag
+            final = ""
+    tags = urllib.parse.parse_qs(urllib.parse.urlsplit(final).query).get("tag", [])
+    if affiliate.is_short_link(link) and tags == [TAG]:
+        return link
+    asin = (affiliate.extract_asin(final) or asin or "").upper()
+    if not asin:
+        raise ValueError(f"no compruebo tu tag en {link}")
+    return f"https://www.amazon.es/dp/{asin}?tag={TAG}"
+
+
 def copy_x(titulo: str, current: float, reference: float | None, link: str, seccion: str | None = None) -> str:
     pct = round((reference - current) / reference * 100) if reference and reference > current else None
     cabecera = "❗️ #ERRORDEPRECIO" if pct and pct >= 70 else "💎 #CHOLLO"
@@ -122,8 +150,12 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
         if seccion is None:
             import secciones
             seccion = secciones.seccion(titulo)
-        texto = copy_x(titulo_x(titulo), current, reference, link, seccion)
+        enlace = enlace_con_tag(link, nombre)
+        if f"tag={TAG}" not in enlace and not enlace.startswith("https://link.amazon"):
+            print(f"Tweet X: el enlace {enlace} no lleva tu tag, no lo mando")
+            return
+        texto = copy_x(titulo_x(titulo), current, reference, enlace, seccion)
         enviar(token, chat, gif(current, reference, ref_label, nombre), texto)
-        print("Tweet X enviado a tu privado")
+        print(f"Tweet X enviado a tu privado · enlace {enlace}")
     except Exception as exc:  # noqa: BLE001 — el post del canal ya salió; esto es un extra
         print(f"Tweet X: no he podido mandarlo ({exc})")
