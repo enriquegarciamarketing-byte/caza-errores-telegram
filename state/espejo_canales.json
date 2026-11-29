@@ -2,8 +2,8 @@
  "ultimo": {
   "erroresychollos": 126,
   "erroresycholloswarehouse": 36,
-  "ErroresRutaYChollos": 296,
-  "erroresychollosropa": 148,
+  "ErroresRutaYChollos": 297,
+  "erroresychollosropa": 149,
   "erroresychollosbasicos": 173
  },
  "publicados": [
@@ -1032,6 +1032,12 @@
    "origen": "https://t.me/ErroresRutaYChollos/297",
    "message_id": 592,
    "t": 1795991209
+  },
+  {
+   "asin": "B0BZ949HW8",
+   "origen": "https://t.me/erroresychollosbasicos/174",
+   "message_id": 594,
+   "t": 1795995068
   }
  ],
  "sin_vista": [],
