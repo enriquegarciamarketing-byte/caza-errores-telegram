@@ -193,7 +193,12 @@ def build(spec):
         t = i / FPS
         if prod is None:
             fr = rb(t)
-            if spec.get("canvas", "x") == "x":   # 16:9 para que X no lo recorte en el móvil
+            if spec.get("canvas_wh"):            # tamaño fijo (p. ej. el hueco del marco de canal)
+                CW, CH = spec["canvas_wh"]
+                k = min(1.0, (CW - 80) / W0, (CH - 60) / H0)
+                if k < 1: fr = fr.resize((int(W0 * k), int(H0 * k)), Image.LANCZOS)
+                c = Image.new("RGB", (CW, CH), WHITE); c.paste(fr, ((CW - fr.width) // 2, (CH - fr.height) // 2)); fr = c
+            elif spec.get("canvas", "x") == "x":   # 16:9 para que X no lo recorte en el móvil
                 CW = max(1280, W0 + 120); CH = max(int(CW * 9 / 16), H0 + 120)
                 c = Image.new("RGB", (CW, CH), WHITE); c.paste(fr, ((CW - W0) // 2, (CH - H0) // 2)); fr = c
             frames.append(fr); continue
@@ -216,8 +221,19 @@ def save(frames, out):
     w, h = frames[0].size
     mosaico = Image.new("RGB", (w, h * len(muestras)))
     for i, f in enumerate(muestras): mosaico.paste(f, (0, h * i))
-    ref = mosaico.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
-    pal = [f.quantize(palette=ref, dither=Image.Dither.NONE) for f in frames]
+    # 224 colores de la imagen + 32 grises neutros (sin ellos los textos grises salían marrones junto al naranja)
+    ref = mosaico.quantize(colors=224, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
+    paleta = ref.getpalette()[:672]
+    paleta += [v for k in range(32) for v in (round(k * 255 / 31),) * 3]
+    i = 255  # el último gris es el blanco puro
+    ref = Image.new("P", (1, 1)); ref.putpalette(paleta)
+    import numpy as np
+
+    def _q(f):  # Pillow redondea el blanco a un gris cercano: el blanco exacto se fuerza al índice del blanco
+        q = f.quantize(palette=ref, dither=Image.Dither.NONE)
+        a = np.array(q); a[(np.array(f) == 255).all(axis=2)] = i
+        out = Image.fromarray(a, "P"); out.putpalette(paleta); return out
+    pal = [_q(f) for f in frames]
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=durs, loop=0, optimize=False, disposal=1)
     frames[-1].save(os.path.splitext(out)[0] + "_preview.png")
 

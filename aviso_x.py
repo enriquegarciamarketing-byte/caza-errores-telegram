@@ -26,7 +26,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output" / "aviso_x"
-ETIQUETAS = {"recomendado": "Precio recomendado: ", "normal": "Precio habitual: ", "nuevo": "Precio nuevo: "}
 
 
 def eur(v: float) -> str:
@@ -102,18 +101,44 @@ def copy_x(titulo: str, current: float, reference: float | None, link: str, secc
     return f"{cabecera}{_hashtag(seccion)}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
 
 
-def gif(current: float, reference: float | None, ref_label: str, nombre: str) -> Path:
+def gif(current: float, reference: float | None, when: str, nombre: str) -> Path:
+    """GIF de venta propio (gif_x.py) dentro del marco de Caza Errores, guardado con la paleta limpia."""
     import gif_precio
-    pct = round((reference - current) / reference * 100) if reference and reference > current else None
-    spec = {"layout": "inline", "price": round(current * 100)}
-    if pct:
-        spec.update(discount=pct, link="Historial de precios", link_on_line=True,
-                    lines=[{"disc": None, "label": ETIQUETAS.get(ref_label, ETIQUETAS["recomendado"]),
-                            "old": round(reference * 100)}])
+    import gif_x
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"{re.sub(r'[^A-Za-z0-9]', '', nombre) or 'precio'}_{spec['price']}e.gif"
-    gif_precio.save(gif_precio.build(spec), str(out))
+    out = OUT / f"{re.sub(r'[^A-Za-z0-9]', '', nombre) or 'precio'}_{round(current * 100)}e.gif"
+    gif_precio.save(con_marco(gif_x.frames(current, reference, when)), str(out))
     return out
+
+
+# 29/11/2026 (Enrique): el GIF con la marca de Caza Errores y su t.me para llevar tráfico al canal. Mismo marco
+# naranja con pestaña que las tarjetas; el hueco blanco está calculado para que el GIF final quede en 1280×720.
+HUECO = (1208, 570)
+
+
+def con_marco(frames: list) -> list:
+    import numpy as np
+    from PIL import Image
+    import marco_canal
+    plantilla = marco_canal.enmarcar(Image.new("RGB", HUECO, "white"), "Caza Errores", "t.me/caza_errores", "telegram")
+    u = HUECO[0] / 1000
+    x, y = round(marco_canal.BORDE * u), round((marco_canal.BORDE + marco_canal.AIRE) * u)
+    base = np.array(plantilla)
+    # costura clara donde la pestaña se une al marco (fila suelta más clara): se rellena con el naranja de encima
+    y0 = round(marco_canal.BORDE * u)
+    for fila in range(y0 - 3, y0 + 3):
+        clara = (base[fila].astype(int).sum(axis=1) - base[y0 - 4].astype(int).sum(axis=1)) > 12
+        naranja = (base[fila, :, 0] > 190) & (base[fila, :, 2] < 120)
+        base[fila][clara & naranja] = base[y0 - 4][clara & naranja]
+    blanco = (base == 255).all(axis=2)
+    blanco[:y] = False  # la franja de arriba es la del marco y la pestaña
+    salida = []
+    for f in frames:
+        lienzo = Image.new("RGB", plantilla.size, "white"); lienzo.paste(f, (x, y))
+        a = np.array(lienzo)
+        res = base.copy(); res[blanco] = a[blanco]
+        salida.append(Image.fromarray(res))
+    return salida
 
 
 def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
@@ -139,7 +164,7 @@ def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
 
 
 def avisar(token: str, titulo: str, current: float, reference: float | None, link: str,
-           ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "") -> None:
+           ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "", when: str = "") -> None:
     """Manda a tu privado el GIF y el copy de X de un post recién publicado en @caza_errores. Nunca lanza error."""
     try:
         import privado
@@ -155,7 +180,11 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
             print(f"Tweet X: el enlace {enlace} no lleva tu tag, no lo mando")
             return
         texto = copy_x(titulo_x(titulo), current, reference, enlace, seccion)
-        enviar(token, chat, gif(current, reference, ref_label, nombre), texto)
+        if not when:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            when = f"{datetime.now(ZoneInfo('Europe/Madrid')):%d/%m · %H:%M}"
+        enviar(token, chat, gif(current, reference, when, nombre), texto)
         print(f"Tweet X enviado a tu privado · enlace {enlace}")
     except Exception as exc:  # noqa: BLE001 — el post del canal ya salió; esto es un extra
         print(f"Tweet X: no he podido mandarlo ({exc})")

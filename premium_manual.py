@@ -233,7 +233,7 @@ def publish(spec: dict, private: bool, token: str) -> int:
         import aviso_x
         aviso_x.avisar(token, spec.get("x_titulo") or titulo_copy(spec["copy"]), current, reference,
                        enlace_original, spec.get("ref_label", "recomendado"), spec.get("x_seccion"),
-                       spec.get("asin") or "")
+                       spec.get("asin") or "", spec["when"])
     return 0
 
 
@@ -343,7 +343,8 @@ def main() -> int:
         import aviso_x
         aviso_x.avisar(token, spec.get("x_titulo") or titulo_copy(spec.get("copy") or ""), float(spec["current"]),
                        float(spec["reference"]) if spec.get("reference") else None, spec["link"],
-                       spec.get("ref_label", "recomendado"), spec.get("x_seccion"), spec.get("asin") or "")
+                       spec.get("ref_label", "recomendado"), spec.get("x_seccion"), spec.get("asin") or "",
+                       spec.get("when") or "")
         return 0
     return publish(spec, args.privado, token)
 
