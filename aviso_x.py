@@ -3,9 +3,9 @@ a su chat privado con el bot el GIF de la etiqueta de precio y el copy de X, par
 
 Formato del copy (el que aprobó):
 
-    💎 #CHOLLO #HOGAR
+    💎 #CHOLLO #HOGAR (-65%)
 
-    (-65%) ASPIRADORA SIN CABLE VACTECHPRO POR MENOS DE 70€ 🚨
+    ASPIRADORA SIN CABLE VACTECHPRO POR MENOS DE 70€ 🚨
 
     Amazon la baja de 199,00€ ➡️ 69,99€
 
@@ -95,10 +95,9 @@ def copy_x(titulo: str, current: float, reference: float | None, link: str, secc
     pct = round((reference - current) / reference * 100) if reference and reference > current else None
     cabecera = "❗️ #ERRORDEPRECIO" if pct and pct >= 70 else "💎 #CHOLLO"
     linea = f"{titulo} POR MENOS DE {umbral(current):,}€ 🚨".replace(",", ".")
-    if pct:
-        linea = f"(-{pct}%) {linea}"
+    dto = f" (-{pct}%)" if pct else ""  # 29/11/2026 (Enrique): el descuento siempre después de los hashtags
     precio = f"Amazon la baja de {eur(reference)} ➡️ {eur(current)}" if pct else f"Amazon la deja a {eur(current)}"
-    return f"{cabecera}{_hashtag(seccion)}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
+    return f"{cabecera}{_hashtag(seccion)}{dto}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
 
 
 def gif(current: float, reference: float | None, when: str, nombre: str) -> Path:
