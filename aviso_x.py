@@ -51,6 +51,9 @@ def titulo_x(titulo: str, limite: int = 48) -> str:
         if i >= 15:
             titulo = titulo[:i]
             break
+    # fuera las referencias de modelo tipo «Lv04d3178g» (letras y números mezclados, 7+): no venden y alargan
+    titulo = " ".join(w for w in titulo.split()
+                      if not (len(w) >= 7 and re.search(r"\d", w) and re.search(r"[A-Za-z]", w)))
     if len(titulo) > limite:
         titulo = titulo[:limite].rsplit(" ", 1)[0].rstrip(" ,;-–|(")
     return _mayus(titulo)
