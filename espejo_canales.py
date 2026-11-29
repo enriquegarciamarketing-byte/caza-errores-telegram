@@ -491,6 +491,9 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
                             "auto": origen})
     save_state(manual)
     subir_memoria(f"Vigía: {asin} publicado en el premium")
+    import aviso_x, secciones  # 29/11/2026: GIF + copy de X a tu privado para subir el tweet a mano
+    aviso_x.avisar(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), nombre, live["price"], live["reference"], link,
+                   ref_label, secciones.seccion(f"{nombre} {live.get('title') or ''}", tipo), asin)
 
 
 def vuelta(api, tg, state: dict, privado_: bool, seco: bool, lector: "LectorCuenta | None" = None) -> None:

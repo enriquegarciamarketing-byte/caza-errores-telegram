@@ -1,0 +1,128 @@
+"""Tweet para X de cada post de @caza_errores (29/11/2026, Enrique): cada vez que sale algo en el premium, le llega
+a su chat privado con el bot el GIF de la etiqueta de precio y el copy de X, para subir él el tweet a mano.
+
+Formato del copy (el que aprobó):
+
+    💎 #CHOLLO #HOGAR
+
+    (-65%) ASPIRADORA SIN CABLE VACTECHPRO POR MENOS DE 70€ 🚨
+
+    Amazon la baja de 199,00€ ➡️ 69,99€
+
+    🛒 https://link.amazon/…
+
+Con -70% o más la cabecera es ❗️ #ERRORDEPRECIO. Si falla, no toca el post del canal: solo se avisa en el log.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import unicodedata
+import urllib.error
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "output" / "aviso_x"
+ETIQUETAS = {"recomendado": "Precio recomendado: ", "normal": "Precio habitual: ", "nuevo": "Precio nuevo: "}
+
+
+def eur(v: float) -> str:
+    return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + "€"
+
+
+def umbral(precio: float) -> int:
+    """69,99 → 70; 1.579,99 → 1.600; 380,17 → 390: el número redondo justo por encima del precio."""
+    paso = 1 if precio < 20 else 5 if precio < 100 else 10 if precio < 500 else 50 if precio < 2000 else 100
+    tope = math.ceil(precio / paso) * paso
+    return int(tope + paso if tope <= precio else tope)
+
+
+def _mayus(texto: str) -> str:
+    return re.sub(r"\s+", " ", texto or "").strip().upper()
+
+
+def titulo_x(titulo: str, limite: int = 48) -> str:
+    """Nombre corto en mayúsculas: corta en el primer separador de la ficha y a palabra entera."""
+    titulo = re.sub(r"\s+", " ", titulo or "").strip()
+    for sep in (" | ", " - ", " – ", ", ", " (", ": "):
+        i = titulo.find(sep)
+        if i >= 15:
+            titulo = titulo[:i]
+            break
+    if len(titulo) > limite:
+        titulo = titulo[:limite].rsplit(" ", 1)[0].rstrip(" ,;-–|(")
+    return _mayus(titulo)
+
+
+def _hashtag(seccion: str | None) -> str:
+    if not seccion:
+        return ""
+    plano = "".join(c for c in unicodedata.normalize("NFKD", seccion) if not unicodedata.combining(c))
+    return " " + plano.upper()
+
+
+def copy_x(titulo: str, current: float, reference: float | None, link: str, seccion: str | None = None) -> str:
+    pct = round((reference - current) / reference * 100) if reference and reference > current else None
+    cabecera = "❗️ #ERRORDEPRECIO" if pct and pct >= 70 else "💎 #CHOLLO"
+    linea = f"{titulo} POR MENOS DE {umbral(current):,}€ 🚨".replace(",", ".")
+    if pct:
+        linea = f"(-{pct}%) {linea}"
+    precio = f"Amazon la baja de {eur(reference)} ➡️ {eur(current)}" if pct else f"Amazon la deja a {eur(current)}"
+    return f"{cabecera}{_hashtag(seccion)}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
+
+
+def gif(current: float, reference: float | None, ref_label: str, nombre: str) -> Path:
+    import gif_precio
+    pct = round((reference - current) / reference * 100) if reference and reference > current else None
+    spec = {"layout": "inline", "price": round(current * 100)}
+    if pct:
+        spec.update(discount=pct, link="Historial de precios", link_on_line=True,
+                    lines=[{"disc": None, "label": ETIQUETAS.get(ref_label, ETIQUETAS["recomendado"]),
+                            "old": round(reference * 100)}])
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / f"{re.sub(r'[^A-Za-z0-9]', '', nombre) or 'precio'}_{spec['price']}e.gif"
+    gif_precio.save(gif_precio.build(spec), str(out))
+    return out
+
+
+def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
+    """GIF con el copy de X debajo, en texto plano para copiarlo tal cual."""
+    boundary = "----avisox" + uuid.uuid4().hex
+    fields = {"chat_id": str(chat), "caption": texto}
+    parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8")
+             for k, v in fields.items()]
+    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"animation\"; filename=\"{animacion.name}\"\r\n"
+                 "Content-Type: image/gif\r\n\r\n".encode("utf-8") + animacion.read_bytes() + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode("ascii"))
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendAnimation", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        result = json.loads(exc.read().decode("utf-8") or "{}")
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram sendAnimation: {result.get('description')}")
+    return result["result"]
+
+
+def avisar(token: str, titulo: str, current: float, reference: float | None, link: str,
+           ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "") -> None:
+    """Manda a tu privado el GIF y el copy de X de un post recién publicado en @caza_errores. Nunca lanza error."""
+    try:
+        import privado
+        chat = privado.admin_id()
+        if not (token and chat):
+            print("Tweet X: falta ADMIN_CHAT_ID o el token, no lo mando")
+            return
+        if seccion is None:
+            import secciones
+            seccion = secciones.seccion(titulo)
+        texto = copy_x(titulo_x(titulo), current, reference, link, seccion)
+        enviar(token, chat, gif(current, reference, ref_label, nombre), texto)
+        print("Tweet X enviado a tu privado")
+    except Exception as exc:  # noqa: BLE001 — el post del canal ya salió; esto es un extra
+        print(f"Tweet X: no he podido mandarlo ({exc})")

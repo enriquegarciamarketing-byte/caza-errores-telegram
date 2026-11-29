@@ -5,6 +5,9 @@ Lo lanza el workflow «Post manual premium @caza_errores» con un JSON:
   {"link": "https://link.amazon/…", "asin": "B0…", "image": "https://m.media-amazon.com/images/I/….jpg",
    "reference": 84.99, "current": 35.50, "when": "17/11 · 13:24", "copy": "💎 #Chollo · -58 %\n\n…"}
 
+Opcionales para el tweet de X que le llega a tu privado tras publicar: "x_titulo" (p. ej. «ASPIRADORA SIN CABLE
+VACTECHPRO») y "x_seccion" (p. ej. «#Hogar»); si no vienen, salen del título del copy.
+
 - reference / current: precio recomendado y precio actual de la ficha de Amazon (solo datos de Amazon).
 - when: fecha y hora a la que se leyó el precio (sale en la tarjeta).
 - copy: el texto del post tal cual; en la línea 💸 el último precio sale tachado.
@@ -179,6 +182,7 @@ def publish(spec: dict, private: bool, token: str) -> int:
     if veto:  # 25/11/2026: nada de Funko en ningún canal
         print(f"No publico: producto vetado («{veto}»).", file=sys.stderr)
         return 2
+    enlace_original = spec["link"]
     try:
         spec = dict(spec, link=clean_link(spec["link"], spec.get("asin")))
         spec["asin"] = spec.get("asin") or (re.search(r"/dp/([A-Z0-9]{10})", spec["link"]) or [None, None])[1]
@@ -224,7 +228,18 @@ def publish(spec: dict, private: bool, token: str) -> int:
                                "when": spec["when"], "ref_label": spec.get("ref_label", "recomendado"),
                                "caption": caption, "t": int(time.time())})
         save_state(state)
+        # 29/11/2026: GIF + copy de X a tu privado para subir el tweet a mano (con tu enlace corto tal cual)
+        import aviso_x
+        aviso_x.avisar(token, spec.get("x_titulo") or titulo_copy(spec["copy"]), current, reference,
+                       enlace_original, spec.get("ref_label", "recomendado"), spec.get("x_seccion"),
+                       spec.get("asin") or "")
     return 0
+
+
+def titulo_copy(copy: str) -> str:
+    """El título del copy: la primera línea con texto tras la cabecera (💎/❗️), sin la de sección (#Moda…)."""
+    lines = [l.strip() for l in copy.strip().splitlines() if l.strip() and not l.strip().startswith("#")]
+    return lines[1] if len(lines) > 1 else ""
 
 
 def sold_out(message_id: int, token: str) -> int:
