@@ -209,13 +209,16 @@ def build(spec):
     return frames
 
 def save(frames, out):
+    """29/11/2026 (Enrique: en el iPhone se veía con mala resolución): una sola paleta de 256 colores sacada de
+    varios fotogramas y sin tramado, para que los bordes del texto salgan limpios y no granulados."""
     durs = [1000 // FPS] * len(frames); durs[-1] = 2300
-    if frames[0].width * frames[0].height > 600000:
-        ref = frames[-1].quantize(colors=255, method=Image.MEDIANCUT)
-        pal = [f.quantize(palette=ref, dither=Image.Dither.FLOYDSTEINBERG) for f in frames]
-    else:
-        pal = [f.convert("P", palette=Image.ADAPTIVE, colors=64) for f in frames]
-    pal[0].save(out, save_all=True, append_images=pal[1:], duration=durs, loop=0, optimize=True, disposal=1)
+    muestras = [frames[int(i * (len(frames) - 1) / 5)] for i in range(6)]
+    w, h = frames[0].size
+    mosaico = Image.new("RGB", (w, h * len(muestras)))
+    for i, f in enumerate(muestras): mosaico.paste(f, (0, h * i))
+    ref = mosaico.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = [f.quantize(palette=ref, dither=Image.Dither.NONE) for f in frames]
+    pal[0].save(out, save_all=True, append_images=pal[1:], duration=durs, loop=0, optimize=False, disposal=1)
     frames[-1].save(os.path.splitext(out)[0] + "_preview.png")
 
 if __name__ == "__main__":

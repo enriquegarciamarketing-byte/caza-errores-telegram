@@ -89,15 +89,16 @@ def gif(current: float, reference: float | None, ref_label: str, nombre: str) ->
 
 
 def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
-    """GIF con el copy de X debajo, en texto plano para copiarlo tal cual."""
+    """GIF con el copy de X debajo, en texto plano para copiarlo tal cual. Va como archivo (sendDocument sin
+    detección de tipo): con sendAnimation Telegram lo pasaba a un MP4 comprimido y en el iPhone se veía borroso."""
     boundary = "----avisox" + uuid.uuid4().hex
-    fields = {"chat_id": str(chat), "caption": texto}
+    fields = {"chat_id": str(chat), "caption": texto, "disable_content_type_detection": "true"}
     parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8")
              for k, v in fields.items()]
-    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"animation\"; filename=\"{animacion.name}\"\r\n"
+    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{animacion.name}\"\r\n"
                  "Content-Type: image/gif\r\n\r\n".encode("utf-8") + animacion.read_bytes() + b"\r\n")
     parts.append(f"--{boundary}--\r\n".encode("ascii"))
-    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendAnimation", data=b"".join(parts),
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendDocument", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
@@ -105,7 +106,7 @@ def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
     except urllib.error.HTTPError as exc:
         result = json.loads(exc.read().decode("utf-8") or "{}")
     if not result.get("ok"):
-        raise RuntimeError(f"Telegram sendAnimation: {result.get('description')}")
+        raise RuntimeError(f"Telegram sendDocument: {result.get('description')}")
     return result["result"]
 
 
