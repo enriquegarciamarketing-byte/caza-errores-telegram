@@ -23,7 +23,7 @@ SECCIONES = [
                 "sofa", "colchon", "almohada", "edredon", "sabanas", "toalla", "sarten", "olla", "bateria de cocina",
                 "lampara", "silla", "mesa", "estanteria", "purificador", "ventilador", "calefactor", "radiador",
                 "deshumidificador", "humidificador", "plancha de vapor", "vaporeta", "detergente", "suavizante",
-                "lavavajillas", "papel higienico", "bombilla"]),
+                "lavavajillas", "papel higienico", "bombilla", "taza", "mug", "termo", "botella termica"]),
     ("#Belleza", ["champu", "acondicionador", "gel de ducha", "crema", "serum", "perfume", "colonia", "eau de",
                   "maquillaje", "desodorante", "cepillo de dientes", "cepillo electrico", "afeitadora", "depiladora",
                   "secador", "plancha de pelo", "rizador", "cuchillas", "protector solar", "neutrogena", "nivea"]),
