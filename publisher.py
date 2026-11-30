@@ -366,7 +366,7 @@ TRIP_CLOSERS = (
 TRIP_WORDS = ("viaje", "vuelo", "crucero", "hotel", "vacaciones")
 DEAL_LOGO = ROOT / "images" / "logo-caza-chollos.png"
 # Paleta de Caza Chollos (canal free), sacada del naranja del logo de los cuchillos.
-BRAND_ORANGE = "#FE6A00"
+BRAND_ORANGE = "#FF2540"  # 30/11/2026: rojo de marca (antes naranja #FE6A00)
 BRAND_TINT = "#FFF1E6"
 BRAND_TINT_LINE = "#FAD6BC"
 # Paleta del canal premium (Caza Errores), sin cambios.

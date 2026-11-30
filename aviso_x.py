@@ -133,7 +133,7 @@ def con_marco(frames: list, canal: str = "caza_errores") -> list:
     from PIL import Image
     import marco_canal
     plantilla = marco_canal.enmarcar(Image.new("RGB", HUECO, "white"), *MARCOS.get(canal, MARCOS["caza_errores"]),
-                                     "telegram")
+                                     "telegram", "negro" if canal == "caza_errores" else "rojo")
     u = HUECO[0] / 1000
     x, y = round(marco_canal.BORDE * u), round((marco_canal.BORDE + marco_canal.AIRE) * u)
     base = np.array(plantilla)

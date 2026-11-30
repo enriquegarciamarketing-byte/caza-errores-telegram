@@ -25,7 +25,7 @@ FPS = 20
 INK = (17, 17, 17)
 GRIS = (128, 128, 128)
 ROJO = (214, 52, 14)          # precio de hoy (rojo-naranja de la marca)
-NAR_A, NAR_B = (247, 131, 67), (205, 43, 4)
+NAR_A, NAR_B = (255, 74, 94), (212, 18, 46)  # 30/11/2026: rojo de marca
 VERDE = (22, 150, 72)
 BLANCO = (255, 255, 255)
 

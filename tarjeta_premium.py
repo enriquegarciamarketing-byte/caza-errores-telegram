@@ -16,7 +16,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 FONT = Path(__file__).resolve().parent / "fonts" / "Figtree[wght].ttf"
 BEIGE = (247, 246, 242)
-ORANGE = (239, 96, 38)
+ORANGE = (255, 37, 64)  # 30/11/2026: rojo de marca #FF2540 (antes naranja)
 GRID = (238, 236, 232)
 BORDER = (232, 230, 226)
 SELLO_Y = 583  # 26/11/2026: el sello AGOTADO va encima del gráfico de precio, no de la foto del producto
@@ -156,10 +156,10 @@ def _panel(im, reference, current, pct, ref_label):
 
 def _resto(im, current, agotado, out, marco=None):
     d = ImageDraw.Draw(im)
-    # Píldora naranja con el precio actual.
+    # Píldora roja con el precio actual.
     pill = Image.new("RGB", (500, 125))
     pd = ImageDraw.Draw(pill)
-    c0, c1 = (247, 131, 67), (205, 43, 5)
+    c0, c1 = (255, 74, 94), (212, 18, 46)  # degradado rojo de marca
     for i in range(500):
         q = i / 499
         pd.line((i, 0, i, 124), fill=tuple(int(c0[j] + (c1[j] - c0[j]) * q) for j in range(3)))

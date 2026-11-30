@@ -19,9 +19,18 @@ ROOT = Path(__file__).resolve().parent
 FONT = ROOT / "fonts" / "Figtree[wght].ttf"
 LOGOS = ROOT / "assets" / "logos"
 
-NARANJA_IZQ = (245, 127, 65)   # mismo degradado que la píldora del precio
-NARANJA_DER = (205, 43, 4)
-NARANJA = (239, 96, 38)
+# 30/11/2026: la marca pasa del naranja al rojo #FF2540. Caza Chollos (y WhatsApp) va en rojo y blanco;
+# Caza Errores, en negro y rojo, para que se distingan los canales de un vistazo.
+ROJO_IZQ = (255, 74, 94)    # #FF4A5E
+ROJO_DER = (212, 18, 46)    # #D4122E
+ROJO = (255, 37, 64)        # #FF2540
+NARANJA_IZQ, NARANJA_DER, NARANJA = ROJO_IZQ, ROJO_DER, ROJO  # nombres antiguos, por si algún módulo los usa
+
+PALETAS = {
+    # marco (izquierda → derecha), color del glifo, color del @, color de la sombra de la pestaña
+    "rojo": {"marco": (ROJO_IZQ, ROJO_DER), "glifo": (255, 255, 255), "handle": (255, 214, 219), "sombra": (120, 0, 18)},
+    "negro": {"marco": ((46, 49, 52), (17, 18, 19)), "glifo": ROJO, "handle": ROJO_IZQ, "sombra": (0, 0, 0)},
+}
 
 SS = 4          # supermuestreo de formas y textos
 BORDE = 30      # marco a los lados, arriba y abajo
@@ -31,9 +40,9 @@ PESTANA = 70    # lo que baja la pestaña dentro de la tarjeta
 CURVA = 22      # radio de los empalmes cóncavos y de las esquinas de la pestaña
 
 CANALES = {
-    "caza_errores": ("Caza Errores", "@caza_errores", "telegram"),
-    "cazachollos": ("Caza Chollos", "@cazachollos_com", "telegram"),
-    "whatsapp": ("Caza Chollos", "en WhatsApp", "whatsapp_completo"),
+    "caza_errores": ("Caza Errores", "@caza_errores", "telegram", "negro"),
+    "cazachollos": ("Caza Chollos", "@cazachollos_com", "telegram", "rojo"),
+    "whatsapp": ("Caza Chollos", "en WhatsApp", "whatsapp_completo", "rojo"),
 }
 
 
@@ -43,12 +52,12 @@ def _font(size: int, weight: bytes) -> ImageFont.FreeTypeFont:
     return f
 
 
-def _degradado(w: int, h: int) -> Image.Image:
+def _degradado(w: int, h: int, izq: tuple = ROJO_IZQ, der: tuple = ROJO_DER) -> Image.Image:
     fila = Image.new("RGB", (w, 1))
     px = fila.load()
     for x in range(w):
         t = x / max(w - 1, 1)
-        px[x, 0] = tuple(round(a + (b - a) * t) for a, b in zip(NARANJA_IZQ, NARANJA_DER))
+        px[x, 0] = tuple(round(a + (b - a) * t) for a, b in zip(izq, der))
     return fila.resize((w, h))
 
 
@@ -81,10 +90,11 @@ def caja_tarjeta(size: tuple[int, int]) -> tuple[int, int, float] | None:
     return round(BORDE * f), round((BORDE + AIRE) * f), f
 
 
-def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegram") -> Image.Image:
+def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegram", paleta: str = "rojo") -> Image.Image:
     """Sirve para cualquier tamaño: las medidas están pensadas para 1000 px de ancho y se escalan (la tarjeta del
     premium mide 1000 y la foto del free, 2560)."""
     tarjeta = tarjeta.convert("RGB")
+    pal = PALETAS.get(paleta, PALETAS["rojo"])
     u = tarjeta.width / 1000
     B, AI, R, P, CU = (round(v * u) for v in (BORDE, AIRE, RADIO, PESTANA, CURVA))
     S = SS if u < 1.5 else 2  # en las fotos grandes basta con 2x
@@ -119,23 +129,23 @@ def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegr
     cd = ImageDraw.Draw(capa)
     cy = (y0 + P / 2 - 2 * u) * S
     x = (x0 + pad) * S
-    capa.paste(Image.new("RGBA", glifo.size, (255, 255, 255, 255)), (round(x), round(cy - glifo.height / 2)), glifo)
+    capa.paste(Image.new("RGBA", glifo.size, (*pal["glifo"], 255)), (round(x), round(cy - glifo.height / 2)), glifo)
     x += glifo.width + g1
     cd.text((x, cy), nombre, font=f1, fill=(255, 255, 255, 255), anchor="lm")
     x += w1 + g2
-    cd.text((x, cy + u * S), handle, font=f2, fill=(255, 224, 208, 255), anchor="lm")
+    cd.text((x, cy + u * S), handle, font=f2, fill=(*pal["handle"], 255), anchor="lm")
 
     m_tarjeta = m_tarjeta.resize((W, H), Image.LANCZOS)
     m_pestana = m_pestana.resize((W, H), Image.LANCZOS)
     capa = capa.resize((W, round(franja / S)), Image.LANCZOS)
 
-    fondo = _degradado(W, H)
+    fondo = _degradado(W, H, *pal["marco"])
     interior = Image.new("RGB", (W, H), "white")
     interior.paste(tarjeta, (B, B + AI))
     # Sombra suave de la pestaña sobre la tarjeta: da profundidad sin parecer una pegatina
     sombra = ImageChops.offset(m_pestana.filter(ImageFilter.GaussianBlur(7 * u)), 0, round(4 * u))
     sombra = sombra.point(lambda v: int(v * 0.22))
-    interior.paste((150, 40, 0), (0, 0), ImageChops.multiply(sombra, m_tarjeta))
+    interior.paste(pal["sombra"], (0, 0), ImageChops.multiply(sombra, m_tarjeta))
 
     lienzo = fondo.copy()
     lienzo.paste(interior, (0, 0), m_tarjeta)
@@ -148,7 +158,7 @@ def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegr
 def lienzo_con_precio(producto: Image.Image, reference: float | None, current: float, when: str,
                       lado: int = 2560) -> Image.Image:
     """Foto del producto en lienzo blanco cuadrado con el precio abajo, como en la tarjeta del premium: a la
-    derecha el precio de antes tachado y la píldora naranja con el de hoy; a la izquierda «Precio a … puede
+    derecha el precio de antes tachado y la píldora roja con el de hoy; a la izquierda «Precio a … puede
     cambiar» (Amazon pide fecha y hora si se enseña el precio)."""
     u = lado / 1000
     im = Image.new("RGB", (lado, lado), "white")
