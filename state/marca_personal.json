@@ -247,6 +247,11 @@
    "t": 1795972077,
    "slot": "tarde",
    "topic": "Finanzas e inversión"
+  },
+  {
+   "t": 1795999323,
+   "slot": "manana",
+   "topic": "El bot por dentro"
   }
  ]
 }
