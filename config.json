@@ -1,6 +1,16 @@
 {
   "_nota_vetados_siempre": "25/11/2026 (Enrique): nunca se publica nada de esto en ningún canal (free, premium, espejo de Kevin, a mano, AliExpress, X). Funko Pop de cualquier tipo: a sus seguidores no les gustan.",
   "vetados_siempre": ["funko"],
+  "espejo_free": {
+    "_nota": "30/11/2026: vigía de canales → @cazachollos_com (espejo_free.py). Lo de Amazon de estos canales sale al momento; precio, PVP y foto siempre de la API de Amazon. Ritmo propio, aparte del cupo del escáner.",
+    "fuentes": ["canalninja", "canaldescuentos", "canaldechollos", "chollometro", "Chollos", "erroresychollos", "erroresychollospeques"],
+    "cada_segundos": 20,
+    "min_descuento_pct": 25,
+    "min_ahorro_eur": 2,
+    "max_por_hora": 10,
+    "min_minutos_entre": 3,
+    "max_antiguedad_min": 90
+  },
   "_nota_premium_pausado": "11/11/2026: premium en pausa, Enrique publica los errores a mano. Con true, la búsqueda automática del premium (Mac y reserva de GitHub) no hace nada ni gasta la API de Amazon, que queda entera para el canal free. Para encenderlo de nuevo, false.",
   "premium_pausado": true,
   "_nota_affiliate_tag": "ID de afiliado del premium y lo demás que no es el canal free. Desde el 10/11/2026 el premium lleva tu ID (cazachollos0c-21). Vacío: enlaces de Amazon limpios, sin afiliado. El free lleva el suyo en amazon_channel.affiliate_tag.",

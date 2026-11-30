@@ -1,0 +1,84 @@
+name: Vigía canales → free @cazachollos_com
+
+# 30/11/2026: lo de Amazon que sale en t.me/canalninja, t.me/canaldescuentos, t.me/canaldechollos, t.me/chollometro,
+# t.me/Chollos y los canales de kevincrestt.com sale al momento en el canal free con su formato (espejo_free.py).
+# Precio, PVP y foto siempre de la API de Amazon; enlace con cazachollos0c-21.
+# Mira los canales cada ~20 s durante casi 6 h y al acabar lanza la siguiente ejecución (relevo, 24/7).
+# El cron de cada 30 min es solo de reserva por si el relevo falla: si ya hay una en marcha, espera en cola.
+on:
+  schedule:
+    - cron: "26,56 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "canal (publica en @cazachollos_com) · privado (te llegan a tu chat) · seco (solo lee) · probar (últimos posts de un canal, sin publicar)"
+        required: false
+        default: canal
+        type: choice
+        options: [canal, privado, seco, probar]
+      minutos:
+        description: "Minutos de vigilancia de esta ejecución"
+        required: false
+        default: "345"
+      canal:
+        description: "Con modo probar: canal a probar (p. ej. canalninja)"
+        required: false
+        default: "canalninja"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ${{ (inputs.modo || 'canal') == 'probar' && format('vigia-free-prueba-{0}', github.run_id) || 'vigia-free' }}
+  cancel-in-progress: false
+
+env:
+  ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Vigilar los canales
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}
+          AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET || secrets.AMAZON_CREATORS_CLIENT_SECRET }}
+          # El mismo post también en el canal de WhatsApp (sin WHAPI_TOKEN no hace nada).
+          WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
+          WHATSAPP_CHANNEL_ID: ${{ secrets.WHATSAPP_CHANNEL_ID }}
+          WHATSAPP_TEST_TO: ${{ secrets.WHATSAPP_TEST_TO }}
+        run: |
+          MODO="${{ inputs.modo || 'canal' }}"
+          if [ "$MODO" = "probar" ]; then
+            exec python -u espejo_free.py --probar "${{ inputs.canal || 'canalninja' }}" --n 15
+          fi
+          ARGS=(--minutos "${{ inputs.minutos || '345' }}")
+          if [ "$MODO" = "privado" ]; then ARGS+=(--privado); fi
+          if [ "$MODO" = "seco" ]; then ARGS+=(--seco); fi
+          python -u espejo_free.py "${ARGS[@]}"
+      - name: Guardar memoria
+        if: always() && (inputs.modo || 'canal') == 'canal'
+        run: bash tools/guardar_memoria.sh "Memoria vigía free" state/canal_nube.json state/espejo_free.json
+      - name: Relevo (lanza la siguiente)
+        if: always() && (inputs.modo || 'canal') == 'canal'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "${{ job.status }}" = "success" ] || sleep 120
+          for i in 1 2 3; do
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/vigia-free.yml/dispatches" -f ref=main \
+              && { echo "Relevo lanzado."; exit 0; }
+            sleep $((10 * i))
+          done
+          echo "No he podido lanzar el relevo (queda el cron de reserva)."

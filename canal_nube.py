@@ -800,7 +800,8 @@ def quota_reason(state: dict, now: datetime, rules: dict, already: int = 0) -> s
         return "día cerrado con el resumen"
     # Los posts manuales no cuentan para nada del automático: ni cupo del día, ni ritmo por hora, ni separación
     # entre posts (Enrique, 12/11/2026).
-    posts = [p for p in state.get("posts") or [] if not p.get("manual")]
+    # 30/11/2026: los del vigía de canales (espejo_free.py) tampoco: van aparte, con su propio ritmo.
+    posts = [p for p in state.get("posts") or [] if not p.get("manual") and not p.get("espejo")]
     last_hour = [p for p in posts if (p.get("t") or 0) >= now.timestamp() - 3600]
     today = now.astimezone(MADRID).date()
     today_posts = [p for p in posts
@@ -1177,11 +1178,20 @@ def badge_for(pct: float, rules: dict, drop_30: float | None = None) -> str:
     return "CHOLLAZO" if pct >= 55 else "CHOLLO"
 
 
+# 30/11/2026 (Enrique): la cabecera pasa de «💥 CHOLLO EN AMAZON» a «💎 #CHOLLO #AMAZON (-44%)», como sus posts de
+# X. Los hashtags se pueden pulsar en Telegram y el % va pegado al número.
 HEADERS = {
-    "ERROR DE PRECIO": "🚨 <b>ERROR DE PRECIO EN AMAZON</b> 🚨",
-    "CHOLLAZO": "🔥 <b>CHOLLAZO EN AMAZON</b>",
-    "CHOLLO": "💥 <b>CHOLLO EN AMAZON</b>",
+    "ERROR DE PRECIO": "🚨 <b>#ERRORDEPRECIO #AMAZON{pct}</b>",
+    "CHOLLAZO": "🔥 <b>#CHOLLAZO #AMAZON{pct}</b>",
+    "CHOLLO": "💎 <b>#CHOLLO #AMAZON{pct}</b>",
 }
+
+
+def header_line(deal: dict, rules: dict) -> str:
+    """Primera línea del post: «💎 #CHOLLO #AMAZON (-44%)»."""
+    pct = float(deal.get("discount") or 0)
+    suffix = f" (-{round(pct)}%)" if pct >= 1 else ""
+    return HEADERS[badge_for(pct, rules, real_drop(deal))].format(pct=suffix)
 
 
 def build_caption(deal: dict, url: str, rules: dict) -> str:
@@ -1192,7 +1202,7 @@ def build_caption(deal: dict, url: str, rules: dict) -> str:
     e = html.escape
     pct = deal["discount"]
     seen = datetime.fromtimestamp(deal["seen_ts"], timezone.utc).astimezone(MADRID)
-    lines = [HEADERS[badge_for(pct, rules, real_drop(deal))], "", f"<b>{e(clean_title(deal['title'], 140))}</b>", ""]
+    lines = [header_line(deal, rules), "", f"<b>{e(clean_title(deal['title'], 140))}</b>", ""]
     lines.append(f"💰 <b>{e(euro(deal['price']))}</b>   <s>{e(euro(deal['reference']))}</s>")
     # Desde el 7/11/2026 sin comparativas con el historial (mínimo de 30 días, media de 90, mínimo
     # histórico): son datos de terceros y acercan el canal a una alerta de precios, que Amazon no permite.
@@ -1214,7 +1224,7 @@ def build_caption(deal: dict, url: str, rules: dict) -> str:
 def build_caption_short(deal: dict, url: str, rules: dict) -> str:
     e = html.escape
     seen = datetime.fromtimestamp(deal.get("seen_ts") or time.time(), timezone.utc).astimezone(MADRID)
-    lines = [HEADERS[badge_for(deal["discount"], rules, real_drop(deal))], "",
+    lines = [header_line(deal, rules), "",
              f"<b>{e(clean_title(deal['title'], 90))}</b>", "",
              f"💶 PRECIO: <b>{e(price_tag(deal['price']))}</b>"]
     if deal.get("reference") and float(deal["reference"]) > float(deal["price"]):
