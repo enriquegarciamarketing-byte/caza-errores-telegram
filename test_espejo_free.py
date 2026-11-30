@@ -180,3 +180,10 @@ def test_cabecera_del_canal(discount, expected):
             "discount": discount, "ref_kind": "pvp", "drop_30": 0.0, "seen_ts": 0, "seen_hhmm": "10:00"}
     assert cn.build_caption(deal, "https://www.amazon.es/dp/B0ABCDEF12?tag=cazachollos0c-21", rules) \
         .startswith(expected + "\n")
+
+
+def test_morralla_fuera():
+    resolve = lambda url: "https://www.amazon.es/dp/B0ABCDEF12"
+    barato = {**ITEM, "title": "Esselte Separadores de plástico", "price": 1.2, "saving_basis": 4.99}
+    res = ef.procesar(_post(), FakeAPI(barato), None, {}, dict(ef.DEFAULTS), False, True, resolve)
+    assert "muy barato" in res

@@ -6,7 +6,8 @@
     "fuentes": ["canalninja", "canaldescuentos", "canaldechollos", "chollometro", "Chollos", "erroresychollos", "erroresychollospeques"],
     "cada_segundos": 20,
     "min_descuento_pct": 25,
-    "min_ahorro_eur": 2,
+    "min_ahorro_eur": 5,
+    "min_precio_eur": 8,
     "max_por_hora": 10,
     "min_minutos_entre": 3,
     "max_antiguedad_min": 90

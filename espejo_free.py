@@ -57,7 +57,8 @@ DEFAULTS = {
                 "erroresychollos", "erroresychollospeques"],
     "cada_segundos": 20,
     "min_descuento_pct": 25,     # frente al PVP tachado de la ficha de Amazon
-    "min_ahorro_eur": 2,
+    "min_ahorro_eur": 5,
+    "min_precio_eur": 8,         # nada de separadores a 1,20€ (30/11/2026, primer post del vigía)
     "max_por_hora": 10,          # solo los del vigía (el escáner lleva su propio cupo)
     "min_minutos_entre": 3,
     "max_antiguedad_min": 90,    # un post de otro canal más viejo que esto ya no es «al instante»
@@ -344,6 +345,8 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     pct = cn.discount_pct(price, reference)
     if pct < float(conf["min_descuento_pct"]):
         return f"{asin}: solo -{pct:.0f}% en Amazon ({cn.euro(price)} vs {cn.euro(reference)})"
+    if price < float(conf["min_precio_eur"]):
+        return f"{asin}: {cn.euro(price)}, muy barato para el canal (morralla)"
     if reference - price < float(conf["min_ahorro_eur"]):
         return f"{asin}: ahorro de {cn.euro(reference - price)}, muy poco"
     veto = vetados.vetado(title)
