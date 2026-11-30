@@ -6,6 +6,7 @@ cadencia que el de Caza Errores».
   t.me/canalninja · t.me/canaldescuentos · t.me/canaldechollos (red Michollo)
   t.me/chollometro · t.me/Chollos (Chollometro)
   kevincrestt.com → sus canales con vista web: t.me/erroresychollos y t.me/erroresychollospeques
+  t.me/hotdealsspain (30/11/2026, enlaces amzn.to directos)
   (ropa y básicos solo se leen con la cuenta de Telegram, que ya usa el vigía del premium: dos conexiones a la vez
   con la misma sesión la invalidan, así que aquí no se tocan; warehouse es segunda mano y va al premium).
 
@@ -54,7 +55,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 
 DEFAULTS = {
     "fuentes": ["canalninja", "canaldescuentos", "canaldechollos", "chollometro", "Chollos",
-                "erroresychollos", "erroresychollospeques"],
+                "erroresychollos", "erroresychollospeques", "hotdealsspain"],
     "cada_segundos": 20,
     "min_descuento_pct": 25,     # frente al PVP tachado de la ficha de Amazon
     "min_ahorro_eur": 5,
@@ -493,6 +494,7 @@ def main() -> int:
     log(f"Vigía free en marcha {args.minutos:.0f} min sobre {', '.join(conf['fuentes'])}")
     while time.time() < fin:
         start = time.time()
+        conf = reglas()  # las fuentes y los cupos se leen en cada vuelta: un canal nuevo entra sin reiniciar
         vuelta(api, tg, state, conf, args.privado, args.seco)
         time.sleep(max(1.0, float(conf["cada_segundos"]) - (time.time() - start)))
     log("Fin de la vigilancia, paso el relevo")

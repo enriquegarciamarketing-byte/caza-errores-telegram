@@ -3,7 +3,7 @@
   "vetados_siempre": ["funko"],
   "espejo_free": {
     "_nota": "30/11/2026: vigía de canales → @cazachollos_com (espejo_free.py). Lo de Amazon de estos canales sale al momento; precio, PVP y foto siempre de la API de Amazon. Ritmo propio, aparte del cupo del escáner.",
-    "fuentes": ["canalninja", "canaldescuentos", "canaldechollos", "chollometro", "Chollos", "erroresychollos", "erroresychollospeques"],
+    "fuentes": ["canalninja", "canaldescuentos", "canaldechollos", "chollometro", "Chollos", "erroresychollos", "erroresychollospeques", "hotdealsspain"],
     "cada_segundos": 20,
     "min_descuento_pct": 25,
     "min_ahorro_eur": 5,
