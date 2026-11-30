@@ -94,3 +94,43 @@ def subir(path: Path, nombre: str = "", log=print) -> str | None:
         log("  Imagen pública: subida pero aún no responde; sale como foto normal")
         return None
     return url
+
+
+# ------------------------------------------------------------------ enviar y editar posts con la imagen dentro
+
+def texto_con_imagen(caption: str, img_url: str) -> str:
+    """El texto del post con la imagen en un enlace invisible al principio (Telegram la enseña como vista previa)."""
+    import html
+    return f'<a href="{html.escape(img_url, quote=True)}">​</a>' + caption
+
+
+def preview_options(img_url: str) -> dict:
+    return {"url": img_url, "prefer_large_media": True, "show_above_text": False}
+
+
+def enviar(tg, chat, image: Path, caption: str, reply_markup: dict | None = None, nombre: str = "",
+           log=print) -> dict | None:
+    """Manda el post con la imagen dentro del texto. None si no se puede (el que llama manda la foto de siempre)."""
+    img_url = subir(Path(image), nombre, log) if image else None
+    if not img_url:
+        return None
+    params = {"chat_id": chat, "text": texto_con_imagen(caption, img_url), "parse_mode": "HTML",
+              "link_preview_options": preview_options(img_url)}
+    if reply_markup:
+        params["reply_markup"] = reply_markup
+    try:
+        message = tg.call("sendMessage", params)
+    except RuntimeError as exc:
+        log(f"  No ha salido el post con la imagen dentro ({exc}); mando la foto")
+        return None
+    message["vista_previa"] = img_url
+    return message
+
+
+def editar(tg, chat, message_id: int, caption: str, img_url: str, reply_markup: dict | None = None) -> None:
+    """Cambia texto, imagen (img_url) y botones de un post con la imagen dentro."""
+    params = {"chat_id": chat, "message_id": message_id, "text": texto_con_imagen(caption, img_url),
+              "parse_mode": "HTML", "link_preview_options": preview_options(img_url)}
+    if reply_markup:
+        params["reply_markup"] = reply_markup
+    tg.call("editMessageText", params)

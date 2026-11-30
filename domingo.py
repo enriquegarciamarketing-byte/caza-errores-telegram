@@ -155,7 +155,10 @@ def publicar(privado: bool, solo: str | None = None) -> int:
             if privado:
                 texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]}</b>\n\n" + texto
             extra = {"reply_markup": {"inline_keyboard": BOTONES[canal]}} if canal in BOTONES else {}
-            msg = tg.send_photo(admin if privado else CHATS[canal], foto, texto, extra)
+            import imagen_publica  # 30/11/2026: la imagen dentro del texto, como Chollometro
+            destino = admin if privado else CHATS[canal]
+            msg = imagen_publica.enviar(tg, destino, foto, texto, extra.get("reply_markup"), f"domingo-{canal}") \
+                or tg.send_photo(destino, foto, texto, extra)
             print(f"{NOMBRES[canal]}: enviado {'a tu chat privado' if privado else 'al canal'} "
                   f"(mensaje {msg.get('message_id')})")
         except Exception as exc:  # un canal que falla no tumba a los demás

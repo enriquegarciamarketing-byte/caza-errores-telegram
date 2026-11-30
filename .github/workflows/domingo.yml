@@ -48,6 +48,8 @@ jobs:
       - name: Publicar el repaso
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
           WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}

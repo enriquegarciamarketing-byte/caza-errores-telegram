@@ -33,6 +33,7 @@ import uuid
 import urllib.request
 from pathlib import Path
 
+import imagen_publica
 import privado
 from scanner import Telegram, product_photo
 from tarjeta_premium import crear_tarjeta
@@ -144,7 +145,17 @@ def save_state(state: dict) -> None:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def edit_media(token: str, chat, message_id: int, card: Path, caption: str, markup: dict | None = None) -> None:
+def edit_media(token: str, chat, message_id: int, card: Path, caption: str, markup: dict | None = None,
+               post: dict | None = None) -> None:
+    """Cambia la imagen (y el texto) de un post. Si el post lleva la imagen dentro del texto (30/11/2026), se sube
+    la imagen nueva y se edita el texto con ella; si no, editMessageMedia como siempre."""
+    if post and post.get("vista_previa"):
+        nueva = imagen_publica.subir(card, f"{post.get('asin') or message_id}-{int(time.time())}")
+        if not nueva:
+            raise RuntimeError("no he podido subir la imagen nueva")
+        imagen_publica.editar(Telegram(token), chat, message_id, caption, nueva, markup)
+        post["vista_previa"] = nueva
+        return
     boundary = "----premium" + uuid.uuid4().hex
     media = {"type": "photo", "media": "attach://photo", "caption": caption, "parse_mode": "HTML"}
     fields = {"chat_id": str(chat), "message_id": str(message_id), "media": json.dumps(media, ensure_ascii=False)}
@@ -218,7 +229,10 @@ def publish(spec: dict, private: bool, token: str) -> int:
                         ref_label=spec.get("ref_label", "recomendado"))
     caption = caption_html(spec["copy"], links)
     import botones_premium
-    msg = Telegram(token).send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(spec["link"])})
+    tg = Telegram(token)
+    # 30/11/2026 (Enrique): la imagen dentro del texto, como Chollometro; si no se puede, la foto de siempre.
+    msg = imagen_publica.enviar(tg, chat, card, caption, botones_premium.teclado(spec["link"]), name) \
+        or tg.send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(spec["link"])})
     where = "tu chat privado (prueba)" if private else "el canal premium"
     pct = f" · -{round((reference - current) / reference * 100)}%" if reference else " · sin precio de referencia"
     print(f"Post manual premium enviado a {where} (mensaje {msg['message_id']}){pct}")
@@ -227,7 +241,8 @@ def publish(spec: dict, private: bool, token: str) -> int:
         state["posts"].append({"message_id": msg["message_id"], "asin": spec.get("asin"), "link": spec["link"],
                                "image": spec["image"], "reference": reference, "current": current,
                                "when": spec["when"], "ref_label": spec.get("ref_label", "recomendado"),
-                               "caption": caption, "t": int(time.time())})
+                               "caption": caption, "t": int(time.time()),
+                               "vista_previa": msg.get("vista_previa") or ""})
         save_state(state)
         # 29/11/2026: GIF + copy de X a tu privado para subir el tweet a mano (con tu enlace corto tal cual)
         import aviso_x
@@ -255,7 +270,7 @@ def sold_out(message_id: int, token: str) -> int:
                          OUT / f"{name}_agotado.jpg", agotado=True,
                          ref_label=post.get("ref_label", "recomendado"))
     import botones_premium
-    edit_media(token, chat, message_id, card, post["caption"], botones_premium.teclado_terminado())
+    edit_media(token, chat, message_id, card, post["caption"], botones_premium.teclado_terminado(), post)
     post["agotado"] = int(time.time())
     save_state(state)
     print(f"Mensaje {message_id} del premium marcado como AGOTADO")
@@ -291,7 +306,7 @@ def editar(spec: dict, token: str) -> int:
                          ref_label=post.get("ref_label", "recomendado"))
     import botones_premium
     markup = botones_premium.teclado_terminado() if post.get("agotado") else botones_premium.teclado(post["link"])
-    edit_media(token, chat, message_id, card, post["caption"], markup)
+    edit_media(token, chat, message_id, card, post["caption"], markup, post)
     post["editado"] = int(time.time())
     save_state(state)
     pct = f" · -{round((reference - current) / reference * 100)}%" if reference else ""

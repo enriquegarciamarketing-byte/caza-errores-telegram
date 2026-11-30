@@ -43,6 +43,8 @@ jobs:
       - name: Publicar el post manual premium
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATOS: ${{ inputs.datos }}
           AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}

@@ -1702,11 +1702,13 @@ def send_product_photo(tg, target, image: str) -> dict:
 # 30/11/2026 (Enrique: «como Chollometro, la imagen va dentro del texto»): mensaje de texto con la imagen como vista
 # previa grande debajo, en el mismo bocadillo. La imagen va en un enlace invisible al principio del texto.
 def texto_con_imagen(caption: str, img_url: str) -> str:
-    return f'<a href="{html.escape(img_url, quote=True)}">\u200b</a>' + caption
+    import imagen_publica
+    return imagen_publica.texto_con_imagen(caption, img_url)
 
 
 def preview_options(img_url: str) -> dict:
-    return {"url": img_url, "prefer_large_media": True, "show_above_text": False}
+    import imagen_publica
+    return imagen_publica.preview_options(img_url)
 
 
 def send_text_with_image(tg, target, caption: str, img_url: str, extra: dict) -> dict:
@@ -2731,7 +2733,13 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
         collage = make_summary_collage(items, now=now)
     except Exception as exc:
         log(f"Resumen: no he podido hacer la imagen ({exc})")
-    if collage and visible_len(text) <= 1024:
+    import imagen_publica  # 30/11/2026: la imagen dentro del texto, como Chollometro (y sin el límite de 1024)
+    message = imagen_publica.enviar(tg, target, collage, text, None, f"resumen-{day.isoformat()}", log) \
+        if collage and rules.get("imagen_en_texto") else None
+    if message:
+        log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
+            "con la imagen dentro del texto.")
+    elif collage and visible_len(text) <= 1024:
         message = tg.send_photo(target, collage, text)
         log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
             "imagen y texto en el mismo post.")

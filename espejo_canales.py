@@ -476,7 +476,9 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
     import privado
     chat = privado.admin_id() if privado_ else PREMIUM
     import botones_premium
-    msg = tg.send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(link)})
+    import imagen_publica  # 30/11/2026: la imagen dentro del texto, como Chollometro
+    msg = imagen_publica.enviar(tg, chat, card, caption, botones_premium.teclado(link), asin) \
+        or tg.send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(link)})
     pct = round((live["reference"] - live["price"]) / live["reference"] * 100) if live["reference"] else 0
     log(f"  PUBLICADO {asin} ({nombre}) · {eur(live['price'])} · -{pct}% → mensaje {msg['message_id']}"
         + (" [privado]" if privado_ else ""))
@@ -488,7 +490,7 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
     manual["posts"].append({"message_id": msg["message_id"], "asin": asin, "link": link, "image": image,
                             "reference": live["reference"], "current": live["price"], "when": when,
                             "ref_label": ref_label, "caption": caption, "t": int(time.time()),
-                            "auto": origen})
+                            "auto": origen, "vista_previa": msg.get("vista_previa") or ""})
     save_state(manual)
     subir_memoria(f"Vigía: {asin} publicado en el premium")
     import aviso_x, secciones  # 29/11/2026: GIF + copy de X a tu privado para subir el tweet a mano
@@ -542,8 +544,8 @@ class Callado:
         self.saltados = 0
 
     def call(self, method, params=None):
-        if method == "sendMessage":
-            self.saltados += 1
+        if method == "sendMessage" and not (params or {}).get("link_preview_options"):  # los posts con la imagen
+            self.saltados += 1                                                             # dentro sí salen
             return {}
         return self.tg.call(method, params)
 

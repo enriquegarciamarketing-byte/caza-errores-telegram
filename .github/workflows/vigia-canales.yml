@@ -49,6 +49,8 @@ jobs:
       - name: Vigilar los canales
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
           AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}
           AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET || secrets.AMAZON_CREATORS_CLIENT_SECRET }}
           PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}

@@ -43,6 +43,8 @@ jobs:
       - name: Resumen de las mejores ofertas del día
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
           # Para releer los precios del día con la API de Amazon (jimmyleaks bloquea a GitHub).
           AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID }}
           AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET }}

@@ -92,10 +92,28 @@ def posted_price(caption: str) -> float | None:
     return euro_to_float(found.group(1)) if found else None
 
 
+def texto_de(msg: dict) -> str:
+    """Texto del post: el pie de la foto o, en los posts con la imagen dentro del texto (30/11/2026), el texto."""
+    return msg.get("caption") or msg.get("text") or ""
+
+
+def preview_url(msg: dict) -> str | None:
+    """La imagen de un post con la imagen dentro del texto (vista previa), o None si es una foto normal."""
+    if msg.get("photo"):
+        return None
+    url = (msg.get("link_preview_options") or {}).get("url")
+    if url:
+        return url
+    for ent in msg.get("entities") or []:
+        if ent.get("type") == "text_link" and ent.get("offset") == 0 and "/imagenes/" in (ent.get("url") or ""):
+            return ent["url"]
+    return None
+
+
 def links_of(msg: dict) -> list[str]:
-    text = msg.get("caption") or ""
+    text = texto_de(msg)
     urls = re.findall(r"https?://\S+", text)
-    for ent in msg.get("caption_entities") or []:
+    for ent in msg.get("caption_entities") or msg.get("entities") or []:
         if ent.get("type") == "text_link":
             urls.append(ent["url"])
         elif ent.get("type") == "url":
@@ -186,8 +204,8 @@ def register(post_id: int, fwd: dict) -> dict | None:
     origin_chat = str((origin.get("chat") or {}).get("id", ""))
     if origin.get("type") != "channel" or origin_chat != str(PREMIUM):
         return {"tipo": "reenvio"}  # reenvío del free: no se puede editar
-    caption = fwd.get("caption") or ""
-    if not fwd.get("photo") or not CARD.search(caption):
+    caption = texto_de(fwd)
+    if not (fwd.get("photo") or preview_url(fwd)) or not CARD.search(caption):
         return {"tipo": "otro"}
     asin = None
     for url in links_of(fwd):
@@ -234,17 +252,26 @@ def discover(tg: Telegram, admin: int, state: dict) -> None:
 def edit_card(token: str, tg: Telegram, admin: int, message_id: int, motivo: str) -> bool:
     """Sella la tarjeta del post. False si ya estaba en blanco y negro (no se toca)."""
     fwd = read_post(tg, admin, message_id)
-    if fwd is None or not fwd.get("photo"):
+    preview = preview_url(fwd) if fwd else None
+    if fwd is None or not (fwd.get("photo") or preview):
         raise RuntimeError("el post ya no existe o no tiene foto")
-    big = max(fwd["photo"], key=lambda p: p.get("width", 0) * p.get("height", 0))
-    path = tg.call("getFile", {"file_id": big["file_id"]})["file_path"]
-    with urllib.request.urlopen(f"https://api.telegram.org/file/bot{token}/{path}", timeout=60) as resp:
-        im = Image.open(BytesIO(resp.read()))
-        im.load()
+    if preview:
+        with urllib.request.urlopen(urllib.request.Request(preview, headers={"User-Agent": "caza-chollos-bot"}),
+                                    timeout=60) as resp:
+            im = Image.open(BytesIO(resp.read()))
+            im.load()
+    else:
+        big = max(fwd["photo"], key=lambda p: p.get("width", 0) * p.get("height", 0))
+        path = tg.call("getFile", {"file_id": big["file_id"]})["file_path"]
+        with urllib.request.urlopen(f"https://api.telegram.org/file/bot{token}/{path}", timeout=60) as resp:
+            im = Image.open(BytesIO(resp.read()))
+            im.load()
     if es_blanco_y_negro(im):
         return False
     buf = BytesIO()
-    sellar(im, motivo).save(buf, "JPEG", quality=95, subsampling=0)
+    sellar(im.convert("RGB"), motivo).save(buf, "JPEG", quality=95, subsampling=0)
+    if preview:  # 30/11/2026: post con la imagen dentro del texto → se sube la tarjeta sellada y se cambia el enlace
+        return sellar_vista_previa(tg, fwd, message_id, preview, buf.getvalue(), motivo)
 
     media = {"type": "photo", "media": "attach://photo", "caption": fwd.get("caption") or ""}
     if fwd.get("caption_entities"):
@@ -271,6 +298,30 @@ def edit_card(token: str, tg: Telegram, admin: int, message_id: int, motivo: str
         result = json.loads(exc.read().decode("utf-8") or "{}")
     if not result.get("ok"):
         raise RuntimeError(f"Telegram editMessageMedia: {result.get('description')}")
+    return True
+
+
+def sellar_vista_previa(tg: Telegram, fwd: dict, message_id: int, preview: str, jpeg: bytes, motivo: str) -> bool:
+    import tempfile
+    import botones_premium
+    import imagen_publica
+    with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tmp:
+        tmp.write(jpeg)
+    nueva = imagen_publica.subir(Path(tmp.name), f"{message_id}-{motivo}")
+    if not nueva:
+        raise RuntimeError("no he podido subir la tarjeta sellada")
+    entities = []
+    for ent in fwd.get("entities") or []:
+        ent = dict(ent)
+        if ent.get("type") == "text_link" and ent.get("url") == preview:
+            ent["url"] = nueva
+        entities.append(ent)
+    params = {"chat_id": PREMIUM, "message_id": message_id, "text": fwd.get("text") or "", "entities": entities,
+              "link_preview_options": {"url": nueva, "prefer_large_media": True, "show_above_text": False}}
+    markup = botones_premium.sin_amazon(fwd.get("reply_markup"))  # agotado: fuera «Comprar en Amazon»
+    if markup:
+        params["reply_markup"] = markup
+    call_retry(tg, "editMessageText", params)
     return True
 
 
