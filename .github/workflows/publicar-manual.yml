@@ -40,6 +40,8 @@ jobs:
       - name: Publicar el post manual
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
           # El mismo post también en el canal de WhatsApp (sin WHAPI_TOKEN no hace nada).
           WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
           WHATSAPP_CHANNEL_ID: ${{ secrets.WHATSAPP_CHANNEL_ID }}

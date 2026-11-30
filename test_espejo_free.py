@@ -209,3 +209,41 @@ def test_texto_encima_de_la_foto(tmp_path, monkeypatch):
                      "https://www.amazon.es/dp/B0ABCDEF12?tag=cazachollos0c-21")
     assert enviado["show_caption_above_media"] is True and msg["texto_arriba"] is True
     assert enviado["reply_markup"]["inline_keyboard"][0][0]["text"] == "🛒 Comprar en Amazon"
+
+
+def test_imagen_dentro_del_texto(tmp_path, monkeypatch):
+    """30/11/2026: como Chollometro, la imagen va dentro del texto (vista previa grande debajo)."""
+    import imagen_publica
+    rules = cn.rules_from(cn.load_json(cn.CONFIG_PATH, {}))
+    assert rules.get("imagen_en_texto") is True
+    foto = tmp_path / "f.jpg"
+    foto.write_bytes(b"x")
+    monkeypatch.setattr(cn, "framed_photo", lambda *a, **k: foto)
+    monkeypatch.setattr(imagen_publica, "subir", lambda path, nombre="", log=print: "https://raw.example/img.jpg")
+    llamadas = []
+
+    class TG:
+        def call(self, method, params):
+            llamadas.append((method, params))
+            return {"message_id": 11}
+
+    deal = {"asin": "B0ABCDEF12", "title": "Robot", "price": 56.0, "reference": 100.0, "discount": 44,
+            "image": "https://m.media-amazon.com/images/I/x.jpg", "ref_kind": "pvp", "drop_30": 0.0}
+    msg = cn.publish(TG(), "@cazachollos_com", deal, rules, "💎 <b>#CHOLLO</b>",
+                     "https://www.amazon.es/dp/B0ABCDEF12?tag=cazachollos0c-21")
+    method, params = llamadas[0]
+    assert method == "sendMessage" and msg["vista_previa"] == "https://raw.example/img.jpg"
+    assert params["text"].startswith('<a href="https://raw.example/img.jpg">​</a>💎')
+    assert params["link_preview_options"] == {"url": "https://raw.example/img.jpg", "prefer_large_media": True,
+                                              "show_above_text": False}
+    # al marcarlo AGOTADO se edita como texto, con la misma imagen dentro
+    cn.edit_post_caption(TG(), {"chat": "@c", "message_id": 11, "vista_previa": msg["vista_previa"]}, "AGOTADO", None)
+    assert llamadas[-1][0] == "editMessageText" and "AGOTADO" in llamadas[-1][1]["text"]
+
+
+def test_sin_token_sale_como_foto(tmp_path, monkeypatch):
+    import imagen_publica
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    foto = tmp_path / "f.jpg"
+    foto.write_bytes(b"x")
+    assert imagen_publica.subir(foto) is None

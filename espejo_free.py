@@ -395,7 +395,7 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
         "url": url, "chat": target, "message_id": int(message["message_id"]), "caption": caption,
         "title": title[:140], "photo_message_id": message.get("photo_message_id"),
         "slides": message.get("slides") or [], "label": deal.get("interest_label") or "",
-        "texto_arriba": bool(message.get("texto_arriba")),
+        "texto_arriba": bool(message.get("texto_arriba")), "vista_previa": message.get("vista_previa") or "",
         "brand": deal.get("brand") or "", "espejo": post["canal"], "origen": origen,
     })
     cn.save_state(cstate)

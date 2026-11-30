@@ -54,8 +54,7 @@ def main() -> int:
                 "media": [{"id": k, "media": {"type": "photo", "media": f}}
                           for k, f in zip(keys, post["slides"])]}, "reply_markup": markup})
         else:
-            tg.call("editMessageCaption", {"chat_id": chat, "message_id": mid, "caption": caption[:1024],
-                                           "parse_mode": "HTML", "reply_markup": markup})
+            canal_nube.edit_post_caption(tg, {**post, "chat": chat, "message_id": mid}, caption, markup)
     except RuntimeError as exc:
         print(f"Mensaje {mid}: no he podido editarlo ({exc}).")
         return 1

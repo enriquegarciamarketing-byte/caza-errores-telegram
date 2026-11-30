@@ -1699,6 +1699,56 @@ def send_product_photo(tg, target, image: str) -> dict:
     return tg.send_photo(target, local, "", {"disable_notification": True})
 
 
+# 30/11/2026 (Enrique: «como Chollometro, la imagen va dentro del texto»): mensaje de texto con la imagen como vista
+# previa grande debajo, en el mismo bocadillo. La imagen va en un enlace invisible al principio del texto.
+def texto_con_imagen(caption: str, img_url: str) -> str:
+    return f'<a href="{html.escape(img_url, quote=True)}">\u200b</a>' + caption
+
+
+def preview_options(img_url: str) -> dict:
+    return {"url": img_url, "prefer_large_media": True, "show_above_text": False}
+
+
+def send_text_with_image(tg, target, caption: str, img_url: str, extra: dict) -> dict:
+    params = {"chat_id": target, "text": texto_con_imagen(caption, img_url), "parse_mode": "HTML",
+              "link_preview_options": preview_options(img_url)}
+    if extra.get("reply_markup"):
+        params["reply_markup"] = extra["reply_markup"]
+    message = tg.call("sendMessage", params)
+    message["vista_previa"] = img_url
+    return message
+
+
+def edit_post_caption(tg, post: dict, caption: str, markup: dict | None) -> None:
+    """Cambia el texto de un post ya publicado (AGOTADO, enlace…), sea foto con texto o texto con la imagen dentro."""
+    chat, mid = post.get("chat"), post.get("message_id")
+    if post.get("vista_previa"):
+        params = {"chat_id": chat, "message_id": mid, "text": texto_con_imagen(caption, post["vista_previa"]),
+                  "parse_mode": "HTML", "link_preview_options": preview_options(post["vista_previa"])}
+    else:
+        params = {"chat_id": chat, "message_id": mid, "caption": caption[:1024], "parse_mode": "HTML"}
+        if post.get("texto_arriba"):
+            params["show_caption_above_media"] = True  # que al editarlo no se baje el texto
+    if markup:
+        params["reply_markup"] = markup
+    tg.call("editMessageText" if post.get("vista_previa") else "editMessageCaption", params)
+
+
+def _con_imagen_en_texto(tg, target, rules: dict, image_path, deal: dict, caption: str, url: str, log=print):
+    """Si "imagen_en_texto": true, sube la imagen y manda el post como Chollometro; None si no se puede."""
+    if not rules.get("imagen_en_texto") or not image_path:
+        return None
+    import imagen_publica
+    img_url = imagen_publica.subir(Path(image_path), deal.get("asin") or "", log)
+    if not img_url:
+        return None
+    try:
+        return send_text_with_image(tg, target, caption, img_url, _extra(rules, url))
+    except RuntimeError as exc:
+        log(f"  No ha salido el post con la imagen dentro ({exc}); mando la foto")
+        return None
+
+
 def _extra(rules: dict, url: str) -> dict:
     """Botones del post y, con "texto_encima_foto": true en config (30/11/2026, Enrique: «como Chollometro»), el
     texto arriba y la foto grande debajo, en el mismo mensaje."""
@@ -1733,7 +1783,8 @@ def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=pri
             if deal.get("marco") or rules.get("marco_canal"):
                 framed = framed_photo(image, deal)
                 if framed:
-                    return _arriba(rules, tg.send_photo(target, framed, caption, _extra(rules, url)))
+                    return (_con_imagen_en_texto(tg, target, rules, framed, deal, caption, url, log)
+                            or _arriba(rules, tg.send_photo(target, framed, caption, _extra(rules, url))))
                 log("  No he podido preparar la imagen con el marco; sigo con la de siempre")
             if deal.get("white_canvas") or rules.get("fondo_blanco"):
                 # "fondo_blanco": true en config (todos los posts del canal) o en el post manual → la foto sobre un
@@ -1752,7 +1803,8 @@ def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=pri
                     else:
                         log("  No he podido bajar la gráfica de Keepa; mando solo la foto")
                 if padded:
-                    return _arriba(rules, tg.send_photo(target, padded, caption, _extra(rules, url)))
+                    return (_con_imagen_en_texto(tg, target, rules, padded, deal, caption, url, log)
+                            or _arriba(rules, tg.send_photo(target, padded, caption, _extra(rules, url))))
                 log("  No he podido preparar el fondo blanco; mando la foto tal cual")
             if image.startswith("http"):
                 return _arriba(rules, tg.call("sendPhoto", {"chat_id": target, "photo": full_size(image), "caption": caption,
@@ -1940,10 +1992,7 @@ def track_posts(tg, state: dict, now: datetime, rules: dict, log, dry: bool, fet
                     "media": [{"id": i, "media": {"type": "photo", "media": f}} for i, f in zip(ids, post["slides"])]},
                     **keep})
             else:
-                if post.get("texto_arriba"):
-                    keep["show_caption_above_media"] = True  # que al marcarlo no se baje el texto
-                tg.call("editMessageCaption", {"chat_id": post["chat"], "message_id": post["message_id"],
-                                               "caption": caption[:1024], "parse_mode": "HTML", **keep})
+                edit_post_caption(tg, post, caption, keep["reply_markup"])
             post["ended"] = int(now.timestamp())
         except RuntimeError as exc:
             log(f"  No he podido marcar el post {post['message_id']}: {exc}")
@@ -2192,7 +2241,7 @@ def run(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None, resolv
                 "asin": deal["asin"], "jl_id": deal["jl_id"], "price": deal["price"],
                 "reference": deal["reference"], "t": int(now.timestamp()), "url": url, "chat": target,
                 "message_id": int(message["message_id"]), "caption": caption, "title": deal["title"][:140], "photo_message_id": message.get("photo_message_id"), "slides": message.get("slides") or [],
-                "texto_arriba": bool(message.get("texto_arriba")),
+                "texto_arriba": bool(message.get("texto_arriba")), "vista_previa": message.get("vista_previa") or "",
                 "label": deal.get("interest_label") or "",
                 "brand": deal.get("brand") or item.get("brand") or "",
             }
@@ -2899,7 +2948,7 @@ def run_manual(args, cfg: dict, state: dict, now: datetime, tg=None, log=print) 
         state.setdefault("posts", []).append({
             "asin": deal["asin"], "jl_id": "", "price": deal["price"], "reference": deal["reference"],
             "t": int(now.timestamp()), "url": url, "chat": target, "message_id": int(message["message_id"]), "photo_message_id": message.get("photo_message_id"), "slides": message.get("slides") or [],
-            "texto_arriba": bool(message.get("texto_arriba")),
+            "texto_arriba": bool(message.get("texto_arriba")), "vista_previa": message.get("vista_previa") or "",
             "caption": caption, "title": deal["title"][:140], "manual": True,
             "brand": deal.get("brand") or known_brand(deal["title"], rules),
         })
