@@ -349,7 +349,9 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     veto = vetados.vetado(title)
     if veto:
         return f"{asin}: vetado ({veto})"
-    gusto = cn.interest(title, rules, now)
+    # Las palabras bloqueadas del canal se miran en lo que ES el producto (arranque del título): una fuente con
+    # «cables modulares» en la ficha no es un cable. Excluidos de Amazon y vetados, en el título entero.
+    gusto = cn.interest(cn.title_head(title), rules, now)
     if gusto.get("blocked"):
         return f"{asin}: no va en el canal ({gusto['blocked']})"
     if not live.get("image"):
