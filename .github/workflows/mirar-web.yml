@@ -1,0 +1,21 @@
+name: Mirar una web (diagnóstico)
+# 30/11/2026: baja una página desde GitHub para ver cómo está hecha (fuentes nuevas de chollos). No publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Página a mirar"
+        required: true
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          URL: ${{ inputs.url }}
+        run: |
+          curl -sSL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            -H "Accept-Language: es-ES" -o page.html -w "HTTP %{http_code} · %{url_effective} · %{size_download} bytes\n" "$URL" || true
+          echo "=== enlaces y scripts ==="; grep -oE '(href|src)="[^"]+"' page.html | sort -u | head -150
+          echo "=== api/json ==="; grep -oE '["'"'"'](/api/[^"'"'"']+|https?://[^"'"'"']*(api|json|feed|rss)[^"'"'"']*)["'"'"']' page.html | sort -u | head -60
+          echo "=== texto ==="; sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' page.html | tr -s ' \n' | head -c 6000
