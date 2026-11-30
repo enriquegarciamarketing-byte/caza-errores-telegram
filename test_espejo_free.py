@@ -187,3 +187,25 @@ def test_morralla_fuera():
     barato = {**ITEM, "title": "Esselte Separadores de plástico", "price": 1.2, "saving_basis": 4.99}
     res = ef.procesar(_post(), FakeAPI(barato), None, {}, dict(ef.DEFAULTS), False, True, resolve)
     assert "muy barato" in res
+
+
+def test_texto_encima_de_la_foto(tmp_path, monkeypatch):
+    """30/11/2026: como Chollometro, el texto arriba y la foto grande debajo en el mismo mensaje."""
+    rules = cn.rules_from(cn.load_json(cn.CONFIG_PATH, {}))
+    assert rules.get("texto_encima_foto") is True
+    foto = tmp_path / "f.jpg"
+    foto.write_bytes(b"x")
+    monkeypatch.setattr(cn, "framed_photo", lambda *a, **k: foto)
+    enviado = {}
+
+    class TG:
+        def send_photo(self, chat, image, caption, extra=None):
+            enviado.update(extra or {})
+            return {"message_id": 9}
+
+    deal = {"asin": "B0ABCDEF12", "title": "Robot", "price": 56.0, "reference": 100.0, "discount": 44,
+            "image": "https://m.media-amazon.com/images/I/x.jpg", "ref_kind": "pvp", "drop_30": 0.0}
+    msg = cn.publish(TG(), "@cazachollos_com", deal, rules, "texto",
+                     "https://www.amazon.es/dp/B0ABCDEF12?tag=cazachollos0c-21")
+    assert enviado["show_caption_above_media"] is True and msg["texto_arriba"] is True
+    assert enviado["reply_markup"]["inline_keyboard"][0][0]["text"] == "🛒 Comprar en Amazon"

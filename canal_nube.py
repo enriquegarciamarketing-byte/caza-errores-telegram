@@ -1699,6 +1699,22 @@ def send_product_photo(tg, target, image: str) -> dict:
     return tg.send_photo(target, local, "", {"disable_notification": True})
 
 
+def _extra(rules: dict, url: str) -> dict:
+    """Botones del post y, con "texto_encima_foto": true en config (30/11/2026, Enrique: «como Chollometro»), el
+    texto arriba y la foto grande debajo, en el mismo mensaje."""
+    extra = {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))}
+    if rules.get("texto_encima_foto"):
+        extra["show_caption_above_media"] = True
+    return extra
+
+
+def _arriba(rules: dict, message: dict) -> dict:
+    """Apunta en el mensaje enviado si lleva el texto encima (al marcar AGOTADO se edita igual)."""
+    if rules.get("texto_encima_foto") and isinstance(message, dict):
+        message["texto_arriba"] = True
+    return message
+
+
 def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=print) -> dict:
     """Por defecto ("post_style": "foto") un solo mensaje: la foto del producto en grande (sobre lienzo blanco con
     "fondo_blanco": true en config), con el texto
@@ -1717,7 +1733,7 @@ def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=pri
             if deal.get("marco") or rules.get("marco_canal"):
                 framed = framed_photo(image, deal)
                 if framed:
-                    return tg.send_photo(target, framed, caption, {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+                    return _arriba(rules, tg.send_photo(target, framed, caption, _extra(rules, url)))
                 log("  No he podido preparar la imagen con el marco; sigo con la de siempre")
             if deal.get("white_canvas") or rules.get("fondo_blanco"):
                 # "fondo_blanco": true en config (todos los posts del canal) o en el post manual → la foto sobre un
@@ -1736,20 +1752,20 @@ def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=pri
                     else:
                         log("  No he podido bajar la gráfica de Keepa; mando solo la foto")
                 if padded:
-                    return tg.send_photo(target, padded, caption, {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+                    return _arriba(rules, tg.send_photo(target, padded, caption, _extra(rules, url)))
                 log("  No he podido preparar el fondo blanco; mando la foto tal cual")
             if image.startswith("http"):
-                return tg.call("sendPhoto", {"chat_id": target, "photo": full_size(image), "caption": caption,
-                                             "parse_mode": "HTML", "reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+                return _arriba(rules, tg.call("sendPhoto", {"chat_id": target, "photo": full_size(image), "caption": caption,
+                                                            "parse_mode": "HTML", **_extra(rules, url)}))
             local = ROOT / image
             if local.is_file():
-                return tg.send_photo(target, local, caption, {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+                return _arriba(rules, tg.send_photo(target, local, caption, _extra(rules, url)))
         except (RuntimeError, OSError, urllib.error.URLError) as exc:
             log(f"  No he podido mandar la foto del producto ({exc}); mando la tarjeta")
     if style == "separadas" and image:
         try:
             photo = send_product_photo(tg, target, image)
-            message = tg.send_photo(target, card, caption, {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+            message = tg.send_photo(target, card, caption, _extra(rules, url))
             message["photo_message_id"] = photo.get("message_id")
             return message
         except (RuntimeError, OSError, urllib.error.URLError) as exc:
@@ -1770,7 +1786,7 @@ def publish(tg, target, deal: dict, rules: dict, caption: str, url: str, log=pri
             return sent[0]
         except (RuntimeError, OSError, urllib.error.URLError) as exc:
             log(f"  No he podido mandar el álbum ({exc}); mando solo la tarjeta")
-    return tg.send_photo(target, card, caption, {"reply_markup": buttons(url, rules.get("button_style", "success"), whatsapp_button(rules))})
+    return _arriba(rules, tg.send_photo(target, card, caption, _extra(rules, url)))
 
 
 def mirror_whatsapp(deal: dict, caption: str, rules: dict, state: dict, now: datetime, test: bool = False,
@@ -1924,6 +1940,8 @@ def track_posts(tg, state: dict, now: datetime, rules: dict, log, dry: bool, fet
                     "media": [{"id": i, "media": {"type": "photo", "media": f}} for i, f in zip(ids, post["slides"])]},
                     **keep})
             else:
+                if post.get("texto_arriba"):
+                    keep["show_caption_above_media"] = True  # que al marcarlo no se baje el texto
                 tg.call("editMessageCaption", {"chat_id": post["chat"], "message_id": post["message_id"],
                                                "caption": caption[:1024], "parse_mode": "HTML", **keep})
             post["ended"] = int(now.timestamp())
@@ -2174,6 +2192,7 @@ def run(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None, resolv
                 "asin": deal["asin"], "jl_id": deal["jl_id"], "price": deal["price"],
                 "reference": deal["reference"], "t": int(now.timestamp()), "url": url, "chat": target,
                 "message_id": int(message["message_id"]), "caption": caption, "title": deal["title"][:140], "photo_message_id": message.get("photo_message_id"), "slides": message.get("slides") or [],
+                "texto_arriba": bool(message.get("texto_arriba")),
                 "label": deal.get("interest_label") or "",
                 "brand": deal.get("brand") or item.get("brand") or "",
             }
@@ -2880,6 +2899,7 @@ def run_manual(args, cfg: dict, state: dict, now: datetime, tg=None, log=print) 
         state.setdefault("posts", []).append({
             "asin": deal["asin"], "jl_id": "", "price": deal["price"], "reference": deal["reference"],
             "t": int(now.timestamp()), "url": url, "chat": target, "message_id": int(message["message_id"]), "photo_message_id": message.get("photo_message_id"), "slides": message.get("slides") or [],
+            "texto_arriba": bool(message.get("texto_arriba")),
             "caption": caption, "title": deal["title"][:140], "manual": True,
             "brand": deal.get("brand") or known_brand(deal["title"], rules),
         })
