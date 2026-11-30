@@ -502,10 +502,14 @@ def main() -> int:
     state.setdefault("ultimo", {})
     fin = time.time() + args.minutos * 60
     log(f"Vigía free en marcha {args.minutos:.0f} min sobre {', '.join(conf['fuentes'])}")
+    import codigo_fresco
+    fresco = codigo_fresco.Fresco(log=log)
     while time.time() < fin:
         start = time.time()
         conf = reglas()  # las fuentes y los cupos se leen en cada vuelta: un canal nuevo entra sin reiniciar
         vuelta(api, tg, state, conf, args.privado, args.seco)
+        if fresco.cambiado():
+            break
         time.sleep(max(1.0, float(conf["cada_segundos"]) - (time.time() - start)))
     log("Fin de la vigilancia, paso el relevo")
     return 0

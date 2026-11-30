@@ -62,6 +62,13 @@ def _degradado(w: int, h: int, izq: tuple = ROJO_IZQ, der: tuple = ROJO_DER) -> 
     return fila.resize((w, h))
 
 
+def _aguila(alto: int) -> Image.Image:
+    """Máscara (L) del águila de la marca (30/11/2026): sale de su canal alfa."""
+    a = Image.open(LOGOS / "aguila.png").convert("RGBA").split()[3]
+    a = a.crop(a.getbbox())
+    return a.resize((round(a.width * alto / a.height), alto), Image.LANCZOS)
+
+
 def _glifo(nombre: str, alto: int) -> Image.Image:
     """Máscara (L) del logo. «telegram»: solo el avión. «whatsapp_completo»: el logo entero que pasó Enrique
     (bocadillo con el teléfono hueco, 26/11/2026)."""
@@ -92,7 +99,7 @@ def caja_tarjeta(size: tuple[int, int]) -> tuple[int, int, float] | None:
 
 
 def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegram", paleta: str = "rojo") -> Image.Image:
-    """Sirve para cualquier tamaño: las medidas están pensadas para 1000 px de ancho y se escalan (la tarjeta del
+    """Pestaña con el águila de la marca, el nombre y el @. Sirve para cualquier tamaño: las medidas están pensadas para 1000 px de ancho y se escalan (la tarjeta del
     premium mide 1000 y la foto del free, 2560)."""
     tarjeta = tarjeta.convert("RGB")
     pal = PALETAS.get(paleta, PALETAS["rojo"])
@@ -105,10 +112,13 @@ def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegr
     # Medidas de la pestaña según lo que lleva dentro
     f1, f2 = _font(round(36 * u * S), b"ExtraBold"), _font(round(28 * u * S), b"Medium")
     medir = ImageDraw.Draw(Image.new("L", (1, 1)))
-    glifo = _glifo(logo, round((38 if logo.endswith("_completo") else 30) * u * S))
-    g1, g2, pad = 16 * u * S, 18 * u * S, round(34 * u)
+    # Pestaña: águila de la marca + nombre + @. En WhatsApp va además su logo delante de «en WhatsApp».
+    aguila = _aguila(round(44 * u * S))
+    glifo = _glifo(logo, round(32 * u * S)) if logo.startswith("whatsapp") else None
+    g1, g2, g3, pad = 14 * u * S, 18 * u * S, 10 * u * S, round(30 * u)
     w1, w2 = medir.textlength(nombre, font=f1), medir.textlength(handle, font=f2)
-    ancho = round((glifo.width + g1 + w1 + g2 + w2) / S) + 2 * pad
+    wg = glifo.width + g3 if glifo is not None else 0
+    ancho = round((aguila.width + g1 + w1 + g2 + wg + w2) / S) + 2 * pad
     x0, y0, y1 = (W - ancho) // 2, B, B + P
 
     # Máscaras supermuestreadas: tarjeta redondeada y pestaña con empalmes cóncavos
@@ -130,10 +140,15 @@ def enmarcar(tarjeta: Image.Image, nombre: str, handle: str, logo: str = "telegr
     cd = ImageDraw.Draw(capa)
     cy = (y0 + P / 2 - 2 * u) * S
     x = (x0 + pad) * S
-    capa.paste(Image.new("RGBA", glifo.size, (*pal["glifo"], 255)), (round(x), round(cy - glifo.height / 2)), glifo)
-    x += glifo.width + g1
+    capa.paste(Image.new("RGBA", aguila.size, (*pal["glifo"], 255)), (round(x), round(cy - aguila.height / 2 - u * S)),
+               aguila)
+    x += aguila.width + g1
     cd.text((x, cy), nombre, font=f1, fill=(255, 255, 255, 255), anchor="lm")
     x += w1 + g2
+    if glifo is not None:
+        capa.paste(Image.new("RGBA", glifo.size, (*pal["handle"], 255)), (round(x), round(cy - glifo.height / 2 + u * S)),
+                   glifo)
+        x += glifo.width + g3
     cd.text((x, cy + u * S), handle, font=f2, fill=(*pal["handle"], 255), anchor="lm")
 
     m_tarjeta = m_tarjeta.resize((W, H), Image.LANCZOS)

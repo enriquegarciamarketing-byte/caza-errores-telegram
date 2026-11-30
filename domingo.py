@@ -77,9 +77,10 @@ def imagen(canal: str, out: Path) -> Path:
         mk = Image.new("L", circ.size, 0)
         ImageDraw.Draw(mk).ellipse((0, 0, circ.width - 1, circ.height - 1), fill=255)
         im.paste(circ, (round(cx - r), round(cy - r)), mk)
-        g = mc._glifo(logo, round((60 if logo.endswith("_completo") else 50) * u))
-        im.paste(pal["glifo"], (round(cx - g.width / 2 + (0 if logo.endswith("_completo") else -3 * u)),
-                                   round(cy - g.height / 2)), g)
+        # Los canales de Telegram llevan el águila, como sus fotos de perfil; WhatsApp, su logo
+        aguila = not logo.startswith("whatsapp")
+        g = mc._aguila(round(52 * u)) if aguila else mc._glifo(logo, round(60 * u if logo.endswith("_completo") else 50 * u))
+        im.paste(pal["glifo"], (round(cx - g.width / 2), round(cy - g.height / 2)), g)
         tx = cx + r + 36 * u
         d.text((tx, yy + 66 * u), nombre, font=f(round(40 * u), b"ExtraBold"), fill=DARK, anchor="ls")
         d.text((tx, yy + 108 * u), enlace, font=f(round(27 * u), b"Bold"), fill=mc.NARANJA, anchor="ls")

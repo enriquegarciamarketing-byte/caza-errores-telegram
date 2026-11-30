@@ -140,6 +140,10 @@ def merge_states(local: dict, remote: dict) -> dict:
             values = [x.get(field) for x in (old, post) if x.get(field)]
             if values:
                 combined[field] = max(values)
+        # 30/11/2026: la imagen del post se ha podido cambiar después (marca nueva); gana la más reciente
+        newest = max((old, post), key=lambda x: x.get("vista_t") or 0)
+        if newest.get("vista_t"):
+            combined["vista_previa"], combined["vista_t"] = newest.get("vista_previa"), newest["vista_t"]
         posts[key(post)] = combined
     merged["posts"] = sorted(posts.values(), key=lambda post: post.get("t") or 0)
     seen = dict((remote or {}).get("seen") or {})

@@ -625,9 +625,13 @@ def main() -> int:
         return repasar(args.repasar, args.dias, api, tg, state, args.privado, args.seco, lector)
     fin = time.time() + args.minutos * 60
     log(f"Vigía en marcha {args.minutos:.0f} min sobre {', '.join(CANALES)}")
+    import codigo_fresco
+    fresco = codigo_fresco.Fresco(log=log)
     while time.time() < fin:
         start = time.time()
         vuelta(api, tg, state, args.privado, args.seco, lector)
+        if fresco.cambiado():
+            break
         time.sleep(max(1.0, CADA - (time.time() - start)))
     log("Fin de la vigilancia, paso el relevo")
     return 0

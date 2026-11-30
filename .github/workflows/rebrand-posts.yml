@@ -1,0 +1,68 @@
+name: Marca nueva en los últimos posts
+
+# 30/11/2026: rehace la imagen de los últimos posts del premium y del free con la marca de ahora (rojo / negro y rojo,
+# águila en la pestaña), sin tocar texto ni botones. Se lanza al subir muestras/rebrand.json:
+#   {"premium": 5, "free": 10, "privado": false}
+# Antes reinicia los vigías (corren horas con el código con el que arrancaron) para que lo siguiente ya salga bien.
+on:
+  push:
+    branches: [main]
+    paths: ["muestras/rebrand.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rebrand-posts
+  cancel-in-progress: false
+
+env:
+  ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Reiniciar los vigías con el código nuevo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in vigia-canales.yml vigia-free.yml; do
+            for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow "$wf" --status in_progress --json databaseId -q '.[].databaseId'); do
+              echo "Paro $wf ($id): su relevo arranca otro con el código nuevo"
+              gh run cancel -R "$GITHUB_REPOSITORY" "$id" || true
+            done
+          done
+      - name: Esperar a que acaben los escáneres que arrancaron con el código viejo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          inicio="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in $(seq 1 60); do
+            viejos=$(gh run list -R "$GITHUB_REPOSITORY" --workflow scan-deals.yml --status in_progress \
+              --json createdAt -q "[.[] | select(.createdAt < \"$inicio\")] | length")
+            [ "${viejos:-0}" = "0" ] && break
+            echo "Escáner viejo en marcha ($viejos), espero…"; sleep 20
+          done
+          sleep 45  # que los vigías parados guarden su memoria
+          git fetch -q origin main && git reset -q --hard origin/main
+      - name: Rehacer los posts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
+        run: python -u tools/rebrand_posts.py muestras/rebrand.json
+      - name: Guardar memoria y resultado
+        if: always()
+        run: bash tools/guardar_memoria.sh "Marca nueva en los últimos posts" state/canal_nube.json state/premium_manual.json muestras/rebrand-resultado.json

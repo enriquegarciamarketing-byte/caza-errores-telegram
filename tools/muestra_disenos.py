@@ -16,8 +16,8 @@ import privado  # noqa: E402
 from scanner import Telegram  # noqa: E402
 
 PIES = {
-    "1-caza-chollos": "🛒 Caza Chollos · nuevo diseño en rojo y blanco",
-    "2-caza-errores": "⚡ Caza Errores · nuevo diseño en negro y rojo",
+    "1-caza-chollos": "🛒 Caza Chollos · rojo y blanco, con el águila en la pestaña",
+    "2-caza-errores": "⚡ Caza Errores · negro y rojo, con el águila en la pestaña",
     "3-whatsapp": "📲 WhatsApp · mismo diseño que Caza Chollos",
     "4-caza-errores-agotado": "Caza Errores · así queda un error agotado",
     "5-domingo-caza_errores": "📅 Post del domingo · Caza Errores",
