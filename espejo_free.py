@@ -69,6 +69,8 @@ TEXT_RE = re.compile(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</di
 TIME_RE = re.compile(r'<time[^>]+datetime="([^"]+)"')
 AMAZON_EN_HTML = re.compile(
     r'https?:(?:\\?/){2}(?:www\.)?(?:amazon\.es|amzn\.to|amzn\.eu|link\.amazon)(?:\\?/)[^\s"\'<>\\]*(?:\\/[^\s"\'<>\\]*)*')
+# Ficha de Chollometro (chollo.to lleva ahí): el botón «Ir al chollo» es /visit/…, que redirige a la tienda.
+VISIT_RE = re.compile(r'["\']((?:https?:(?:\\?/){2}[^"\'\s<>]*?)?(?:\\?/)visit(?:\\?/)[^"\'\s<>]+)["\']')
 REFRESH_RE = re.compile(r'(?:http-equiv=["\']?refresh["\']?[^>]*?url=|location(?:\.href)?\s*=\s*|'
                         r'location\.replace\(\s*)["\']?([^"\'>\s)]+)', re.I)
 
@@ -208,6 +210,10 @@ def resolver(url: str, saltos: int = 10, opener=None, traza: list | None = None)
         m = AMAZON_EN_HTML.search(cuerpo)
         if m:
             actual = html.unescape(m.group(0).replace("\\/", "/"))
+            continue
+        v = VISIT_RE.search(html.unescape(cuerpo))
+        if v and "/visit/" not in actual:
+            actual = urllib.parse.urljoin(actual, html.unescape(v.group(1).replace("\\/", "/")))
             continue
         r = REFRESH_RE.search(cuerpo)
         if r:
