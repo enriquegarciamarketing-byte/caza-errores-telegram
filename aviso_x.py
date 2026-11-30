@@ -124,7 +124,7 @@ def gif(current: float, reference: float | None, when: str, nombre: str, canal: 
 
 
 # 29/11/2026 (Enrique): el GIF con la marca de Caza Errores y su t.me para llevar tráfico al canal. Mismo marco
-# naranja con pestaña que las tarjetas; el hueco blanco está calculado para que el GIF final quede en 1280×720.
+# con pestaña que las tarjetas; el hueco blanco está calculado para que el GIF final quede en 1280×720.
 HUECO = (1208, 570)
 
 

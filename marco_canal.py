@@ -1,6 +1,7 @@
 """Marco de canal para las tarjetas (26/11/2026, Enrique eligió la «muesca integrada»).
 
-La tarjeta de siempre va dentro de un marco con el degradado naranja de la píldora del precio, y el marco entra en
+La tarjeta de siempre va dentro de un marco con el degradado de la marca (30/11/2026: rojo en Caza Chollos y
+WhatsApp, negro en Caza Errores), y el marco entra en
 la tarjeta por arriba con una pestaña de curvas suaves: logo (solo el avión de Telegram o el teléfono de WhatsApp)
 en blanco, nombre del canal en negrita y el @ más suave. Formas y texto se dibujan a 4x y se reducen, para que los
 bordes salgan finos y sin dientes de sierra.
@@ -210,7 +211,7 @@ def enmarcar_canal(tarjeta: Image.Image, canal: str) -> Image.Image:
 
 
 def guardar(im: Image.Image, out: Path, quality: int = 96) -> Path:
-    """JPEG sin submuestreo de color (4:4:4): los bordes naranjas y el texto no se emborronan."""
+    """JPEG sin submuestreo de color (4:4:4): los bordes de color y el texto no se emborronan."""
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, quality=quality, subsampling=0, optimize=True)
     return out

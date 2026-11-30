@@ -1,5 +1,5 @@
 """Imagen del resumen de la noche (26/11/2026): el top 5 de chollos del día con la misma línea gráfica que las
-tarjetas (marco naranja con la pestaña del canal, fuente Figtree, píldora de precio con el degradado de la marca).
+tarjetas (marco del canal con su pestaña, fuente Figtree, píldora de precio con el degradado de la marca).
 
 Sin fotos de Amazon: las normas de afiliados no dejan componerlas en un collage, y ya salen en cada post.
 Se dibuja todo a 2x y se reduce para que el texto y las curvas salgan finos."""

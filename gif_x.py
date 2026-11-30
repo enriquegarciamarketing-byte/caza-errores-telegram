@@ -3,7 +3,7 @@ que se vea como un chollo que hay que comprar sí o sí»).
 
 Diseño (hueco blanco del marco de canal, 1208×570):
 - Izquierda, de arriba abajo: etiqueta (CHOLLO / MITAD DE PRECIO / ERROR DE PRECIO), precio de antes en gris que se
-  tacha (ancla), precio de hoy ENORME en el rojo-naranja de la marca que baja contando (el ojo sigue la bajada),
+  tacha (ancla), precio de hoy ENORME en el rojo de la marca que baja contando (el ojo sigue la bajada),
   píldora verde «AHORRAS X€» (ganancia en euros, concreta) y la hora del precio con «puede cambiar en cualquier
   momento» (urgencia, y la hora la pide Amazon).
 - Derecha: sello estrellado con el -% que entra rebotando y gira un poco (el clásico «oferta» que se reconoce
@@ -24,7 +24,7 @@ FPS = 20
 
 INK = (17, 17, 17)
 GRIS = (128, 128, 128)
-ROJO = (214, 52, 14)          # precio de hoy (rojo-naranja de la marca)
+ROJO = (217, 15, 44)          # precio de hoy (rojo de marca para texto, #D90F2C)
 NAR_A, NAR_B = (255, 74, 94), (212, 18, 46)  # 30/11/2026: rojo de marca
 VERDE = (22, 150, 72)
 BLANCO = (255, 255, 255)
@@ -62,7 +62,7 @@ def etiqueta(pct: int | None) -> str:
 
 
 def _sello(pct: int, r: int = 168) -> Image.Image:
-    """Sello estrellado naranja con el -% en blanco, dibujado a 3x para bordes finos."""
+    """Sello estrellado rojo con el -% en blanco, dibujado a 3x para bordes finos."""
     S = 3; R = r * S; n = 22
     size = 2 * R + 40 * S
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))

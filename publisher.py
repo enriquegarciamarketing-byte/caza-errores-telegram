@@ -365,14 +365,15 @@ TRIP_CLOSERS = (
 )
 TRIP_WORDS = ("viaje", "vuelo", "crucero", "hotel", "vacaciones")
 DEAL_LOGO = ROOT / "images" / "logo-caza-chollos.png"
-# Paleta de Caza Chollos (canal free), sacada del naranja del logo de los cuchillos.
-BRAND_ORANGE = "#FF2540"  # 30/11/2026: rojo de marca (antes naranja #FE6A00)
-BRAND_TINT = "#FFF1E6"
-BRAND_TINT_LINE = "#FAD6BC"
-# Paleta del canal premium (Caza Errores), sin cambios.
-PREMIUM_ORANGE = "#FF9900"
-PREMIUM_TINT = "#FFF5E8"
-PREMIUM_TINT_LINE = "#F6E2C8"
+# 30/11/2026: marca nueva con el águila. Los dos canales usan el rojo de marca #FF2540 en la tarjeta (antes naranja
+# #FE6A00 en el free y #FF9900 en el premium); lo que los distingue es el logo (Caza Chollos rojo y blanco,
+# Caza Errores negro y rojo). Los nombres «ORANGE» se mantienen para no romper nada.
+BRAND_ORANGE = "#FF2540"
+BRAND_TINT = "#FFEEF0"
+BRAND_TINT_LINE = "#FBC8CF"
+PREMIUM_ORANGE = "#E0102C"  # un punto más oscuro, para que las dos paletas sigan siendo distintas en el código
+PREMIUM_TINT = "#F4F5F5"
+PREMIUM_TINT_LINE = "#DDE0E3"
 
 
 def _trim_white(image: Image.Image, pad: int = 6) -> Image.Image:
@@ -386,7 +387,7 @@ def _trim_white(image: Image.Image, pad: int = 6) -> Image.Image:
 
 
 def _card_palette(logo_path) -> tuple[str, str, str]:
-    """Naranja y tonos suaves de la tarjeta según el canal: el logo de Caza Chollos marca la paleta free."""
+    """Color de marca y tonos suaves de la tarjeta según el canal: el logo de Caza Chollos marca la paleta free."""
     try:
         free = logo_path is not None and Path(logo_path).resolve() == DEAL_LOGO.resolve()
     except OSError:
@@ -517,7 +518,7 @@ def _resale_panels(draw, offer, info_x, info_width, savings_pct, ink, orange, mu
 def _resale_lower(draw, offer, resale, info_x, info_width, ink, orange, muted, green):
     """Precio actual y bloque de reventa (Wallapop + beneficio)."""
     cur_box = (info_x, 528, 1028, 708)
-    draw.rounded_rectangle(cur_box, radius=24, fill="#FFF5E8", outline="#F6E2C8", width=2)
+    draw.rounded_rectangle(cur_box, radius=24, fill=PREMIUM_TINT, outline=PREMIUM_TINT_LINE, width=2)
     draw.text((info_x + 24, 546), ("PRECIO DEL ERROR" if offer.get("sold_out") else "PRECIO ACTUAL"), font=_font(22, bold=True), fill=muted)
     price_font = _font(72, bold=True)
     price_text = euro(offer["current"])
@@ -646,7 +647,7 @@ def _place_product(canvas, photo_box, offer: dict) -> None:
 
 
 def _price_only_panel(draw, offer: dict, info_x: int, info_width: int, orange: str, muted: str,
-                      tint: str = "#FFF5E8", tint_line: str = "#F6E2C8") -> None:
+                      tint: str = PREMIUM_TINT, tint_line: str = PREMIUM_TINT_LINE) -> None:
     """Sin PVP fiable: una sola caja de precio, del mismo alto que el bloque completo."""
     box = (info_x, 420, 1028, 980)
     draw.rounded_rectangle(box, radius=24, fill=tint, outline=tint_line, width=2)

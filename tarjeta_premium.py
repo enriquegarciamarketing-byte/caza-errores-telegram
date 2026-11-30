@@ -2,7 +2,7 @@
 
 Diseño fijado el 17/11/2026 para cumplir Amazon Afiliados: foto del producto sobre blanco, panel
 «PRECIO EN AMAZON · recomendado vs. hoy» con badge -%, fecha y hora del precio, precio recomendado tachado,
-precio actual en píldora naranja y el aviso de afiliado al pie. Sin logo de Amazon, sin Keepa ni historial.
+precio actual en píldora roja y el aviso de afiliado al pie. Sin logo de Amazon, sin Keepa ni historial.
 Con agotado=True sale en blanco y negro con el sello AGOTADO en medio.
 
 Uso suelto: python tarjeta_premium.py <foto> <recomendado> <actual> "<dd/mm · hh:mm>" <salida.jpg> [--agotado]
@@ -48,7 +48,7 @@ def sellar(im: Image.Image, motivo: str = "agotado") -> Image.Image:
     motivo «agotado» → AGOTADO (no se puede comprar a ningún precio); «terminada» → OFERTA TERMINADA
     (sigue a la venta pero más cara). Mismo sello que las tarjetas marcadas a mano el 17/11/2026."""
     import marco_canal
-    caja = marco_canal.caja_tarjeta(im.size)  # 26/11/2026: tarjeta dentro del marco naranja del canal
+    caja = marco_canal.caja_tarjeta(im.size)  # 26/11/2026: tarjeta dentro del marco del canal
     ox, oy, k = caja if caja else (0, 0, im.width / 1000)
     gray = ImageOps.grayscale(im.convert("RGB")).point(lambda v: int(v * 0.9 + 25))
     out = gray.convert("RGB")
@@ -73,7 +73,7 @@ def sellar(im: Image.Image, motivo: str = "agotado") -> Image.Image:
 
 def es_blanco_y_negro(im: Image.Image) -> bool:
     """True si la tarjeta ya está en blanco y negro (ya marcada como terminada): no se vuelve a sellar.
-    Mira la píldora del precio (abajo a la derecha), que en color es naranja y lejos del sello."""
+    Mira la píldora del precio (abajo a la derecha), que en color es roja y lejos del sello."""
     import marco_canal
     caja = marco_canal.caja_tarjeta(im.size)
     if caja:  # enmarcada: se mira la píldora de la tarjeta de dentro
@@ -179,14 +179,14 @@ def _resto(im, current, agotado, out, marco=None):
     d.line((40, 980, 500 - aw / 2 - 16, 980), fill=(170, 170, 170), width=1)
     d.line((500 + aw / 2 + 16, 980, 960, 980), fill=(170, 170, 170), width=1)
 
-    if marco:  # 26/11/2026: marco naranja con la pestaña del canal (marco_canal.py)
+    if marco:  # 26/11/2026: marco del canal con su pestaña (marco_canal.py)
         import marco_canal
         im = marco_canal.enmarcar_canal(im, marco)
     if agotado:
         im = sellar(im, "agotado")
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, quality=96, subsampling=0, optimize=True)  # 4:4:4, sin emborronar naranjas ni textos
+    im.save(out, quality=96, subsampling=0, optimize=True)  # 4:4:4, sin emborronar colores ni textos
 
 
 if __name__ == "__main__":

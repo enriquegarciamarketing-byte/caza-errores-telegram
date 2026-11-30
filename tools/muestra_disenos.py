@@ -20,6 +20,14 @@ PIES = {
     "2-caza-errores": "⚡ Caza Errores · nuevo diseño en negro y rojo",
     "3-whatsapp": "📲 WhatsApp · mismo diseño que Caza Chollos",
     "4-caza-errores-agotado": "Caza Errores · así queda un error agotado",
+    "5-domingo-caza_errores": "📅 Post del domingo · Caza Errores",
+    "5-domingo-cazachollos": "📅 Post del domingo · Caza Chollos",
+    "5-domingo-whatsapp": "📅 Post del domingo · WhatsApp",
+    "6-resumen-noche-cazachollos": "🌙 Resumen de las 23:59 · top 5",
+    "7-gif-x-caza_errores-ultimo-fotograma": "🎞️ GIF de X · Caza Errores (último fotograma)",
+    "7-gif-x-cazachollos-ultimo-fotograma": "🎞️ GIF de X · Caza Chollos (último fotograma)",
+    "8-tarjeta-manual-caza-errores": "🃏 Tarjeta manual con el logo nuevo · Caza Errores",
+    "8-tarjeta-manual-caza-chollos": "🃏 Tarjeta manual con el logo nuevo · Caza Chollos",
 }
 
 

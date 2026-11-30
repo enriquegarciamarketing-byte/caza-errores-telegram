@@ -68,15 +68,17 @@ def imagen(canal: str, out: Path) -> Path:
         yy = y + i * (alto + gap)
         x1 = W * S - mx
         d.rounded_rectangle((mx, yy, x1, yy + alto), 30 * u, fill="white", outline=BORDER, width=round(2 * u))
-        # Icono: círculo con el degradado de la marca y el logo en blanco
+        # Icono: círculo con los colores del canal (30/11/2026: Caza Errores negro con el logo rojo; el resto rojo
+        # con el logo blanco), igual que sus fotos de perfil
         r = 62 * u
         cx, cy = mx + 40 * u + r, yy + alto / 2
-        circ = mc._degradado(round(2 * r), round(2 * r))
+        pal = mc.PALETAS[mc.CANALES[otro][3]] if otro in mc.CANALES else mc.PALETAS["rojo"]
+        circ = mc._degradado(round(2 * r), round(2 * r), *pal["marco"])
         mk = Image.new("L", circ.size, 0)
         ImageDraw.Draw(mk).ellipse((0, 0, circ.width - 1, circ.height - 1), fill=255)
         im.paste(circ, (round(cx - r), round(cy - r)), mk)
         g = mc._glifo(logo, round((60 if logo.endswith("_completo") else 50) * u))
-        im.paste((255, 255, 255), (round(cx - g.width / 2 + (0 if logo.endswith("_completo") else -3 * u)),
+        im.paste(pal["glifo"], (round(cx - g.width / 2 + (0 if logo.endswith("_completo") else -3 * u)),
                                    round(cy - g.height / 2)), g)
         tx = cx + r + 36 * u
         d.text((tx, yy + 66 * u), nombre, font=f(round(40 * u), b"ExtraBold"), fill=DARK, anchor="ls")
