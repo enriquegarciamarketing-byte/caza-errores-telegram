@@ -26,8 +26,6 @@ PIES = {
     "6-resumen-noche-cazachollos": "🌙 Resumen de las 23:59 · top 5",
     "7-gif-x-caza_errores-ultimo-fotograma": "🎞️ GIF de X · Caza Errores (último fotograma)",
     "7-gif-x-cazachollos-ultimo-fotograma": "🎞️ GIF de X · Caza Chollos (último fotograma)",
-    "8-tarjeta-manual-caza-errores": "🃏 Tarjeta manual con el logo nuevo · Caza Errores",
-    "8-tarjeta-manual-caza-chollos": "🃏 Tarjeta manual con el logo nuevo · Caza Chollos",
 }
 
 
