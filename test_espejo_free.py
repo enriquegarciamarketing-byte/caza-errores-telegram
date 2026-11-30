@@ -247,3 +247,14 @@ def test_sin_token_sale_como_foto(tmp_path, monkeypatch):
     foto = tmp_path / "f.jpg"
     foto.write_bytes(b"x")
     assert imagen_publica.subir(foto) is None
+
+
+def test_cupon_de_amazon_precio_final_y_una_linea():
+    """30/11/2026: con cupón, el precio del post es el final y sale solo «🎟️ Aplica el cupón de X€»."""
+    resolve = lambda url: "https://www.amazon.es/dp/B0ABCDEF12?tag=otro-21"
+    post = _post()
+    post["texto"] += "\nEnviado por Amazon.✅Aplicar cupón de 5€ 🛡"
+    res = ef.procesar(post, FakeAPI(ITEM), None, {"ultimo": {}}, dict(ef.DEFAULTS), False, True, resolve)
+    final = cn.price_tag(ITEM["price"] - 5)
+    assert f"💶 PRECIO: <b>{final}</b>" in res
+    assert "🎟️ Aplica el cupón de 5€" in res

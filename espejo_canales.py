@@ -297,6 +297,8 @@ def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta
         lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI +{venta['roi']}%")
 
     detalles = []
+    if extra.get("cupon"):  # 30/11/2026: «🎟️ Aplica el cupón de 10€» (el precio ya lo lleva descontado)
+        detalles.append(extra["cupon"])
     if tipo == "warehouse":
         estado = (extra.get("estado") or "").replace("Reacondicionado - ", "").strip()
         detalles.append("♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
@@ -421,6 +423,7 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
         log(f"  {origen}: {asin} vetado («{veto}»), no lo publico")
         return
     basis = live.get("saving_basis")
+    api_price_raw = live["price"]  # el de la API (sin cupón), antes de que lo cambien los precios de Kevin
     live["reference"] = basis if basis and basis > live["price"] else None
     import precios_kevin
     if post["canal"] in PRECIOS_EN_TEXTO:  # 25/11/2026: sus precios van en el texto, no en una tarjeta
@@ -454,7 +457,25 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
     elif post["canal"] not in PRECIOS_EN_TEXTO:
         log(f"  {asin}: no leo los precios de la tarjeta de Kevin, uso los de la API")
 
+    # 30/11/2026 (Enrique): con cupón de Amazon, precio final con el cupón aplicado y la línea «🎟️ Aplica el
+    # cupón de X€». La API no da cupones: se lee del texto del post. Si el precio que da el post ya es más bajo
+    # que el de la API, el cupón ya viene descontado y solo se añade la línea.
+    import cupones
+    cupon = cupones.desde_texto(post.get("texto") or "")
+    if cupon:
+        api_price = float(api_price_raw) if api_price_raw else None
+        if api_price is None or live["price"] >= api_price - 0.009:
+            final = cupones.aplicar(float(live["price"]), cupon)
+            if final < live["price"]:
+                log(f"  {asin}: cupón → {live['price']} pasa a {final}")
+                live["price"] = final
+            else:
+                cupon = None
+        if cupon and live.get("reference") and live["reference"] <= live["price"]:
+            live["reference"] = None
     extra = datos_post(post["texto"])
+    if cupon:
+        extra["cupon"] = cupones.linea(cupon)
     nombre = extra.get("nombre") or titulo_corto(live.get("title") or "")
     venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"]) \
         if post["canal"] in REVENTA_CANALES else None

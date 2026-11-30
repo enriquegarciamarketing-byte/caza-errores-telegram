@@ -341,6 +341,15 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     price = float(live["price"])
     basis = live.get("saving_basis")
     reference = float(basis) if basis and float(basis) > price else None
+    # 30/11/2026 (Enrique): con cupón de Amazon, el precio del post es el final con el cupón ya aplicado y sale
+    # una sola línea «🎟️ Aplica el cupón de X€». La API no da cupones: se lee del texto del canal de origen.
+    import cupones
+    cupon = cupones.desde_texto(post.get("texto") or "")
+    if cupon and cupones.aplicar(price, cupon) < price:
+        log(f"  {asin}: cupón {cupones.linea(cupon)[3:]} → {cn.euro(price)} pasa a {cn.euro(cupones.aplicar(price, cupon))}")
+        price = cupones.aplicar(price, cupon)
+    else:
+        cupon = None
     if not reference:
         return f"{asin}: la ficha de Amazon no tiene precio tachado ({cn.euro(price)})"
     pct = cn.discount_pct(price, reference)
@@ -363,7 +372,8 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     try:
         deal = cn.manual_deal({"asin": asin, "title": title, "price": price, "reference": reference,
                                "image": live["image"], "ref_kind": "pvp",
-                               "seen_at": f"{now.astimezone(MADRID):%H:%M}"}, rules)
+                               "seen_at": f"{now.astimezone(MADRID):%H:%M}",
+                               "lines": [cupones.linea(cupon)] if cupon else []}, rules)
     except ValueError as exc:
         return f"{asin}: {exc}"
     deal.update({"interest": gusto.get("score") or 0, "interest_label": gusto.get("label") or "",
