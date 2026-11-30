@@ -1,0 +1,71 @@
+name: Vigilar free @cazachollos_com (cada 30 min)
+
+# 30/11/2026 (Enrique): cada 30 minutos mira en Amazon si los chollos del canal free siguen en stock.
+# Si se agotan, solo la imagen pasa a blanco y negro con el sello AGOTADO; el texto y los botones
+# (también «Comprar en Amazon», por si vuelve) se quedan igual. Ver free_vigilar.py.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "normal · prueba (mira todo pero no edita) · ejemplo (te manda al privado cómo quedaría un post agotado)"
+        required: false
+        default: normal
+        type: choice
+        options: [normal, prueba, ejemplo]
+      mensaje:
+        description: "Con modo ejemplo: número del post del canal (vacío = el último)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilar-free
+  cancel-in-progress: false
+
+env:
+  ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Pasada por el canal free
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # La imagen sellada de los posts con la imagen dentro del texto se sube a la rama «imagenes».
+          GITHUB_TOKEN: ${{ github.token }}
+          AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}
+          AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET || secrets.AMAZON_CREATORS_CLIENT_SECRET }}
+        run: |
+          MODO="${{ inputs.modo || 'normal' }}"
+          ARGS=()
+          if [ "$MODO" = "prueba" ]; then ARGS+=(--prueba); fi
+          if [ "$MODO" = "ejemplo" ]; then
+            if [ -n "${{ inputs.mensaje }}" ]; then ARGS+=(--ejemplo "${{ inputs.mensaje }}"); else ARGS+=(--ejemplo); fi
+          fi
+          python -u free_vigilar.py "${ARGS[@]}"
+      - name: Guardar memoria de la vigilancia
+        if: always() && (inputs.modo || 'normal') == 'normal'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add state/free_vigilancia.json 2>/dev/null || exit 0
+            git diff --cached --quiet && exit 0
+            git commit -qm "Memoria vigilancia free [skip ci]"
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 3
+          done
