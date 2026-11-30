@@ -170,16 +170,18 @@ class _SinRedireccion(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def resolver(url: str, saltos: int = 10, opener=None) -> str | None:
+def resolver(url: str, saltos: int = 10, opener=None, traza: list | None = None) -> str | None:
     """Sigue el enlace (redirecciones HTTP, meta refresh o JavaScript) hasta una ficha de Amazon.es con ASIN."""
     import affiliate
     opener = opener or urllib.request.build_opener(_SinRedireccion)
     actual = url
     vistos = set()
+    traza = traza if traza is not None else []
     for _ in range(saltos):
         if actual in vistos:
             return None
         vistos.add(actual)
+        traza.append(actual)
         host = _host(actual)
         if host == "amazon.es" and affiliate.extract_asin(actual):
             return actual
@@ -192,6 +194,7 @@ def resolver(url: str, saltos: int = 10, opener=None) -> str | None:
                 cuerpo = resp.read(600_000).decode("utf-8", "replace")
                 final = resp.geturl() or actual
         except urllib.error.HTTPError as exc:
+            traza.append(f"HTTP {exc.code}")
             if exc.code in (301, 302, 303, 307, 308) and exc.headers.get("Location"):
                 actual = urllib.parse.urljoin(actual, exc.headers["Location"])
                 continue
@@ -210,6 +213,7 @@ def resolver(url: str, saltos: int = 10, opener=None) -> str | None:
         if r:
             actual = urllib.parse.urljoin(actual, html.unescape(r.group(1)))
             continue
+        traza.append("página sin enlace a Amazon: " + re.sub(r"\s+", " ", cuerpo[:1500]))
         return None
     return None
 
@@ -445,7 +449,14 @@ def main() -> int:
     parser.add_argument("--seco", action="store_true", help="Solo leer y decir qué publicaría")
     parser.add_argument("--probar", help="Canal cuyos últimos posts pasar por el vigía (prueba)")
     parser.add_argument("--n", type=int, default=10, help="Con --probar: cuántos posts")
+    parser.add_argument("--seguir", help="Enseña cada salto de un enlace hasta Amazon (diagnóstico)")
     args = parser.parse_args()
+    if args.seguir:
+        traza: list = []
+        final = resolver(args.seguir, traza=traza)
+        print("\n".join(traza))
+        print("→", final)
+        return 0
 
     from scanner import Telegram
     from amazon_api import CreatorsAPI
