@@ -10642,6 +10642,22 @@
    "title": "Árbol de Navidad Artificial Pure Living 180 cm Sin Luces LED",
    "manual": true,
    "brand": ""
+  },
+  {
+   "asin": "B004TQLBX6",
+   "jl_id": "",
+   "price": 51.95,
+   "reference": 74.99,
+   "t": 1796058888,
+   "url": "https://www.amazon.es/dp/B004TQLBX6?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 827,
+   "photo_message_id": null,
+   "slides": [],
+   "caption": "💥 <b>CHOLLO EN AMAZON</b>\n\n<b>Zapatillas Nike Air Monarch IV para Hombre en blanco y negro</b>\n\n💶 PRECIO: <b>51,95€</b>\n❌ (Antes: <s>74,99€</s>)\n🔥 ¡Te ahorras <b>23,04€</b>! (31 % dto.)\n🎟️ Marca el cupón de 10,39€ de la ficha y se quedan en 41,56€\nℹ️ Precio en la talla 46 EU, horma extra ancha\n\n🕒 Precio a las 18:14 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B004TQLBX6?tag=cazachollos0c-21\">amazon.es/dp/B004TQLBX6</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Zapatillas Nike Air Monarch IV para Hombre en blanco y negro",
+   "manual": true,
+   "brand": "nike"
   }
  ],
  "seen": {
@@ -10800,10 +10816,6 @@
    "why": "solo -5% frente a su mínimo de los 30 días anteriores (90,24 €)",
    "price": 85.73
   },
-  "1L0QVb1": {
-   "t": 1793466866,
-   "why": "precio fuera de rango (6.99 €)"
-  },
   "MKw0v8M": {
    "t": 1793489239,
    "why": "solo -25% frente a su mínimo de los 30 días anteriores (11,98 €)",
@@ -10833,14 +10845,6 @@
    "t": 1793713185,
    "why": "solo -29% frente a su media de los 90 días (19,99 €)",
    "price": 14.14
-  },
-  "72kdwzR": {
-   "t": 1793466866,
-   "why": "solo -34% frente a su mínimo de los 30 días anteriores (35,99 €)"
-  },
-  "MW3oJoQ": {
-   "t": 1793466866,
-   "why": "solo -33% frente a su mínimo de los 30 días anteriores (29,99 €)"
   },
   "RomAwd6": {
    "t": 1793556238,
@@ -34027,7 +34031,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795099267,
   1795113875,
   1795113988,
   1795114448,
@@ -34076,7 +34079,8 @@
   1795972402,
   1795975831,
   1795977296,
-  1796027310
+  1796027310,
+  1796058899
  ],
  "x_recent": [
   "alguien",
@@ -276859,7 +276863,7 @@
    "2026-11-27": 11,
    "2026-11-28": 5,
    "2026-11-29": 12,
-   "2026-11-30": 2
+   "2026-11-30": 3
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -276876,8 +276880,8 @@
    "2026-11-27": 11,
    "2026-11-28": 4,
    "2026-11-29": 11,
-   "2026-11-30": 2
+   "2026-11-30": 3
   },
-  "last_deal": 1796027298
+  "last_deal": 1796058888
  }
 }
