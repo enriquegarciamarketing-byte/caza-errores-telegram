@@ -205,7 +205,8 @@ def datos_post(texto: str) -> dict:
         if "etiqueta" not in out and ETIQUETAS.fullmatch(base.upper().strip("!¡ ")):
             out["etiqueta"] = clean.upper()
             continue
-        if low.startswith("precio en amazon") or "puede cambiar" in low or low.startswith("en calidad de"):
+        if low.startswith("precio en amazon") or re.search(r"pueden? cambiar", low) or low.startswith("en calidad de") \
+                or re.match(r"\d{1,2}/\d{1,2}(/\d{2,4})?\s+\d{1,2}:\d{2}", low):  # «01/12 13:55 · Los precios…»
             continue
         if line.startswith("⚠") or "embalaje" in low:
             out.setdefault("aviso", clean)
@@ -574,10 +575,18 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         log(f"  {origen}: {asin} no es de reventa («{fuera}»), solo va a Caza Chollos")
         return
     venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"])
-    flojo = fuera or filtro_reventa.motivo_sin_roi(venta, reglas_rv) \
-        or filtro_reventa.motivo_poca_cosa(nombre, live.get("title") or "", float(live["price"]), venta, reglas_rv)
+    # 01/12/2026 (Enrique, con un KIMISS a 7,69€: «no sirve para reventa, en AliExpress está más barato»): lo barato
+    # y las marcas genéricas con PVP inflado nunca van a Caza Errores, ni con -70%.
+    poca = filtro_reventa.motivo_poca_cosa(nombre, live.get("title") or "", float(live["price"]), venta, reglas_rv)
+    if poca:
+        log(f"  {origen}: {asin} {poca}, solo va a Caza Chollos")
+        return
+    flojo = fuera or filtro_reventa.motivo_sin_roi(venta, reglas_rv)
     if flojo and not directo:
         log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
+        return
+    if flojo and not filtro_reventa.marca_conocida(nombre, live.get("title") or "", reglas_rv):
+        log(f"  {origen}: {asin} -{pct_} pero marca desconocida ({flojo}), solo va a Caza Chollos")
         return
     if flojo:  # error de precio directo: sin cabecera de reventa ni ROI que no se sostiene
         log(f"  {origen}: {asin} -{pct_}%, error de precio directo aunque {flojo}")
