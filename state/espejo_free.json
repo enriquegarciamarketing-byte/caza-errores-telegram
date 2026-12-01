@@ -1,7 +1,7 @@
 {
  "ultimo": {
-  "canalninja": 184635,
-  "canaldescuentos": 47580,
+  "canalninja": 184636,
+  "canaldescuentos": 47581,
   "canaldechollos": 40282,
   "chollometro": 90253,
   "Chollos": 20954,
@@ -233,16 +233,5 @@
    "t": 1796148623
   }
  ],
- "cola": [
-  {
-   "asin": "B01AKYXUKC",
-   "segunda": false,
-   "t": 1796148440,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 372,
-    "texto": "Beurer Colcha térmica UB 75 por 49,99€ (antes 89,99€ -44%) (Ad)\n\nhttps://amzn.to/4tvz5i3"
-   }
-  }
- ]
+ "cola": []
 }
