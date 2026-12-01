@@ -6,8 +6,8 @@
   "chollometro": 90234,
   "Chollos": 20954,
   "erroresychollos": 135,
-  "erroresychollospeques": 80,
-  "hotdealsspain": 355
+  "erroresychollospeques": 81,
+  "hotdealsspain": 357
  },
  "publicados": [
   {
@@ -93,7 +93,24 @@
    "origen": "https://t.me/hotdealsspain/356",
    "message_id": 862,
    "t": 1796119705
+  },
+  {
+   "asin": "B015Q9J8ZM",
+   "origen": "https://t.me/erroresychollospeques/81",
+   "message_id": 863,
+   "t": 1796119900
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B015Q9J8ZM",
+   "segunda": false,
+   "t": 1796119724,
+   "post": {
+    "canal": "erroresychollospeques",
+    "id": 81,
+    "texto": "🤑 CHOLLAZO\n\n🛍 SMARTMAX Start Magnetic Discovery Construction\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 11:06 del 01/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+   }
+  }
+ ]
 }
