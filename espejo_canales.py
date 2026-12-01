@@ -282,13 +282,13 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
 
 def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None,
                plataforma: str | None = None) -> str:
-    """Copy de Caza Errores (01/12/2026, formato que pasó Enrique):
+    """Copy de Caza Errores (01/12/2026, versión final que pasó Enrique):
 
-        ❗️ #ErrorDePrecio #ReventaVinted (-76%)   ← 💎 #Chollo por debajo de -70%; sin reventa, la sección (#Hogar…)
+        ❗️ #ErrorPrecio #ReventaWallapop (-87%)   ← 💎 #Chollo por debajo de -70%; sin reventa, la sección (#Hogar…)
         Título corto                              ← negrita (premium_manual.caption_html)
-        💶 Precio: 21,99€
-        ♻️ Reventa: ~54€                          ← sin reventa: «🔥 Ahorro: 20,43€»
-        📈 ROI Estimado: +146%
+        💶 Precio: 2,99€
+        ♻️ En segunda mano ronda los 60€          ← sin reventa: «🔥 Ahorro: 20,43€»
+        📈 +27€ por unidad · ROI +82%             ← «por par» en calzado
         👕 Talla M / 📦 Segunda mano · estado / 🎟️ cupón / ⚠️ aviso / 🚚 plazo / 🏷️ vendedor externo (si hay)
         🛒 enlace
     Botones «Comprar en Amazon» y Caza Chollos debajo (botones_premium.py)."""
@@ -301,12 +301,14 @@ def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta
         import secciones
         etiqueta = secciones.seccion(f"{nombre} {live.get('title') or ''}",
                                      "general" if tipo == "warehouse" else tipo) or ""
-    cabecera = " ".join(x for x in ("❗️ #ErrorDePrecio" if error else "💎 #Chollo", etiqueta) if x) \
+    cabecera = " ".join(x for x in ("❗️ #ErrorPrecio" if error else "💎 #Chollo", etiqueta) if x) \
         + (f" (-{pct}%)" if pct else "")
     lines = [cabecera, "", titulo_corto(nombre, 55), "", f"💶 Precio: {eur(current)}"]
     if venta:
-        lines.append(f"♻️ Reventa: ~{venta['precio']:.0f}€")
-        lines.append(f"📈 ROI Estimado: +{venta['roi']}%")
+        texto = f"{nombre} {live.get('title') or ''}".lower()
+        unidad = "por par" if re.search(r"zapatill|zapato|bota|sandalia|deportiva|sneaker", texto) else "por unidad"
+        lines.append(f"♻️ En segunda mano ronda los {venta['precio']:.0f}€")
+        lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI +{venta['roi']}%")
     elif reference:
         lines.append(f"🔥 Ahorro: {eur(reference - current)}")
 

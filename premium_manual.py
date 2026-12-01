@@ -81,7 +81,7 @@ def pie_premium(copy: str) -> str:
     if "Visto en " in copy:
         return ""
     cabecera = next((l for l in copy.strip().splitlines() if l.strip()), "")
-    tag = "#ErrorDePrecio" if ("#ErrorDePrecio" in cabecera or "#ERROR" in cabecera) else "#Chollo"
+    tag = "#ErrorDePrecio" if re.search(r"#Error(De)?Precio|#ERROR", cabecera) else "#Chollo"
     return f"Visto en t.me/caza_errores #Publicidad {tag}"
 
 
