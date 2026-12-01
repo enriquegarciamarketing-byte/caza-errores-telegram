@@ -72,7 +72,7 @@
    "cupon": false,
    "fecha": 1794572687,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 59.16
   },
   "172": {
@@ -500,7 +500,7 @@
    "cupon": false,
    "fecha": 1795016886,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 139.0
   },
   "250": {
@@ -667,7 +667,7 @@
    "cupon": false,
    "fecha": 1795092470,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 79.95
   },
   "276": {
@@ -879,7 +879,7 @@
    "cupon": false,
    "fecha": 1795192802,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 80.76
   },
   "315": {
@@ -902,7 +902,7 @@
    "cupon": false,
    "fecha": 1795200646,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 79.9
   },
   "318": {
@@ -1009,7 +1009,7 @@
    "cupon": false,
    "fecha": 1795280069,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 79.9
   },
   "332": {
@@ -1034,7 +1034,7 @@
    "segunda": false,
    "fecha": 1795289968,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 6.55
   },
   "334": {
@@ -1085,7 +1085,7 @@
    "segunda": true,
    "fecha": 1795298925,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 187.03
   },
   "338": {
@@ -1110,7 +1110,7 @@
    "segunda": true,
    "fecha": 1795304542,
    "estado": "vivo",
-   "comprobado": 1796125138
+   "comprobado": 1796128742
   },
   "340": {
    "tipo": "otro"
@@ -1150,7 +1150,7 @@
    "segunda": true,
    "fecha": 1795346671,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 15.9
   },
   "345": {
@@ -1278,7 +1278,7 @@
    "segunda": false,
    "fecha": 1795416375,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 22.5
   },
   "359": {
@@ -1484,7 +1484,7 @@
    "segunda": false,
    "fecha": 1795452623,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 2.99
   },
   "380": {
@@ -1707,7 +1707,7 @@
    "segunda": false,
    "fecha": 1795521728,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 69.99
   },
   "398": {
@@ -1933,7 +1933,7 @@
    "segunda": true,
    "fecha": 1795598007,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": null
   },
   "419": {
@@ -2010,7 +2010,7 @@
    "segunda": true,
    "fecha": 1795600346,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 9.72
   },
   "425": {
@@ -2035,7 +2035,7 @@
    "segunda": true,
    "fecha": 1795601427,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 4.8
   },
   "427": {
@@ -2047,8 +2047,8 @@
    "segunda": true,
    "fecha": 1795602136,
    "estado": "vivo",
-   "comprobado": 1796125138,
-   "ultimo_precio": null
+   "comprobado": 1796128742,
+   "ultimo_precio": 4.8
   },
   "428": {
    "tipo": "otro"
@@ -2091,7 +2091,7 @@
    "segunda": false,
    "fecha": 1795608575,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 1493.99
   },
   "439": {
@@ -2199,9 +2199,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795676281,
-   "estado": "vivo",
-   "comprobado": 1796125138,
-   "ultimo_precio": 14.95
+   "estado": "terminada",
+   "comprobado": 1796128742,
+   "ultimo_precio": 49.95,
+   "sellado": 1796128818
   },
   "454": {
    "tipo": "tarjeta",
@@ -2282,9 +2283,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795690021,
-   "estado": "vivo",
-   "comprobado": 1796125138,
-   "ultimo_precio": 14.95
+   "estado": "agotado",
+   "comprobado": 1796128742,
+   "ultimo_precio": null,
+   "sellado": 1796128825
   },
   "462": {
    "tipo": "tarjeta",
@@ -2389,7 +2391,7 @@
    "segunda": true,
    "fecha": 1795708312,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 62.33
   },
   "472": {
@@ -2479,7 +2481,7 @@
    "segunda": true,
    "fecha": 1795753096,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 2.65
   },
   "479": {
@@ -2491,7 +2493,7 @@
    "segunda": true,
    "fecha": 1795755100,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 5.0
   },
   "480": {
@@ -2600,7 +2602,7 @@
    "segunda": false,
    "fecha": 1795783085,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 6.55
   },
   "490": {
@@ -2777,7 +2779,7 @@
    "segunda": true,
    "fecha": 1795805836,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 5.29
   },
   "506": {
@@ -2828,7 +2830,7 @@
    "segunda": true,
    "fecha": 1795808075,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 3.99
   },
   "510": {
@@ -2840,7 +2842,7 @@
    "segunda": true,
    "fecha": 1795809496,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 27.43
   },
   "511": {
@@ -2855,7 +2857,7 @@
    "segunda": false,
    "fecha": 1795809635,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 109.06
   },
   "513": {
@@ -2867,7 +2869,7 @@
    "segunda": false,
    "fecha": 1795811634,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 69.99
   },
   "514": {
@@ -2895,7 +2897,7 @@
    "segunda": true,
    "fecha": 1795817066,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 19.9
   },
   "517": {
@@ -2936,7 +2938,7 @@
    "segunda": false,
    "fecha": 1795849160,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 38.95
   },
   "522": {
@@ -3052,7 +3054,7 @@
    "segunda": true,
    "fecha": 1795860451,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 59.96
   },
   "531": {
@@ -3064,7 +3066,7 @@
    "segunda": true,
    "fecha": 1795860670,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 94.38
   },
   "532": {
@@ -3156,7 +3158,7 @@
    "segunda": true,
    "fecha": 1795868891,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 31.26
   },
   "543": {
@@ -3194,7 +3196,7 @@
    "segunda": false,
    "fecha": 1795874611,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 5.99
   },
   "546": {
@@ -3368,7 +3370,7 @@
    "segunda": false,
    "fecha": 1795947064,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 24.08
   },
   "561": {
@@ -3380,7 +3382,7 @@
    "segunda": true,
    "fecha": 1795953013,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 1579.99
   },
   "562": {
@@ -3395,7 +3397,7 @@
    "segunda": true,
    "fecha": 1795953905,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 380.17
   },
   "564": {
@@ -3446,7 +3448,7 @@
    "segunda": true,
    "fecha": 1795957413,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 69.99
   },
   "568": {
@@ -3474,8 +3476,8 @@
    "segunda": true,
    "fecha": 1795969238,
    "estado": "vivo",
-   "comprobado": 1796125138,
-   "ultimo_precio": 43.9
+   "comprobado": 1796128742,
+   "ultimo_precio": 114.85
   },
   "571": {
    "tipo": "tarjeta",
@@ -3541,7 +3543,7 @@
    "segunda": true,
    "fecha": 1795971710,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 4.99
   },
   "577": {
@@ -3553,7 +3555,7 @@
    "segunda": true,
    "fecha": 1795971846,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 97.06
   },
   "578": {
@@ -3565,7 +3567,7 @@
    "segunda": true,
    "fecha": 1795972286,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 19.99
   },
   "579": {
@@ -3615,7 +3617,7 @@
    "segunda": false,
    "fecha": 1795979356,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 35.95
   },
   "586": {
@@ -3627,7 +3629,7 @@
    "segunda": true,
    "fecha": 1795980664,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 101.89
   },
   "587": {
@@ -3642,7 +3644,7 @@
    "segunda": false,
    "fecha": 1795982447,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 13.16
   },
   "589": {
@@ -3654,7 +3656,7 @@
    "segunda": false,
    "fecha": 1795983608,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 17.55
   },
   "590": {
@@ -3692,7 +3694,7 @@
    "segunda": true,
    "fecha": 1795991209,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 10.46
   },
   "593": {
@@ -3704,7 +3706,7 @@
    "segunda": false,
    "fecha": 1795994850,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 22.49
   },
   "594": {
@@ -3755,7 +3757,7 @@
    "segunda": true,
    "fecha": 1796017193,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 16.52
   },
   "598": {
@@ -3848,7 +3850,7 @@
    "segunda": true,
    "fecha": 1796034737,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 8.29
   },
   "606": {
@@ -3860,7 +3862,7 @@
    "segunda": true,
    "fecha": 1796035738,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 7.09
   },
   "607": {
@@ -3963,7 +3965,7 @@
    "segunda": true,
    "fecha": 1796042280,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 129.0
   },
   "615": {
@@ -4085,7 +4087,7 @@
    "segunda": true,
    "fecha": 1796060933,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 7.45
   },
   "626": {
@@ -4210,7 +4212,7 @@
    "segunda": true,
    "fecha": 1796090901,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 117.53
   },
   "639": {
@@ -4222,7 +4224,7 @@
    "segunda": true,
    "fecha": 1796096541,
    "estado": "vivo",
-   "comprobado": 1796125138,
+   "comprobado": 1796128742,
    "ultimo_precio": 7.59
   },
   "640": {
