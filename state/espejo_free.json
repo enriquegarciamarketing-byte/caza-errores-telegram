@@ -1,10 +1,10 @@
 {
  "ultimo": {
   "canalninja": 184615,
-  "canaldescuentos": 47575,
+  "canaldescuentos": 47576,
   "canaldechollos": 40282,
-  "chollometro": 90233,
-  "Chollos": 20953,
+  "chollometro": 90234,
+  "Chollos": 20954,
   "erroresychollos": 135,
   "erroresychollospeques": 80,
   "hotdealsspain": 355
@@ -87,18 +87,13 @@
    "origen": "https://t.me/canalninja/184615",
    "message_id": 861,
    "t": 1796119060
+  },
+  {
+   "asin": "B0BZJRFSYJ",
+   "origen": "https://t.me/hotdealsspain/356",
+   "message_id": 862,
+   "t": 1796119705
   }
  ],
- "cola": [
-  {
-   "asin": "B0HHF1PXPH",
-   "segunda": false,
-   "t": 1796118941,
-   "post": {
-    "canal": "canalninja",
-    "id": 184615,
-    "texto": "GXTRUST❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Cascos Gaming Inalámbricos GXTrust Rayne II solo 29,9€ ❗️⚔️️ (PVP: 39,9€)\n\n✨ Muy buena oferta para estos auriculares gaming inalámbricos GXTrust Rayne II, compatibles con PC, PS5, dispositivos móviles y Nintendo Switch. Ideales para disfrutar de tus videojuegos favoritos con mayor libertad de movimiento. Enviado por Amazon.\n\n🛡 https://michollo.to/X8sy0\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
-   }
-  }
- ]
+ "cola": []
 }
