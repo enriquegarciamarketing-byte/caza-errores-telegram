@@ -58,6 +58,11 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
+          # 01/12/2026: lo de los canales de Kevin que no lee el vigía free (ropa, básicos, Ruta) sale también en
+          # Caza Chollos con su formato, y de ahí a WhatsApp (sin WHAPI_TOKEN no hace nada).
+          WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
+          WHATSAPP_CHANNEL_ID: ${{ secrets.WHATSAPP_CHANNEL_ID }}
+          WHATSAPP_TEST_TO: ${{ secrets.WHATSAPP_TEST_TO }}
         run: |
           MODO="${{ inputs.modo || 'canal' }}"
           ARGS=(--minutos "${{ inputs.minutos || '345' }}")
@@ -67,6 +72,9 @@ jobs:
       - name: Guardar memoria
         if: always() && (inputs.modo || 'canal') != 'seco'
         run: bash tools/guardar_espejo.sh "Memoria vigía"
+      - name: Guardar memoria de Caza Chollos
+        if: always() && (inputs.modo || 'canal') == 'canal'
+        run: bash tools/guardar_memoria.sh "Memoria vigía → free" state/canal_nube.json
       - name: Relevo (lanza la siguiente)
         if: always() && (inputs.modo || 'canal') == 'canal'
         env:

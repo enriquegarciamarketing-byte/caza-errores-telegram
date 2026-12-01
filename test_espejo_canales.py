@@ -43,6 +43,11 @@ class FakeAPI:
 
 
 class Espejo(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(ec, "al_free")
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_parse(self):
         posts = ec.parse_canal(PAGE)
         self.assertEqual([p["id"] for p in posts], [101, 102])
@@ -113,7 +118,7 @@ class Espejo(unittest.TestCase):
                  mock.patch("premium_manual.photo_for", lambda spec, name: tmp / "foto.jpg"), \
                  mock.patch("tarjeta_premium.crear_tarjeta", lambda *a, **k: tmp / "card.jpg"), \
                  mock.patch.object(ec, "CANALES", {"erroresychollos": "general"}), \
-                 mock.patch.object(ec, "reventa", lambda *a, **k: None), \
+                 mock.patch.object(ec, "reventa", lambda *a, **k: {"precio": 120.0, "beneficio": 65.0, "roi": 118, "fuente": "x"}), \
                  mock.patch.dict(os.environ, {"ADMIN_CHAT_ID": "123"}):
                 tg = FakeTG()
                 api = FakeAPI({
@@ -162,7 +167,7 @@ class Espejo(unittest.TestCase):
                  mock.patch("premium_manual.OUT", tmp / "out"), \
                  mock.patch("premium_manual.photo_for", lambda spec, name: tmp / "foto.jpg"), \
                  mock.patch("tarjeta_premium.crear_tarjeta", lambda *a, **k: tarjetas.append((a, k)) or tmp / "c.jpg"), \
-                 mock.patch.object(ec, "reventa", lambda *a, **k: None), \
+                 mock.patch.object(ec, "reventa", lambda *a, **k: {"precio": 120.0, "beneficio": 65.0, "roi": 118, "fuente": "x"}), \
                  mock.patch("precios_kevin.desde_post", lambda post: {"current": 55.0, "reference": 119.81,
                                                                       "ahorro": 64.81, "pct": 54}):
                 tg = FakeTG()
@@ -170,7 +175,7 @@ class Espejo(unittest.TestCase):
                                               "title": "MSI", "image": "http://img/a.jpg"}})
                 ec.procesar(posts[0], "general", api, tg, {"ultimo": {}, "publicados": []}, False, False)
                 caption = tg.sent[0][1]
-                self.assertIn("💎 #Chollo · -54%", caption)
+                self.assertTrue(caption.startswith("❗️ #ERROR #ReventaWallapop (-54%)"))  # 01/12/2026
                 self.assertIn("💸 55,00€ <s>119,81€</s>", caption)
                 self.assertIn("💰 Te ahorras 64,81€", caption)
                 self.assertEqual(tarjetas[0][0][1:3], (119.81, 55.0))
@@ -272,6 +277,11 @@ class SeccionesTest(unittest.TestCase):
 
 
 class TestErroresRutaYChollos(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(ec, "al_free")
+        p.start()
+        self.addCleanup(p.stop)
+
     """25/11/2026: ErroresRutaYChollos lleva los precios en el texto y sale con el formato de erroresychollos."""
 
     PLATOS = ("🔥 CHOLLAZO · -75% SOBRE PVP\n"
@@ -330,8 +340,9 @@ class TestErroresRutaYChollos(unittest.TestCase):
         self.assertEqual(tarjetas[0][0][1:3], (79.95, 19.95))
 
     def test_sin_tachado_usa_el_pvp_de_la_ficha(self):
-        item = {"price": 9.44, "saving_basis": 30.30, "in_stock": True, "title": "Obire", "image": "i"}
-        caption, tarjetas, _ = self._publicar(self.OBIRE, item)
+        item = {"price": 9.44, "saving_basis": 30.30, "in_stock": True, "title": "Xiaomi", "image": "i"}
+        caption, tarjetas, _ = self._publicar(self.OBIRE.replace("Obire | Própolis Plus 400 mg | 90 Cápsulas",
+                                                                 "Xiaomi Redmi Buds 6 | Auriculares"), item)
         self.assertIn("💸 9,44€ <s>30,30€</s>", caption)
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
 
@@ -349,7 +360,7 @@ class TestErroresRutaYChollos(unittest.TestCase):
         with mock.patch("precios_kevin.desde_post_ruta", return_value=pk.leer_tarjeta_ruta(str(foto))):
             caption, tarjetas, _ = self._publicar(texto, item)
         # 25/11/2026: manda el PVP de su texto (79,95€), no el precio real de la tarjeta
-        self.assertIn("❗️ #ErrorDePrecio · -75%", caption)  # desde -70% es error
+        self.assertIn("❗️ #ERROR #ReventaWallapop (-75%)", caption)  # 01/12/2026: premium de reventa
         self.assertIn("💸 19,95€ <s>79,95€</s>", caption)
         self.assertIn("💰 Te ahorras 60,00€", caption)
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
@@ -362,3 +373,78 @@ class TestErroresRutaYChollos(unittest.TestCase):
         item["saving_basis"] = None  # sin PVP en ningún sitio: su precio habitual
         caption, tarjetas, _ = self._publicar(self.MSI, item)
         self.assertIn("💸 43,50€ <s>141,58€</s>", caption)
+
+
+class FiltroReventaTest(unittest.TestCase):
+    """01/12/2026: Caza Errores solo con lo que sirve para revender; en Caza Chollos sale todo."""
+
+    def test_cabecera_vinted_y_wallapop(self):
+        venta = {"precio": 60.0, "beneficio": 25.0, "roi": 71, "fuente": "x"}
+        moda = ec.hacer_copy("Chaqueta Levi's", {"price": 35.0, "reference": 55.0}, {}, "ropa", "L", venta, "Vinted")
+        self.assertTrue(moda.startswith("❗️ #ERROR #ReventaVinted (-36%)\n\n"))
+        tech = ec.hacer_copy("Corsair RM1000e", {"price": 80.0, "reference": 125.0}, {}, "general", "L", venta,
+                             "Wallapop")
+        self.assertTrue(tech.startswith("❗️ #ERROR #ReventaWallapop (-36%)\n\n"))
+        self.assertIn("📈 +25€ por unidad · ROI +71%", tech)
+
+    def test_que_se_revende(self):
+        import filtro_reventa as fr
+        self.assertEqual(fr.plataforma("Zapatillas Asics Gel-Nimbus", "", "general"), "Vinted")
+        self.assertEqual(fr.plataforma("Vaqueros", "", "ropa"), "Vinted")
+        self.assertEqual(fr.plataforma("Corsair RM1000e fuente", "", "general"), "Wallapop")
+        self.assertIsNone(fr.no_revendible("Asics Gel-Nimbus 26", "Zapatillas de running"))
+        self.assertIsNone(fr.no_revendible("Freidora de aire sin aceite", ""))
+        self.assertIsNone(fr.no_revendible("LEGO Technic", "LEGO Technic Coche, Juguete de Construcción"))
+        for cosa in ("Pantene Champú pack 3", "Nivea crema hidratante", "Monster Energy 24 latas",
+                     "Fairy pastillas lavavajillas", "Peluche Stitch", "Dodot pañales talla 4"):
+            self.assertIsNotNone(fr.no_revendible(cosa, ""), cosa)
+        reglas = {"min_roi": 30, "min_beneficio_eur": 10}
+        self.assertIsNone(fr.motivo_sin_roi({"roi": 35, "beneficio": 12}, reglas))
+        self.assertIn("ROI", fr.motivo_sin_roi({"roi": 20, "beneficio": 40}, reglas))
+        self.assertIn("beneficio", fr.motivo_sin_roi({"roi": 80, "beneficio": 6}, reglas))
+        self.assertIsNotNone(fr.motivo_sin_roi(None, reglas))
+
+    def _procesar(self, title, venta, canal="erroresychollosbasicos", tipo="basicos"):
+        post = {"canal": canal, "id": 5, "texto": "🔥 CHOLLAZO", "enlaces": ["https://www.amazon.es/dp/B0CHS6D4BD"]}
+        api = mock.Mock()
+        api.get_item.return_value = {"price": 20.0, "saving_basis": 60.0, "in_stock": True, "title": title,
+                                     "image": "i"}
+        tg = mock.Mock()
+        tg.send_photo.return_value = {"message_id": 1}
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(ec, "STATE", Path(tmp) / "e.json"), \
+             mock.patch("premium_manual.load_state", return_value={"posts": []}), \
+             mock.patch("premium_manual.save_state"), \
+             mock.patch("premium_manual.photo_for", return_value="foto"), \
+             mock.patch("tarjeta_premium.crear_tarjeta", return_value="t"), \
+             mock.patch("imagen_publica.enviar", return_value=None), \
+             mock.patch("aviso_x.avisar"), \
+             mock.patch.object(ec, "subir_memoria"), \
+             mock.patch.object(ec, "reventa", return_value=venta), \
+             mock.patch("espejo_free.publicar_asin", return_value="PUBLICADO") as free:
+            ec.procesar(post, tipo, api, tg, {"publicados": []}, False, False)
+        return tg.send_photo.called, free
+
+    def test_consumo_diario_solo_a_caza_chollos(self):
+        premium, free = self._procesar("Pantene Champú Anticaspa Pack 3", {"precio": 50.0, "beneficio": 30.0,
+                                                                            "roi": 150, "fuente": "x"})
+        self.assertFalse(premium)
+        self.assertTrue(free.called)
+
+    def test_sin_roi_solo_a_caza_chollos(self):
+        premium, free = self._procesar("Corsair RM1000e Fuente", {"precio": 24.0, "beneficio": 4.0, "roi": 20,
+                                                                   "fuente": "x"})
+        self.assertFalse(premium)
+        self.assertTrue(free.called)
+
+    def test_con_roi_a_los_dos(self):
+        premium, free = self._procesar("Corsair RM1000e Fuente", {"precio": 45.0, "beneficio": 25.0, "roi": 125,
+                                                                   "fuente": "x"})
+        self.assertTrue(premium)
+        self.assertTrue(free.called)
+
+    def test_lo_que_lee_el_vigia_free_no_se_duplica(self):
+        _, free = self._procesar("Corsair RM1000e Fuente", None, canal="erroresychollos", tipo="general")
+        self.assertFalse(free.called)
+        _, free = self._procesar("Corsair RM1000e Fuente", None, canal="erroresycholloswarehouse", tipo="warehouse")
+        self.assertFalse(free.called)

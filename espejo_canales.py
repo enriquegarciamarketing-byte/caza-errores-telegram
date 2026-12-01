@@ -57,6 +57,7 @@ REPETIDO_DIAS = 3  # un mismo ASIN no se vuelve a publicar en estos días
 ERROR_PCT = 70     # desde -70% es #ErrorDePrecio (umbral del premium)
 # 23/11/2026: en estos canales el copy lleva la reventa y el ROI (Enrique los quiere para revender)
 # 25/11/2026: también ErroresRutaYChollos, con el mismo formato que erroresychollos
+SIN_FREE = False  # True en los repasos (--repasar): solo premium
 REVENTA_CANALES = {"erroresychollos", "erroresycholloswarehouse", "ErroresRutaYChollos"}
 # 25/11/2026: canales con su propia tarjeta (precio real de estos meses) y los precios también en el texto
 PRECIOS_EN_TEXTO = {"ErroresRutaYChollos"}
@@ -271,18 +272,24 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
     return {"precio": precio, "beneficio": beneficio, "roi": round(beneficio / current * 100), "fuente": fuente}
 
 
-def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None) -> str:
+def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None,
+               plataforma: str | None = None) -> str:
     """Copy pensado para el móvil (23/11/2026): líneas cortas, el precio solo una vez y el ahorro en euros.
-    El botón «Comprar en Amazon» y el de WhatsApp van debajo (botones_premium.py)."""
+    El botón «Comprar en Amazon» y el de WhatsApp van debajo (botones_premium.py).
+    01/12/2026: el premium es de reventa → cabecera «❗️ #ERROR #ReventaVinted (-36%)» (moda) o
+    «❗️ #ERROR #ReventaWallapop (-36%)» (lo demás), sin línea de sección."""
     current, reference = live["price"], live.get("reference")
     pct = round((reference - current) / reference * 100) if reference else None
-    error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
-    cabecera = "❗️ #ErrorDePrecio" if error else "💎 #Chollo"
-    if pct:
-        cabecera += f" · -{pct}%"
-
-    import secciones
-    seccion = secciones.seccion(f"{nombre} {live.get('title') or ''}", tipo)
+    if plataforma:
+        cabecera = f"❗️ #ERROR #Reventa{plataforma}" + (f" (-{pct}%)" if pct else "")
+        seccion = None
+    else:
+        error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
+        cabecera = "❗️ #ErrorDePrecio" if error else "💎 #Chollo"
+        if pct:
+            cabecera += f" · -{pct}%"
+        import secciones
+        seccion = secciones.seccion(f"{nombre} {live.get('title') or ''}", tipo)
     lines = [cabecera] + ([seccion] if seccion else []) + ["", titulo_corto(nombre), ""]
     lines.append(f"💸 {eur(current)}" + (f" {eur(reference)}" if reference else ""))
     if reference:
@@ -408,6 +415,42 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
     if f"tag={TAG}" not in link or "kevincrestt" in link:
         avisar(tg, f"⚠️ Vigía: el enlace de {origen} no queda con tu tag, no lo publico")
         return
+    try:
+        al_premium(post, tipo, api, tg, state, privado_, seco, origen, link, asin)
+    finally:  # 01/12/2026: en Caza Chollos sale todo, vaya o no al premium
+        al_free(post, tipo, asin, api, tg, state, privado_, seco)
+
+
+def al_free(post: dict, tipo: str, asin: str, api, tg, state: dict, privado_: bool, seco: bool) -> None:
+    """Lo de los canales de Kevin, también en Caza Chollos con su formato normal y sus reglas (01/12/2026).
+    Los canales que ya lee el vigía free (erroresychollos…) los publica él; warehouse es segunda mano y no va."""
+    import espejo_free as ef
+    conf = ef.reglas()
+    if SIN_FREE or tipo == "warehouse" or post["canal"].lower() in {c.lower() for c in conf.get("fuentes") or []}:
+        return
+    fstate = state.setdefault("free", {"publicados": []})
+
+    def guardar(msg: str) -> None:
+        guardar_estado(state)
+        if os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["bash", str(ROOT / "tools" / "guardar_memoria.sh"), msg, "state/canal_nube.json"],
+                           cwd=ROOT, check=False)
+            subir_memoria(msg)
+
+    try:
+        res = ef.publicar_asin(asin, post, api, tg, fstate, conf, privado_, seco, guardar=guardar)
+    except Exception as exc:  # Caza Chollos nunca tumba el vigía del premium
+        res = f"fallo ({exc})"
+    log(f"  Caza Chollos: {res}")
+
+
+def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: bool, origen: str, link: str,
+               asin: str) -> None:
+    from premium_manual import caption_html, load_state, save_state, photo_for, OUT
+    from tarjeta_premium import crear_tarjeta
+    import vetados
+    import filtro_reventa
+
     if ya_publicado(asin, state) and not (privado_ or seco):  # en prueba (privado o seco) se enseña igual
         log(f"  {origen}: {asin} ya está en el premium, lo salto")
         return
@@ -477,9 +520,19 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
     if cupon:
         extra["cupon"] = cupones.linea(cupon)
     nombre = extra.get("nombre") or titulo_corto(live.get("title") or "")
-    venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"]) \
-        if post["canal"] in REVENTA_CANALES else None
-    copy = hacer_copy(nombre, live, extra, tipo, link, venta)
+    # 01/12/2026 (Enrique): en Caza Errores solo lo que sirve para revender con buen ROI (filtro_reventa.py)
+    reglas_rv = filtro_reventa.reglas()
+    fuera = filtro_reventa.no_revendible(nombre, live.get("title") or "", reglas_rv)
+    if fuera:
+        log(f"  {origen}: {asin} no es de reventa («{fuera}»), solo va a Caza Chollos")
+        return
+    venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"])
+    flojo = filtro_reventa.motivo_sin_roi(venta, reglas_rv)
+    if flojo:
+        log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
+        return
+    donde = filtro_reventa.plataforma(nombre, live.get("title") or "", tipo)
+    copy = hacer_copy(nombre, live, extra, tipo, link, venta, donde)
     if seco:
         log(f"  [seco] {origen} → publicaría:\n{copy}")
         return
@@ -583,6 +636,8 @@ def repasar(canal: str, dias: float, api, tg, state: dict, privado_: bool, seco:
     posts = sorted((p for p in posts if (p.get("fecha") or time.time()) >= desde), key=lambda p: p["id"])
     log(f"Repaso {canal}: {len(posts)} posts de los últimos {dias:g} días")
     callado = Callado(tg)
+    global SIN_FREE
+    SIN_FREE = True  # 01/12/2026: un repaso de posts viejos no se cuela en Caza Chollos
     antes = len(state["publicados"])
     for post in posts:
         try:

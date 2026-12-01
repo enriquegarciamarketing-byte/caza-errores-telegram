@@ -311,7 +311,21 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     asin = affiliate.extract_asin(link or "")
     if not asin:
         return f"no llego a la ficha de Amazon.es ({enlaces[0]})"
+    return publicar_asin(asin, post, api, tg, state, conf, privado_, seco, now)
 
+
+def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco: bool,
+                  now: datetime | None = None, guardar=None) -> str:
+    """Con el ASIN ya sacado: reglas del canal free y, si pasa, post con el formato de siempre.
+    01/12/2026: también lo usa el vigía del premium (espejo_canales.py) para que lo de los canales de Kevin que este
+    vigía no lee (ropa, básicos, ErroresRutaYChollos) salga igual en Caza Chollos. `guardar(msg)` sustituye a
+    guardar_estado + subir_memoria cuando la memoria del que llama es otra."""
+    import affiliate
+    import canal_nube as cn
+    import vetados
+
+    origen = f"https://t.me/{post['canal']}/{post['id']}"
+    link = f"https://www.amazon.es/dp/{asin}"
     now = now or datetime.now(timezone.utc)
     cfg = cn.load_json(cn.CONFIG_PATH, {})
     rules = cn.rules_from(cfg)
@@ -412,8 +426,11 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     cn.save_state(cstate)
     state.setdefault("publicados", []).append({"asin": asin, "origen": origen,
                                                "message_id": int(message["message_id"]), "t": int(now.timestamp())})
-    guardar_estado(state)
-    subir_memoria(f"Vigía free: {asin} publicado")
+    if guardar:
+        guardar(f"Vigía free: {asin} publicado")
+    else:
+        guardar_estado(state)
+        subir_memoria(f"Vigía free: {asin} publicado")
     return f"PUBLICADO {asin} ({cn.clean_title(title, 60)}) · {cn.euro(price)} · -{pct:.0f}% → mensaje {message['message_id']}"
 
 
