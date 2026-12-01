@@ -340,10 +340,10 @@ class TestErroresRutaYChollos(unittest.TestCase):
         self.assertEqual(tarjetas[0][0][1:3], (79.95, 19.95))
 
     def test_sin_tachado_usa_el_pvp_de_la_ficha(self):
-        item = {"price": 9.44, "saving_basis": 30.30, "in_stock": True, "title": "Xiaomi", "image": "i"}
-        caption, tarjetas, _ = self._publicar(self.OBIRE.replace("Obire | Própolis Plus 400 mg | 90 Cápsulas",
-                                                                 "Xiaomi Redmi Buds 6 | Auriculares"), item)
-        self.assertIn("💸 9,44€ <s>30,30€</s>", caption)
+        item = {"price": 19.44, "saving_basis": 60.30, "in_stock": True, "title": "Xiaomi", "image": "i"}
+        texto = self.OBIRE.replace("Obire | Própolis Plus 400 mg | 90 Cápsulas", "Xiaomi Redmi Buds 6 | Auriculares")
+        caption, tarjetas, _ = self._publicar(texto.replace("9,44", "19,44"), item)
+        self.assertIn("💸 19,44€ <s>60,30€</s>", caption)
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
 
     def test_tarjeta_de_ruta(self):
@@ -466,3 +466,38 @@ class FiltroReventaTest(unittest.TestCase):
             self.assertIsNone(fr.no_revendible(cosa, ""), cosa)
             self.assertEqual(fr.plataforma(cosa, "", "general"), "Vinted", cosa)
         self.assertEqual(fr.plataforma("Samsung Galaxy Watch 7 smartwatch", "", "general"), "Wallapop")
+
+
+class MejorasTest(unittest.TestCase):
+    """01/12/2026: genéricos baratos fuera del premium, envío tardío, cola del free y nombres raros."""
+
+    def test_poca_cosa_y_genericos(self):
+        import filtro_reventa as fr
+        est = {"fuente": "estimación 60% del normal"}
+        self.assertIn("poca cosa", fr.motivo_poca_cosa("KIMISS Enjuague Motor", "", 7.59, est))
+        self.assertIn("marca desconocida", fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, est))
+        self.assertIsNone(fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, {"fuente": "5 anuncios WALLAPOP"}))
+        self.assertIsNone(fr.motivo_poca_cosa("Michael Kors Reloj Bradshaw", "", 125.59, est))
+
+    def test_nombre_no_es_una_linea_de_stock(self):
+        self.assertEqual(ec.datos_post("🔥 CHOLLAZO\nQuedaban 3 unidades al verificar\nCasio G-Shock")["nombre"],
+                         "Casio G-Shock")
+        self.assertEqual(ec.datos_post("🔥 CHOLLAZO\n🚚 Envío gratis\nXiaomi Redmi Buds 6")["nombre"],
+                         "Xiaomi Redmi Buds 6")
+
+    def test_envio_tardio_en_el_copy(self):
+        copy = ec.hacer_copy("Ninja CRISPi", {"price": 99.99, "reference": 179.99},
+                             {"envio": "Envío en 1 a 3 meses"}, "general", "L", None, "Wallapop")
+        self.assertIn("📦 Envío en 1 a 3 meses", copy)
+
+    def test_api_envio_tardio(self):
+        from amazon_api import CreatorsAPI
+        item = {"offersV2": {"listings": [{"price": {"money": {"amount": 99.99}},
+                                           "availability": {"type": "LEAD_TIME", "message": "Envío en 1 a 3 meses"}}]}}
+        off = CreatorsAPI._offer(item)
+        self.assertFalse(off["in_stock"])
+        self.assertEqual(off["envio_tardio"], "Envío en 1 a 3 meses")
+        item["offersV2"]["listings"][0]["availability"] = {"type": "OUT_OF_STOCK"}
+        self.assertEqual(CreatorsAPI._offer(item)["envio_tardio"], "")
+        item["offersV2"]["listings"][0]["availability"] = {"type": "IN_STOCK"}
+        self.assertEqual(CreatorsAPI._offer(item)["envio_tardio"], "")

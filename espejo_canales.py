@@ -180,6 +180,13 @@ def enlace_amazon(post: dict) -> str | None:
 ETIQUETAS = re.compile(r"(SEGUNDA MANO|SUPER ?OFERTA|PRECIAZO|ERROR(?: DE PRECIO)?|CHOLLAZO|CHOLLO|OFERTA FLASH|MÍNIMO HISTÓRICO)", re.I)
 
 
+# 01/12/2026: líneas de sus posts que no son el producto («Quedaban 3 unidades al verificar», «Envío gratis»…)
+NO_ES_NOMBRE = re.compile(
+    r"^(quedaba|quedan|solo queda|sólo queda|últimas|ultimas|unidades|env[ií]o|entrega|llega|stock|cup[oó]n|precio|"
+    r"antes|ahorr|descuento|rebaja|oferta (flash|rel[aá]mpago)|prime|valoraci|opiniones|\d+([.,]\d+)?\s*(estrellas|"
+    r"opiniones|valoraciones)|#|link|enlace|compra|ver en|disponible|agotad|v[aá]lido|c[oó]digo)", re.I)
+
+
 def _sin_emoji_inicial(line: str) -> str:
     return re.sub(r"^[^\wÁÉÍÓÚÑáéíóúñ¡¿(]+", "", line).strip()
 
@@ -206,7 +213,7 @@ def datos_post(texto: str) -> dict:
         elif re.match(r"tallas?\b", low):
             out.setdefault("talla", re.sub(r"^tallas?\s*:?\s*", "", clean, flags=re.I))
         elif "nombre" not in out and "etiqueta" in out and 3 <= len(clean) <= 120 \
-                and not re.search(r"\d,\d{2}\s*€", clean):  # nunca el precio como título
+                and not re.search(r"\d,\d{2}\s*€", clean) and not NO_ES_NOMBRE.match(clean):  # nunca el precio
             out["nombre"] = clean
     return out
 
@@ -312,6 +319,8 @@ def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta
         detalles.append("♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
     if tipo == "ropa" and extra.get("talla"):
         detalles.append(f"👕 Talla {extra['talla']}")
+    if extra.get("envio"):  # 01/12/2026: «📦 Envío en 1 a 3 meses»
+        detalles.append(f"📦 {extra['envio']}")
     if extra.get("aviso"):
         detalles.append(f"⚠️ {extra['aviso']}")
     vendedor = extra.get("vendedor") or ""
@@ -431,20 +440,36 @@ def al_free(post: dict, tipo: str, asin: str, api, tg, state: dict, privado_: bo
     if SIN_FREE or post["canal"].lower() in {c.lower() for c in conf.get("fuentes") or []}:
         return
     fstate = state.setdefault("free", {"publicados": []})
+    try:
+        res = ef.publicar_asin(asin, post, api, tg, fstate, conf, privado_, seco, guardar=_guardar_free(state),
+                               segunda=tipo == "warehouse",
+                               cola=None if (privado_ or seco) else fstate.setdefault("cola", []))
+    except Exception as exc:  # Caza Chollos nunca tumba el vigía del premium
+        res = f"fallo ({exc})"
+    log(f"  Caza Chollos: {res}")
 
+
+def _guardar_free(state: dict):
     def guardar(msg: str) -> None:
         guardar_estado(state)
         if os.environ.get("GITHUB_ACTIONS"):
             subprocess.run(["bash", str(ROOT / "tools" / "guardar_memoria.sh"), msg, "state/canal_nube.json"],
                            cwd=ROOT, check=False)
             subir_memoria(msg)
+    return guardar
 
+
+def cola_free(api, tg, state: dict, privado_: bool, seco: bool) -> None:
+    """Lo que esperaba turno para Caza Chollos (ritmo del canal), en cuanto haya hueco (01/12/2026)."""
+    cola = (state.get("free") or {}).get("cola")
+    if not cola or privado_ or seco:
+        return
+    import espejo_free as ef
     try:
-        res = ef.publicar_asin(asin, post, api, tg, fstate, conf, privado_, seco, guardar=guardar,
-                               segunda=tipo == "warehouse")
-    except Exception as exc:  # Caza Chollos nunca tumba el vigía del premium
-        res = f"fallo ({exc})"
-    log(f"  Caza Chollos: {res}")
+        ef.vaciar_cola(cola, api, tg, state["free"], ef.reglas(), guardar=_guardar_free(state), log_=log)
+    except Exception as exc:
+        log(f"Cola de Caza Chollos: fallo ({exc})")
+    guardar_estado(state)
 
 
 def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: bool, origen: str, link: str,
@@ -459,7 +484,9 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         return
 
     live = segunda_mano(api, asin) if (api and tipo == "warehouse") else (api.get_item(asin) if api else None)
-    if not live or not live.get("price") or not live.get("in_stock"):
+    if live and live.get("price") and not live.get("in_stock") and live.get("envio_tardio"):
+        log(f"  {origen}: {asin} sin stock inmediato ({live['envio_tardio']}), lo publico con el plazo")
+    elif not live or not live.get("price") or not live.get("in_stock"):
         motivo = "sin datos en la API" if not live else ("agotado" if not live.get("in_stock") else "sin precio")
         log(f"  {origen}: {asin} {motivo}, no lo publico")
         avisar(tg, f"⚠️ Vigía: {origen} ({asin}) {motivo} en Amazon, no lo he publicado.\n{link}")
@@ -520,6 +547,8 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         if cupon and live.get("reference") and live["reference"] <= live["price"]:
             live["reference"] = None
     extra = datos_post(post["texto"])
+    if live.get("envio_tardio") and not live.get("in_stock"):
+        extra["envio"] = live["envio_tardio"]
     if cupon:
         extra["cupon"] = cupones.linea(cupon)
     nombre = extra.get("nombre") or titulo_corto(live.get("title") or "")
@@ -530,7 +559,8 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         log(f"  {origen}: {asin} no es de reventa («{fuera}»), solo va a Caza Chollos")
         return
     venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"])
-    flojo = filtro_reventa.motivo_sin_roi(venta, reglas_rv)
+    flojo = filtro_reventa.motivo_sin_roi(venta, reglas_rv) \
+        or filtro_reventa.motivo_poca_cosa(nombre, live.get("title") or "", float(live["price"]), venta, reglas_rv)
     if flojo:
         log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
         return
@@ -576,6 +606,7 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
 
 
 def vuelta(api, tg, state: dict, privado_: bool, seco: bool, lector: "LectorCuenta | None" = None) -> None:
+    cola_free(api, tg, state, privado_, seco)
     for canal, tipo in CANALES.items():
         try:
             posts = leer_posts(canal, lector, state)

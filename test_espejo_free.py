@@ -268,3 +268,26 @@ def test_cabecera_reacondicionado():
     assert "#REACONDICIONADO (-44%)" in cn.header_line(deal, rules)
     assert "#AMAZON" not in cn.header_line(deal, rules)
     assert "#AMAZON (-44%)" in cn.header_line({"discount": 44.0, "drop_30": 0.0}, rules)
+
+
+def test_cola_por_ritmo():
+    """01/12/2026: lo que no cabe por ritmo espera turno; caduca a los max_antiguedad_min."""
+    from unittest import mock
+    from datetime import datetime, timezone
+    import espejo_free as ef
+    conf = dict(ef.DEFAULTS)
+    cola = []
+    post = {"canal": "hotdealsspain", "id": 354, "texto": "x"}
+    now = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+    llamadas = []
+
+    def falso(asin, p, *a, cola=None, **k):
+        llamadas.append(asin)
+        return f"{asin}: menos de 3 min desde el anterior del vigía" if len(llamadas) == 1 else f"PUBLICADO {asin}"
+    cola.append({"asin": "B0AAAAAAAA", "segunda": False, "t": int(now.timestamp()), "post": post})
+    cola.append({"asin": "B0BBBBBBBB", "segunda": False, "t": int(now.timestamp()) - 3 * 3600, "post": post})
+    with mock.patch.object(ef, "publicar_asin", side_effect=falso):
+        ef.vaciar_cola(cola, None, None, {}, conf, log_=lambda m: None, now=now)
+        assert [c["asin"] for c in cola] == ["B0AAAAAAAA"]  # el viejo caduca, el otro sigue esperando
+        ef.vaciar_cola(cola, None, None, {}, conf, log_=lambda m: None, now=now)
+        assert cola == []

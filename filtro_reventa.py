@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 DEFAULTS = {
+    "min_precio_eur": 15,
+    "marcas_extra": [],
     "min_roi": 30,
     "min_beneficio_eur": 10,
     "no_revendible": [],
@@ -92,4 +94,31 @@ def motivo_sin_roi(venta: dict | None, rules: dict | None = None) -> str | None:
         return f"ROI +{venta['roi']}% (mínimo +{rules['min_roi']:g}%)"
     if venta["beneficio"] < float(rules["min_beneficio_eur"]):
         return f"beneficio {venta['beneficio']:.0f}€ (mínimo {rules['min_beneficio_eur']:g}€)"
+    return None
+
+
+def marca_conocida(nombre: str, title: str, rules: dict | None = None) -> str:
+    """Marca de confianza en el nombre o la cabeza del título (marcas del canal + marcas_extra de moda/perfume…)."""
+    import wallapop
+    rules = rules or reglas()
+    try:
+        cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cfg = {}
+    import canal_nube as cn
+    marcas = list(cn.rules_from(cfg).get("trusted_brands") or []) + list((cfg.get("resale") or {}).get("brands") or [])
+    marcas += list(rules.get("marcas_extra") or [])
+    texto = f"{nombre or ''} {_cabeza(title or '')}"
+    return next((m for m in marcas if wallapop.keyword_in(texto, m)), "")
+
+
+def motivo_poca_cosa(nombre: str, title: str, precio: float, venta: dict | None, rules: dict | None = None) -> str | None:
+    """01/12/2026 (Enrique, «aquí tienes razón»): fuera lo barato y las marcas genéricas con PVP inflado.
+    Mínimo min_precio_eur; si la reventa es una estimación (sin anuncios reales), solo con marca conocida."""
+    rules = rules or reglas()
+    if precio < float(rules["min_precio_eur"]):
+        return f"{precio:.2f}€, poca cosa para reventa (mínimo {rules['min_precio_eur']:g}€)"
+    estimada = str((venta or {}).get("fuente") or "").startswith("estimación")
+    if estimada and not marca_conocida(nombre, title, rules):
+        return "marca desconocida y sin anuncios reales de segunda mano"
     return None

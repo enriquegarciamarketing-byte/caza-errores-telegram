@@ -116,6 +116,7 @@ class CreatorsAPI:
                  or _get(listing, "price", "savingBasis", default={}) or {})
         basis_type = str(_get(listing, "price", "savingBasis", "savingBasisType", default="") or "")
         avail = str(_get(listing, "availability", "type", default="") or "")
+        mensaje = str(_get(listing, "availability", "message", default="") or "").strip()
         amount = _get(money, "amount")
         basis_amount = _get(basis, "amount")
         return {
@@ -124,6 +125,12 @@ class CreatorsAPI:
             "saving_basis_type": basis_type.upper(),
             "in_stock": avail.upper() in {"IN_STOCK", "INSTOCK", "AVAILABLE", "IN_STOCK_SCARCE"},  # SCARCE = «Sólo queda(n) N»
             "availability": avail.upper(),
+            # 01/12/2026: «Envío en 1 a 3 meses», reserva… con precio se puede comprar. No es in_stock (el escáner
+            # sigue igual), pero los vigías lo publican con la línea «📦 <plazo>» (Enrique: «sácalo igual»).
+            "envio_tardio": (mensaje or "Envío con plazo largo") if (
+                amount is not None and str(amount) and avail.upper() not in
+                {"IN_STOCK", "INSTOCK", "AVAILABLE", "IN_STOCK_SCARCE", ""}
+                and not any(k in avail.upper() for k in ("OUT_OF_STOCK", "UNAVAILABLE", "DISCONTINUED"))) else "",
             "condition": str(_get(listing, "condition", "value", default="") or ""),
         }
 

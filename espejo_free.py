@@ -266,6 +266,29 @@ def subir_memoria(msg: str) -> None:
 
 # ------------------------------------------------------------------ decidir y publicar
 
+RITMO = ("ya van", "menos de")  # motivos de ritmo: esperan en la cola; horario y día cerrado no
+
+
+def vaciar_cola(cola: list, api, tg, state: dict, conf: dict, guardar=None, log_=None,
+                now: datetime | None = None) -> None:
+    """Publica lo que esperaba turno, el más antiguo primero; lo que pasa de max_antiguedad_min ya no es al
+    instante y se descarta. Si el ritmo sigue sin dejar, espera a la siguiente vuelta."""
+    log_ = log_ or log
+    ahora = (now or datetime.now(timezone.utc)).timestamp()
+    for item in sorted(list(cola), key=lambda c: c.get("t") or 0):
+        p = item.get("post") or {}
+        if ahora - float(item.get("t") or 0) > float(conf["max_antiguedad_min"]) * 60:
+            cola.remove(item)
+            log_(f"Cola {p.get('canal')}/{p.get('id')}: {item['asin']} caducado, ya no es al instante")
+            continue
+        res = publicar_asin(item["asin"], p, api, tg, state, conf, False, False, now, guardar,
+                            bool(item.get("segunda")), cola=None)
+        if any(f": {r}" in res for r in RITMO):
+            break  # sigue sin hueco: a la siguiente vuelta
+        cola.remove(item)
+        log_(f"Cola {p.get('canal')}/{p.get('id')}: {res}")
+
+
 def motivo_ritmo(cn, cstate: dict, now: datetime, rules: dict, conf: dict) -> str:
     """Horario del canal y ritmo propio del vigía."""
     if cn.in_quiet_hours(now, rules):
@@ -311,11 +334,13 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
     asin = affiliate.extract_asin(link or "")
     if not asin:
         return f"no llego a la ficha de Amazon.es ({enlaces[0]})"
-    return publicar_asin(asin, post, api, tg, state, conf, privado_, seco, now)
+    return publicar_asin(asin, post, api, tg, state, conf, privado_, seco, now,
+                         cola=None if (privado_ or seco) else state.setdefault("cola", []))
 
 
 def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco: bool,
-                  now: datetime | None = None, guardar=None, segunda: bool = False) -> str:
+                  now: datetime | None = None, guardar=None, segunda: bool = False,
+                  cola: list | None = None) -> str:
     """Con el ASIN ya sacado: reglas del canal free y, si pasa, post con el formato de siempre.
     01/12/2026: también lo usa el vigía del premium (espejo_canales.py) para que lo de los canales de Kevin que este
     vigía no lee (ropa, básicos, ErroresRutaYChollos) salga igual en Caza Chollos. `guardar(msg)` sustituye a
@@ -355,7 +380,8 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
         return f"{asin}: la API de Amazon no responde ({str(exc)[:80]})"
     if not live or not live.get("price"):
         return f"{asin}: Amazon no da precio"
-    if not live.get("in_stock"):
+    envio = "" if live.get("in_stock") else (live.get("envio_tardio") or "")
+    if not live.get("in_stock") and not envio:
         return f"{asin}: agotado en Amazon"
     title = live.get("title") or ""
     price = float(live["price"])
@@ -391,6 +417,8 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
         return f"{asin}: sin foto en la API"
     try:
         lineas = [cupones.linea(cupon)] if cupon else []
+        if envio:  # 01/12/2026: «📦 Envío en 1 a 3 meses», se publica igual
+            lineas.append(f"📦 {envio}")
         if segunda:
             estado = (live.get("condition") or "").replace("Reacondicionado - ", "").strip()
             lineas.insert(0, "♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
@@ -412,6 +440,12 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
             return f"{asin}: {why}"
         why = motivo_ritmo(cn, cstate, now, rules, conf)
         if why:
+            # 01/12/2026: por ritmo no se tira: espera turno en la cola (hasta max_antiguedad_min)
+            if cola is not None and why.startswith(RITMO):
+                if not any(c.get("asin") == asin for c in cola):
+                    cola.append({"asin": asin, "segunda": segunda, "t": int(now.timestamp()),
+                                 "post": {k: post.get(k) for k in ("canal", "id", "texto")}})
+                return f"{asin}: en cola ({why})"
             return f"{asin}: {why}"
 
     url = f"https://www.amazon.es/dp/{asin}?tag={tag}"
@@ -447,6 +481,12 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
 
 
 def vuelta(api, tg, state: dict, conf: dict, privado_: bool, seco: bool) -> None:
+    if state.get("cola") and not (privado_ or seco):
+        try:
+            vaciar_cola(state["cola"], api, tg, state, conf)
+        except Exception as exc:
+            log(f"Cola: fallo ({exc})")
+        guardar_estado(state)
     for canal in conf["fuentes"]:
         try:
             posts = leer_canal(canal)
