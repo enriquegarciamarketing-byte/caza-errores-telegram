@@ -716,9 +716,13 @@ def main() -> int:
     log(f"Vigía en marcha {args.minutos:.0f} min sobre {', '.join(CANALES)}")
     import codigo_fresco
     fresco = codigo_fresco.Fresco(log=log)
+    import disparador  # 01/12/2026: el cron horario de «Vigilar premium» no salta; lo lanza el vigía
+    agotados = disparador.Disparador("vigilar-premium.yml", 60, log=log) if not (args.privado or args.seco) else None
     while time.time() < fin:
         start = time.time()
         vuelta(api, tg, state, args.privado, args.seco, lector)
+        if agotados:
+            agotados.tick()
         if fresco.cambiado():
             break
         time.sleep(max(1.0, CADA - (time.time() - start)))

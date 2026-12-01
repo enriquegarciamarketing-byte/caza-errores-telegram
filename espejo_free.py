@@ -490,8 +490,8 @@ def vuelta(api, tg, state: dict, conf: dict, privado_: bool, seco: bool) -> None
     for canal in conf["fuentes"]:
         try:
             posts = leer_canal(canal)
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            log(f"{canal}: no responde ({exc})")
+        except Exception as exc:  # 01/12/2026: un IncompleteRead de Telegram tumbó el vigía; ahora se salta la vuelta
+            log(f"{canal}: no responde ({type(exc).__name__}: {exc})")
             continue
         if not posts:
             continue
@@ -573,10 +573,14 @@ def main() -> int:
     log(f"Vigía free en marcha {args.minutos:.0f} min sobre {', '.join(conf['fuentes'])}")
     import codigo_fresco
     fresco = codigo_fresco.Fresco(log=log)
+    import disparador  # 01/12/2026: el cron de «Vigilar free» (cada 30 min) no salta; lo lanza el vigía
+    agotados = disparador.Disparador("vigilar-free.yml", 30, log=log) if not (args.privado or args.seco) else None
     while time.time() < fin:
         start = time.time()
         conf = reglas()  # las fuentes y los cupos se leen en cada vuelta: un canal nuevo entra sin reiniciar
         vuelta(api, tg, state, conf, args.privado, args.seco)
+        if agotados:
+            agotados.tick()
         if fresco.cambiado():
             break
         time.sleep(max(1.0, float(conf["cada_segundos"]) - (time.time() - start)))
