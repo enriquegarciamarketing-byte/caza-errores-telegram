@@ -251,45 +251,25 @@ def enlace_visible(link: str) -> str:
 
 
 def reventa(nombre: str, title: str, current: float, reference: float | None) -> dict | None:
-    """Precio de reventa como un revendedor: anuncios de Wallapop/Vinted/Milanuncios (percentil 40) y, si no hay
-    suficientes, el precio normal × el factor de su categoría (config.json → resale.estimate).
-    ROI = (reventa - precio) / precio, como en sus posts a mano. Sin beneficio, no se pone nada."""
-    import resale_market
+    """Reventa ESTIMADA por fórmula (01/12/2026, Enrique: «en vez de buscar en Vinted o Wallapop, hacer siempre la
+    estimación de ROI tú y ponerlo como ROI estimado»): precio normal × factor de su categoría
+    (config.json → resale.estimate) y, si la marca no es conocida (PVP que suele estar inflado), la mitad.
+    ROI = (reventa - precio) / precio. Sin beneficio, no se pone nada."""
     import premium
+    import filtro_reventa
+    if not reference or reference <= current:
+        return None
     try:
         rules = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("resale") or {}
     except (OSError, ValueError):
         rules = {}
     cand = {"brand": "", "name": nombre, "title": title or nombre, "price": current}
-    market = rules.get("wallapop") or {}
-    precio, fuente = None, ""
-    pocos: list[float] = []
-    try:
-        res = resale_market.lookup(cand, rules, None)
-        if res.get("price") and int(res.get("count") or 0) >= int(market.get("min_listings", 3)):
-            precio, fuente = float(res["price"]), f"{res.get('count')} anuncios {res.get('source_label') or ''}".strip()
-        else:  # 01/12/2026 (Enrique): «aunque salga una opción en Vinted o Wallapop sirve»
-            pocos = [float(p) for p in res.get("prices") or [] if p]
-    except Exception as exc:  # Wallapop caído o bloqueado: se estima
-        log(f"  reventa: sin anuncios ({exc})")
-    if precio is None and reference:
-        # 01/12/2026 (Enrique): sin anuncios, una estimación por fórmula y se publica. Prudente: el factor de su
-        # categoría sobre el precio normal y, si la marca no es conocida (PVP que suele estar inflado), la mitad.
-        import filtro_reventa
-        est = (rules.get("estimate") or {})
-        cat = premium.priority_info(cand, rules).get("id") or ""
-        factor = float((est.get("factors") or {}).get(cat, est.get("default_factor", 0.6)))
-        if not filtro_reventa.marca_conocida(nombre, title or ""):
-            factor = round(factor / 2, 2)
-        precio, fuente = round(reference * factor, 2), f"estimación {round(factor * 100)}% del normal"
-    if pocos:  # con 1-2 anuncios: lo más prudente entre lo que piden y la estimación
-        import wallapop
-        mercado = float(wallapop.market_quote(pocos, market))
-        if precio is None or mercado < precio:
-            precio = mercado
-        fuente = f"{len(pocos)} anuncio{'s' if len(pocos) > 1 else ''} de segunda mano"
-    if not precio:
-        return None
+    est = (rules.get("estimate") or {})
+    cat = premium.priority_info(cand, rules).get("id") or ""
+    factor = float((est.get("factors") or {}).get(cat, est.get("default_factor", 0.6)))
+    if not filtro_reventa.marca_conocida(nombre, title or ""):
+        factor = round(factor / 2, 2)
+    precio, fuente = round(reference * factor, 2), f"estimación {round(factor * 100)}% del normal"
     beneficio = precio - current
     log(f"  reventa ~{precio:.0f}€ ({fuente}) · beneficio {beneficio:.0f}€")
     if beneficio < 1:
@@ -325,9 +305,9 @@ def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta
         texto = f"{nombre} {live.get('title') or ''}".lower()
         unidad = "por par" if re.search(r"zapatill|zapato|bota|sandalia|deportiva|sneaker", texto) else "por unidad"
         precio = f"{venta['precio']:.0f}€"
-        lines.append(f"💶 Se revende por unos {precio}" if tipo == "warehouse"
-                     else f"♻️ En segunda mano ronda los {precio}")
-        lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI +{venta['roi']}%")
+        # 01/12/2026: la reventa siempre es una estimación nuestra, y así se dice
+        lines.append(f"♻️ Reventa estimada ~{precio}")
+        lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI estimado +{venta['roi']}%")
 
     detalles = []
     if extra.get("cupon"):  # 30/11/2026: «🎟️ Aplica el cupón de 10€» (el precio ya lo lleva descontado)

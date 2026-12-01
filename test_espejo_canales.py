@@ -185,9 +185,9 @@ class Espejo(unittest.TestCase):
         """23/11/2026: en erroresychollos y erroresycholloswarehouse el copy lleva reventa y ROI."""
         venta = {"precio": 77.0, "beneficio": 37.0, "roi": 93, "fuente": "x"}
         copy = ec.hacer_copy("MSI MPG VELOX", {"price": 40.0, "reference": 120.0}, {}, "general", "L", venta)
-        self.assertIn("♻️ En segunda mano ronda los 77€\n📈 +37€ por unidad · ROI +93%", copy)
+        self.assertIn("♻️ Reventa estimada ~77€\n📈 +37€ por unidad · ROI estimado +93%", copy)
         wh = ec.hacer_copy("Lefant M3", {"price": 40.0, "reference": 120.0}, {}, "warehouse", "L", venta)
-        self.assertIn("💶 Se revende por unos 77€", wh)
+        self.assertIn("♻️ Reventa estimada ~77€", wh)
         par = ec.hacer_copy("Nike Zapatillas Air Max", {"price": 40.0, "reference": 120.0}, {}, "general", "L", venta)
         self.assertIn("por par", par)
         # Sin anuncios suficientes: precio normal × factor de la categoría (0,6 por defecto)
@@ -335,7 +335,7 @@ class TestErroresRutaYChollos(unittest.TestCase):
         caption, tarjetas, rev = self._publicar(self.PLATOS, item)
         self.assertIn("💸 19,95€ <s>79,95€</s>", caption)
         self.assertIn("💰 Te ahorras 60,00€", caption)
-        self.assertIn("📈 +25€ por unidad · ROI +126%", caption)
+        self.assertIn("📈 +25€ por unidad · ROI estimado +126%", caption)
         self.assertTrue(rev.called)
         self.assertEqual(tarjetas[0][0][1:3], (79.95, 19.95))
 
@@ -385,7 +385,7 @@ class FiltroReventaTest(unittest.TestCase):
         tech = ec.hacer_copy("Corsair RM1000e", {"price": 80.0, "reference": 125.0}, {}, "general", "L", venta,
                              "Wallapop")
         self.assertTrue(tech.startswith("❗️ #ERROR #ReventaWallapop (-36%)\n\n"))
-        self.assertIn("📈 +25€ por unidad · ROI +71%", tech)
+        self.assertIn("📈 +25€ por unidad · ROI estimado +71%", tech)
 
     def test_que_se_revende(self):
         import filtro_reventa as fr
@@ -448,7 +448,7 @@ class FiltroReventaTest(unittest.TestCase):
         # 01/12/2026: un KIMISS a 7,69€ con -72% no sirve para reventa (en AliExpress está igual o más barato)
         premium, _ = self._procesar("KIMISS Zócalo bombilla xenón", {"precio": 16.0, "beneficio": 9.0, "roi": 110,
                                     "fuente": "estimación 60% del normal"}, precio=7.69)
-        self.assertFalse(premium)
+        self.assertTrue(premium)  # 01/12/2026 (3): productos de cualquier precio
         premium, _ = self._procesar("Isiwi Redi Cámara motorizada", None, precio=16.0)
         self.assertTrue(premium)  # 01/12/2026 (2): marca desconocida desde 15€ sí sale
 
@@ -471,17 +471,13 @@ class FiltroReventaTest(unittest.TestCase):
                           "Gorgeri Juego de sábanas")
         self.assertEqual(d.get("nombre"), "Gorgeri Juego de sábanas")
 
-    def test_reventa_con_un_solo_anuncio_y_estimacion_prudente(self):
-        with mock.patch("resale_market.lookup", return_value={"price": 0, "count": 1, "prices": [40.0]}), \
-             mock.patch("premium.priority_info", return_value={"id": ""}):
-            v = ec.reventa("Isiwi Redi Cámara", "Isiwi Redi Cámara", 15.14, 94.6)
-        self.assertIn("1 anuncio", v["fuente"])
-        self.assertLess(v["precio"], 40.0 + 0.01)
-        with mock.patch("resale_market.lookup", return_value={"price": 0, "count": 0, "prices": []}), \
-             mock.patch("premium.priority_info", return_value={"id": ""}):
+    def test_reventa_siempre_estimada_sin_buscar_anuncios(self):
+        with mock.patch("resale_market.lookup") as busca, mock.patch("premium.priority_info", return_value={"id": ""}):
             gen = ec.reventa("Isiwi Redi Cámara", "Isiwi Redi Cámara", 15.14, 100.0)
             mar = ec.reventa("Philips Hue Bridge", "Philips Hue Bridge", 15.14, 100.0)
-        self.assertLess(gen["precio"], mar["precio"])  # genérico: estimación a la mitad
+        busca.assert_not_called()
+        self.assertEqual((gen["precio"], mar["precio"]), (30.0, 60.0))  # genérico: estimación a la mitad
+        self.assertIsNone(ec.reventa("Philips Hue", "", 50.0, None))
 
     def test_con_roi_a_los_dos(self):
         premium, free = self._procesar("Corsair RM1000e Fuente", {"precio": 45.0, "beneficio": 25.0, "roi": 125,
@@ -520,7 +516,7 @@ class MejorasTest(unittest.TestCase):
     def test_poca_cosa_y_genericos(self):
         import filtro_reventa as fr
         est = {"fuente": "estimación 60% del normal"}
-        self.assertIn("poca cosa", fr.motivo_poca_cosa("KIMISS Enjuague Motor", "", 7.59, est))
+        self.assertIsNone(fr.motivo_poca_cosa("KIMISS Enjuague Motor", "", 7.59, est))  # 01/12 (3): cualquier precio
         self.assertIsNone(fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, est))  # 01/12 (2): ya no se descarta
         self.assertIsNone(fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, {"fuente": "5 anuncios WALLAPOP"}))
         self.assertIsNone(fr.motivo_poca_cosa("Michael Kors Reloj Bradshaw", "", 125.59, est))
