@@ -1,0 +1,47 @@
+name: Supervisor de los bots (avisos a tu privado)
+
+# 01/12/2026: revisa cada ~15-30 min que todas las automatizaciones funcionan y, si algo falla o lleva demasiado
+# sin trabajar, avisa al chat privado del bot (supervisor.py). Lo lanzan los dos vigías (disparador.py); el cron es
+# de reserva porque GitHub no lo respeta.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "normal · seco (dice qué avisaría, sin mandar nada)"
+        required: false
+        default: normal
+        type: choice
+        options: [normal, seco]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: supervisor
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar los bots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: |
+          if [ "${{ inputs.modo || 'normal' }}" = "seco" ]; then exec python -u supervisor.py --seco; fi
+          python -u supervisor.py
+      - name: Guardar estado
+        if: (inputs.modo || 'normal') == 'normal'
+        run: bash tools/guardar_memoria.sh "Supervisor" state/supervisor.json

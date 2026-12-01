@@ -575,12 +575,15 @@ def main() -> int:
     fresco = codigo_fresco.Fresco(log=log)
     import disparador  # 01/12/2026: el cron de «Vigilar free» (cada 30 min) no salta; lo lanza el vigía
     agotados = disparador.Disparador("vigilar-free.yml", 30, log=log) if not (args.privado or args.seco) else None
+    # 01/12/2026: y el supervisor que te avisa si algo se rompe (los dos vigías → una revisión cada ~15 min)
+    supervisor = disparador.Disparador("supervisor.yml", 30, log=log) if not (args.privado or args.seco) else None
     while time.time() < fin:
         start = time.time()
         conf = reglas()  # las fuentes y los cupos se leen en cada vuelta: un canal nuevo entra sin reiniciar
         vuelta(api, tg, state, conf, args.privado, args.seco)
         if agotados:
             agotados.tick()
+            supervisor.tick()
         if fresco.cambiado():
             break
         time.sleep(max(1.0, float(conf["cada_segundos"]) - (time.time() - start)))
