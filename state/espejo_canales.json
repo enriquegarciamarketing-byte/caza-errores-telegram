@@ -2,7 +2,7 @@
  "ultimo": {
   "erroresychollos": 135,
   "erroresycholloswarehouse": 46,
-  "ErroresRutaYChollos": 313,
+  "ErroresRutaYChollos": 314,
   "erroresychollosropa": 165,
   "erroresychollosbasicos": 186
  },
@@ -1286,19 +1286,14 @@
     "origen": "https://t.me/erroresycholloswarehouse/46",
     "message_id": 892,
     "t": 1796145233
+   },
+   {
+    "asin": "B0F8BD8QYB",
+    "origen": "https://t.me/erroresychollosbasicos/187",
+    "message_id": 894,
+    "t": 1796147976
    }
   ],
-  "cola": [
-   {
-    "asin": "B01B6LIVFM",
-    "segunda": true,
-    "t": 1796145137,
-    "post": {
-     "canal": "erroresycholloswarehouse",
-     "id": 46,
-     "texto": "🆔 SEGUNDA MANO\n\n🛍️ R-Go Tools RGOARMC\n\n📦 Estado: Como nuevo\n⚠️ El embalaje llegará dañado\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 18:11 del 01/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
