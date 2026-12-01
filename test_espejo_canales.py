@@ -65,7 +65,7 @@ class Espejo(unittest.TestCase):
         copy = ec.hacer_copy(d["nombre"], {"price": 191.2, "reference": None}, d, "warehouse",
                              "https://www.amazon.es/dp/B0CNGQYF5Z?tag=cazachollos0c-21")
         self.assertIn("\nINSTA360 ACE PRO\n", copy)
-        self.assertIn("♻️ Segunda mano · Como nuevo", copy)
+        self.assertIn("📦 Segunda mano · Como nuevo", copy)
         self.assertIn("⚠️ El embalaje llegará dañado", copy)
         self.assertNotIn("🏷️", copy)
 
@@ -94,15 +94,16 @@ class Espejo(unittest.TestCase):
         live = {"price": 27.92, "reference": 105.62}
         copy = ec.hacer_copy("Bolso X", live, {"vendedor": "Vendido por Kalado y enviado por Amazon"}, "general",
                              "https://www.amazon.es/dp/B0D2RYP973?tag=cazachollos0c-21")
-        self.assertTrue(copy.startswith("❗️ #ErrorDePrecio · -74%"))
-        self.assertIn("💸 27,92€ 105,62€", copy)
-        self.assertIn("💰 Te ahorras 77,70€", copy)
+        self.assertTrue(copy.startswith("❗️ #ERROR"))
+        self.assertIn("(-74%)", copy.splitlines()[0])
+        self.assertIn("💶 PRECIO: 27,92€\n❌ (Antes: 105,62€)", copy)
+        self.assertIn("🔥 ¡Te ahorras 77,70€!", copy)
         self.assertIn("🏷️ Vendido por Kalado", copy)
         self.assertIn("🛒 amazon.es/dp/B0D2RYP973", copy)
         self.assertNotIn("tag=", copy)
         copy2 = ec.hacer_copy("X", {"price": 60.0, "reference": 100.0}, {"vendedor": "Vendido por Amazon"},
                               "general", "L")
-        self.assertTrue(copy2.startswith("💎 #Chollo · -40%"))
+        self.assertTrue(copy2.startswith("💎 #CHOLLO") and copy2.splitlines()[0].endswith("(-40%)"))
         self.assertNotIn("🏷️", copy2)
         ropa = ec.hacer_copy("Vaqueros", {"price": 15.9, "reference": 89.95}, {"talla": "38W / 36L"}, "ropa", "L")
         self.assertIn("👕 Talla 38W / 36L", ropa)
@@ -176,8 +177,8 @@ class Espejo(unittest.TestCase):
                 ec.procesar(posts[0], "general", api, tg, {"ultimo": {}, "publicados": []}, False, False)
                 caption = tg.sent[0][1]
                 self.assertTrue(caption.startswith("❗️ #ERROR #ReventaWallapop (-54%)"))  # 01/12/2026
-                self.assertIn("💸 55,00€ <s>119,81€</s>", caption)
-                self.assertIn("💰 Te ahorras 64,81€", caption)
+                self.assertIn("💶 PRECIO: <b>55,00€</b>\n❌ (Antes: <s>119,81€</s>)", caption)
+                
                 self.assertEqual(tarjetas[0][0][1:3], (119.81, 55.0))
                 self.assertEqual(tarjetas[0][1]["ref_label"], "normal")
 
@@ -185,9 +186,10 @@ class Espejo(unittest.TestCase):
         """23/11/2026: en erroresychollos y erroresycholloswarehouse el copy lleva reventa y ROI."""
         venta = {"precio": 77.0, "beneficio": 37.0, "roi": 93, "fuente": "x"}
         copy = ec.hacer_copy("MSI MPG VELOX", {"price": 40.0, "reference": 120.0}, {}, "general", "L", venta)
-        self.assertIn("♻️ Reventa estimada ~77€\n📈 +37€ por unidad · ROI estimado +93%", copy)
+        self.assertIn("♻️ Reventa estimada: ~77€\n📈 ¡Ganas +37€ por unidad! (ROI estimado +93%)", copy)
         wh = ec.hacer_copy("Lefant M3", {"price": 40.0, "reference": 120.0}, {}, "warehouse", "L", venta)
-        self.assertIn("♻️ Reventa estimada ~77€", wh)
+        self.assertIn("♻️ Reventa estimada: ~77€", wh)
+        self.assertNotIn("Reacondicionado", wh.splitlines()[0])
         par = ec.hacer_copy("Nike Zapatillas Air Max", {"price": 40.0, "reference": 120.0}, {}, "general", "L", venta)
         self.assertIn("por par", par)
         # Sin anuncios suficientes: precio normal × factor de la categoría (0,6 por defecto)
@@ -262,7 +264,9 @@ class SeccionesTest(unittest.TestCase):
         import premium_manual as pm
         copy = ec.hacer_copy("Lefant M3 MAX Robot Aspirador", {"price": 214.58, "reference": 899.99},
                              {"estado": "Como nuevo"}, "warehouse", "https://www.amazon.es/dp/B0FXWLDNPQ?tag=cazachollos0c-21")
-        self.assertTrue(copy.startswith("❗️ #ErrorDePrecio · -76%\n#Reacondicionado\n"))
+        self.assertTrue(copy.startswith("❗️ #ERROR"))  # 01/12/2026: sin #Reacondicionado arriba
+        self.assertNotIn("Reacondicionado", copy.splitlines()[0])
+        self.assertIn("📦 Segunda mano · Como nuevo", copy)
         html = pm.caption_html(copy)
         self.assertIn("<b>Lefant M3 MAX Robot Aspirador</b>", html)
         self.assertNotIn("<b>#Reacondicionado</b>", html)
@@ -333,9 +337,9 @@ class TestErroresRutaYChollos(unittest.TestCase):
     def test_publica_con_tachado_ahorro_y_roi(self):
         item = {"price": 19.95, "saving_basis": None, "in_stock": True, "title": "Platos Ibiza", "image": "i"}
         caption, tarjetas, rev = self._publicar(self.PLATOS, item)
-        self.assertIn("💸 19,95€ <s>79,95€</s>", caption)
-        self.assertIn("💰 Te ahorras 60,00€", caption)
-        self.assertIn("📈 +25€ por unidad · ROI estimado +126%", caption)
+        self.assertIn("💶 PRECIO: <b>19,95€</b>\n❌ (Antes: <s>79,95€</s>)", caption)
+        
+        self.assertIn("📈 ¡Ganas +25€ por unidad! (ROI estimado +126%)", caption)
         self.assertTrue(rev.called)
         self.assertEqual(tarjetas[0][0][1:3], (79.95, 19.95))
 
@@ -343,7 +347,7 @@ class TestErroresRutaYChollos(unittest.TestCase):
         item = {"price": 19.44, "saving_basis": 60.30, "in_stock": True, "title": "Xiaomi", "image": "i"}
         texto = self.OBIRE.replace("Obire | Própolis Plus 400 mg | 90 Cápsulas", "Xiaomi Redmi Buds 6 | Auriculares")
         caption, tarjetas, _ = self._publicar(texto.replace("9,44", "19,44"), item)
-        self.assertIn("💸 19,44€ <s>60,30€</s>", caption)
+        self.assertIn("💶 PRECIO: <b>19,44€</b>\n❌ (Antes: <s>60,30€</s>)", caption)
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
 
     def test_tarjeta_de_ruta(self):
@@ -361,18 +365,18 @@ class TestErroresRutaYChollos(unittest.TestCase):
             caption, tarjetas, _ = self._publicar(texto, item)
         # 25/11/2026: manda el PVP de su texto (79,95€), no el precio real de la tarjeta
         self.assertIn("❗️ #ERROR #ReventaWallapop (-75%)", caption)  # 01/12/2026: premium de reventa
-        self.assertIn("💸 19,95€ <s>79,95€</s>", caption)
-        self.assertIn("💰 Te ahorras 60,00€", caption)
+        self.assertIn("💶 PRECIO: <b>19,95€</b>\n❌ (Antes: <s>79,95€</s>)", caption)
+        
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
 
     def test_pvp_de_la_ficha_si_su_post_no_lo_trae(self):
         item = {"price": 43.5, "saving_basis": 171.0, "in_stock": True, "title": "MSI", "image": "i"}
         caption, tarjetas, _ = self._publicar(self.MSI, item)  # su post: habitual 141,58€
-        self.assertIn("💸 43,50€ <s>171,00€</s>", caption)
+        self.assertIn("💶 PRECIO: <b>43,50€</b>\n❌ (Antes: <s>171,00€</s>)", caption)
         self.assertEqual(tarjetas[0][1]["ref_label"], "recomendado")
         item["saving_basis"] = None  # sin PVP en ningún sitio: su precio habitual
         caption, tarjetas, _ = self._publicar(self.MSI, item)
-        self.assertIn("💸 43,50€ <s>141,58€</s>", caption)
+        self.assertIn("💶 PRECIO: <b>43,50€</b>\n❌ (Antes: <s>141,58€</s>)", caption)
 
 
 class FiltroReventaTest(unittest.TestCase):
@@ -385,7 +389,7 @@ class FiltroReventaTest(unittest.TestCase):
         tech = ec.hacer_copy("Corsair RM1000e", {"price": 80.0, "reference": 125.0}, {}, "general", "L", venta,
                              "Wallapop")
         self.assertTrue(tech.startswith("❗️ #ERROR #ReventaWallapop (-36%)\n\n"))
-        self.assertIn("📈 +25€ por unidad · ROI estimado +71%", tech)
+        self.assertIn("📈 ¡Ganas +25€ por unidad! (ROI estimado +71%)", tech)
 
     def test_que_se_revende(self):
         import filtro_reventa as fr
@@ -454,7 +458,7 @@ class FiltroReventaTest(unittest.TestCase):
 
     def test_desde_70_el_copy_es_error_de_precio(self):
         copy = ec.hacer_copy("Isiwi Redi", {"price": 15.14, "reference": 94.6}, {}, "warehouse", "L", None, None)
-        self.assertTrue(copy.startswith("❗️ #ErrorDePrecio · -84%"))
+        self.assertTrue(copy.startswith("❗️ #ERROR") and copy.splitlines()[0].endswith("(-84%)"))
         self.assertNotIn("ROI", copy)
 
     def test_zorro_ahorrador_habitual_del_texto(self):
@@ -492,7 +496,8 @@ class FiltroReventaTest(unittest.TestCase):
     def test_segunda_mano_reacondicionado_en_los_dos(self):
         venta = {"precio": 60.0, "beneficio": 25.0, "roi": 71, "fuente": "x"}
         wh = ec.hacer_copy("Lefant M3", {"price": 35.0, "reference": 55.0}, {}, "warehouse", "L", venta, "Wallapop")
-        self.assertTrue(wh.startswith("❗️ #ERROR #ReventaWallapop #REACONDICIONADO (-36%)\n"))
+        self.assertTrue(wh.startswith("❗️ #ERROR #ReventaWallapop (-36%)\n"))  # 01/12/2026: sin #REACONDICIONADO
+        self.assertIn("📦 Segunda mano", wh)
         with mock.patch.object(ec, "segunda_mano", return_value={"price": 20.0, "saving_basis": 60.0,
                                                                  "in_stock": True, "title": "Lefant M3",
                                                                  "image": "i"}):
@@ -530,7 +535,7 @@ class MejorasTest(unittest.TestCase):
     def test_envio_tardio_en_el_copy(self):
         copy = ec.hacer_copy("Ninja CRISPi", {"price": 99.99, "reference": 179.99},
                              {"envio": "Envío en 1 a 3 meses"}, "general", "L", None, "Wallapop")
-        self.assertIn("📦 Envío en 1 a 3 meses", copy)
+        self.assertIn("🚚 Envío en 1 a 3 meses", copy)
 
     def test_api_envio_tardio(self):
         from amazon_api import CreatorsAPI

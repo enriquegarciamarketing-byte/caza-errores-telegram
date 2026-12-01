@@ -239,8 +239,11 @@ def titulo_corto(title: str, limite: int = 70) -> str:
             break
     if len(title) <= limite:
         return title
-    cut = title[:limite].rsplit(" ", 1)[0]
-    return cut.rstrip(" ,;-–|(")
+    cut = title[:limite].rsplit(" ", 1)[0].rstrip(" ,;-–|(")
+    # 01/12/2026: que no acabe en «con», «de», «para»…
+    while re.search(r"\s(con|de|del|para|y|e|en|la|el|los|las|por|sin|a|al|pack)$", cut, re.I):
+        cut = cut.rsplit(" ", 1)[0].rstrip(" ,;-–|(")
+    return cut
 
 
 def enlace_visible(link: str) -> str:
@@ -279,55 +282,73 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
 
 def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None,
                plataforma: str | None = None) -> str:
-    """Copy pensado para el móvil (23/11/2026): líneas cortas, el precio solo una vez y el ahorro en euros.
-    El botón «Comprar en Amazon» y el de WhatsApp van debajo (botones_premium.py).
-    01/12/2026: el premium es de reventa → cabecera «❗️ #ERROR #ReventaVinted (-36%)» (moda) o
-    «❗️ #ERROR #ReventaWallapop (-36%)» (lo demás), sin línea de sección."""
+    """Copy de Caza Errores al estilo de Caza Chollos, adaptado a reventa y solo con lo esencial (01/12/2026):
+
+        ❗️ #ERROR #ReventaVinted (-76%)
+        Título corto                              ← negrita (premium_manual.caption_html)
+        💶 PRECIO: 21,99€                         ← negrita
+        ❌ (Antes: 89,99€)                        ← tachado
+        ♻️ Reventa estimada: ~54€
+        📈 ¡Ganas +32€ por unidad! (ROI estimado +146%)
+        👕 Talla M / ♻️ Segunda mano · estado / 🎟️ cupón / 📦 plazo / 🏷️ vendedor externo (solo si hay)
+        🛒 enlace
+    Sin #REACONDICIONADO en la cabecera: la segunda mano va en su línea. Botones debajo (botones_premium.py)."""
     current, reference = live["price"], live.get("reference")
     pct = round((reference - current) / reference * 100) if reference else None
+    error = plataforma or (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
     if plataforma:
-        cabecera = f"❗️ #ERROR #Reventa{plataforma}" + (" #REACONDICIONADO" if tipo == "warehouse" else "") \
-            + (f" (-{pct}%)" if pct else "")
-        seccion = None
+        etiqueta = f"#Reventa{plataforma}"
     else:
-        error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
-        cabecera = "❗️ #ErrorDePrecio" if error else "💎 #Chollo"
-        if pct:
-            cabecera += f" · -{pct}%"
         import secciones
-        seccion = secciones.seccion(f"{nombre} {live.get('title') or ''}", tipo)
-    lines = [cabecera] + ([seccion] if seccion else []) + ["", titulo_corto(nombre), ""]
-    lines.append(f"💸 {eur(current)}" + (f" {eur(reference)}" if reference else ""))
+        etiqueta = secciones.seccion(f"{nombre} {live.get('title') or ''}",
+                                     "general" if tipo == "warehouse" else tipo) or ""
+    cabecera = " ".join(x for x in ("❗️ #ERROR" if error else "💎 #CHOLLO", etiqueta) if x) \
+        + (f" (-{pct}%)" if pct else "")
+    lines = [cabecera, "", titulo_corto(nombre, 55), "", f"💶 PRECIO: {eur(current)}"]
     if reference:
-        frente = " frente al nuevo" if tipo == "warehouse" else ""
-        lines.append(f"💰 Te ahorras {eur(reference - current)}{frente}")
-    if venta:  # 23/11/2026: reventa y ROI (REVENTA_CANALES)
+        lines.append(f"❌ (Antes: {eur(reference)})")
+    if venta:
         texto = f"{nombre} {live.get('title') or ''}".lower()
         unidad = "por par" if re.search(r"zapatill|zapato|bota|sandalia|deportiva|sneaker", texto) else "por unidad"
-        precio = f"{venta['precio']:.0f}€"
-        # 01/12/2026: la reventa siempre es una estimación nuestra, y así se dice
-        lines.append(f"♻️ Reventa estimada ~{precio}")
-        lines.append(f"📈 +{venta['beneficio']:.0f}€ {unidad} · ROI estimado +{venta['roi']}%")
+        lines.append(f"♻️ Reventa estimada: ~{venta['precio']:.0f}€")
+        lines.append(f"📈 ¡Ganas +{venta['beneficio']:.0f}€ {unidad}! (ROI estimado +{venta['roi']}%)")
+    elif reference:
+        lines.append(f"🔥 ¡Te ahorras {eur(reference - current)}!")
 
     detalles = []
-    if extra.get("cupon"):  # 30/11/2026: «🎟️ Aplica el cupón de 10€» (el precio ya lo lleva descontado)
-        detalles.append(extra["cupon"])
-    if tipo == "warehouse":
-        estado = (extra.get("estado") or "").replace("Reacondicionado - ", "").strip()
-        detalles.append("♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
     if tipo == "ropa" and extra.get("talla"):
         detalles.append(f"👕 Talla {extra['talla']}")
-    if extra.get("envio"):  # 01/12/2026: «📦 Envío en 1 a 3 meses»
-        detalles.append(f"📦 {extra['envio']}")
+    if tipo == "warehouse":
+        estado = (extra.get("estado") or "").replace("Reacondicionado - ", "").strip()
+        detalles.append("📦 Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
+    if extra.get("cupon"):  # 30/11/2026: «🎟️ Aplica el cupón de 10€» (el precio ya lo lleva descontado)
+        detalles.append(extra["cupon"])
     if extra.get("aviso"):
         detalles.append(f"⚠️ {extra['aviso']}")
-    vendedor = extra.get("vendedor") or ""
-    if vendedor and not re.search(r"vendido (y enviado )?por amazon\b", vendedor, re.I):
+    if extra.get("envio"):  # 01/12/2026: «🚚 Envío en 1 a 3 meses»
+        detalles.append(f"🚚 {extra['envio']}")
+    vendedor = vendedor_corto(extra.get("vendedor") or "")
+    if vendedor:  # 11/11/2026: si no lo vende Amazon, se dice quién
         detalles.append(f"🏷️ {vendedor}")
     if detalles:
         lines += [""] + detalles
     lines += ["", f"🛒 {enlace_visible(link)}"]
     return "\n".join(lines)
+
+
+def vendedor_corto(vendedor: str) -> str:
+    """«Amazon España · Gorgeri, enviado por Amazon · 92% positivas (431 valoraciones)» → «Vendido por Gorgeri».
+    Vacío si lo vende Amazon."""
+    if not vendedor or re.search(r"vendido (y enviado )?por amazon\b", vendedor, re.I):
+        return ""
+    partes = [p.strip() for p in re.split(r"\s*·\s*", vendedor)
+              if p.strip() and not re.search(r"positiv|valoraci|^amazon(\.es| españa)?$", p.strip(), re.I)]
+    if not partes:
+        return ""
+    nombre = re.sub(r"^vendido por\s*", "", re.split(r"(,| y)\s*enviado por", partes[0], flags=re.I)[0], flags=re.I).strip()
+    if not nombre or nombre.lower().startswith("amazon"):
+        return ""
+    return f"Vendido por {nombre}"
 
 
 def cargar_estado() -> dict:

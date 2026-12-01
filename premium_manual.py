@@ -64,6 +64,12 @@ def caption_html(copy: str, links: dict[str, str] | None = None) -> str:
             if len(prices) >= 2:
                 last = prices[-1]
                 safe = f"{safe[:last.start()]}<s>{last.group(0)}</s>{safe[last.end():]}"
+        # 01/12/2026: copy al estilo Caza Chollos — «💶 PRECIO: 21,99€» en negrita y «❌ (Antes: 89,99€)» tachado
+        if line.lstrip().startswith(("💶", "❌")):
+            m = re.search(PRICE, safe)
+            if m:
+                tag = "b" if line.lstrip().startswith("💶") else "s"
+                safe = f"{safe[:m.start()]}<{tag}>{m.group(0)}</{tag}>{safe[m.end():]}"
         for shown, target in (links or {}).items():
             seen = html.escape(shown, quote=False)
             if seen in safe and shown != target:
@@ -81,7 +87,7 @@ def pie_premium(copy: str) -> str:
     if "Visto en " in copy:
         return ""
     cabecera = next((l for l in copy.strip().splitlines() if l.strip()), "")
-    tag = "#ErrorDePrecio" if "#ErrorDePrecio" in cabecera else "#Chollo"
+    tag = "#ErrorDePrecio" if ("#ErrorDePrecio" in cabecera or "#ERROR" in cabecera) else "#Chollo"
     return f"Visto en t.me/caza_errores #Publicidad {tag}"
 
 
