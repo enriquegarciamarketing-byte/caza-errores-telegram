@@ -11069,6 +11069,24 @@
    "brand": "",
    "espejo": "hotdealsspain",
    "origen": "https://t.me/hotdealsspain/353"
+  },
+  {
+   "asin": "B0FF525C1H",
+   "jl_id": "",
+   "price": 99.99,
+   "reference": 179.99,
+   "t": 1796114380,
+   "url": "https://www.amazon.es/dp/B0FF525C1H?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 853,
+   "photo_message_id": null,
+   "slides": [],
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0FF525C1H-1651688539.jpg",
+   "caption": "💎 <b>#CHOLLO #AMAZON (-44%)</b>\n\n<b>Ninja CRISPi Freidora de Aire Portátil 4 en 1 de 3,8L</b>\n\n💶 PRECIO: <b>99,99€</b>\n❌ (Antes: <s>179,99€</s>)\n🔥 ¡Te ahorras <b>80€</b>! (44 % dto.)\n\n🕒 Precio a las 09:39 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0FF525C1H?tag=cazachollos0c-21\">amazon.es/dp/B0FF525C1H</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Ninja CRISPi Freidora de Aire Portátil 4 en 1 de 3,8L",
+   "manual": true,
+   "brand": "ninja"
   }
  ],
  "seen": {
@@ -12331,11 +12349,6 @@
    "t": 1794317807,
    "why": "precio fuera de rango (6.85 €)",
    "price": 6.85
-  },
-  "Y7A3xN1": {
-   "t": 1793521134,
-   "why": "precio fuera de rango (9.09 €)",
-   "price": 9.09
   },
   "MzQlbar": {
    "t": 1793862845,
@@ -34542,7 +34555,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795184632,
   1795188426,
   1795245282,
   1795257787,
@@ -34591,7 +34603,8 @@
   1796065096,
   1796065319,
   1796106109,
-  1796110635
+  1796110635,
+  1796114391
  ],
  "x_recent": [
   "alguien",
@@ -277375,7 +277388,7 @@
    "2026-11-28": 5,
    "2026-11-29": 12,
    "2026-11-30": 11,
-   "2026-12-01": 3
+   "2026-12-01": 4
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -277393,8 +277406,8 @@
    "2026-11-28": 4,
    "2026-11-29": 11,
    "2026-11-30": 11,
-   "2026-12-01": 3
+   "2026-12-01": 4
   },
-  "last_deal": 1796110594
+  "last_deal": 1796114380
  }
 }
