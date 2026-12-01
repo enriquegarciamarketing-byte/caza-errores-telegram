@@ -404,10 +404,10 @@ class FiltroReventaTest(unittest.TestCase):
         self.assertIn("beneficio", fr.motivo_sin_roi({"roi": 80, "beneficio": 6}, reglas))
         self.assertIsNotNone(fr.motivo_sin_roi(None, reglas))
 
-    def _procesar(self, title, venta, canal="erroresychollosbasicos", tipo="basicos"):
+    def _procesar(self, title, venta, canal="erroresychollosbasicos", tipo="basicos", precio=20.0):
         post = {"canal": canal, "id": 5, "texto": "🔥 CHOLLAZO", "enlaces": ["https://www.amazon.es/dp/B0CHS6D4BD"]}
         api = mock.Mock()
-        api.get_item.return_value = {"price": 20.0, "saving_basis": 60.0, "in_stock": True, "title": title,
+        api.get_item.return_value = {"price": precio, "saving_basis": 60.0, "in_stock": True, "title": title,
                                      "image": "i"}
         tg = mock.Mock()
         tg.send_photo.return_value = {"message_id": 1}
@@ -436,6 +436,30 @@ class FiltroReventaTest(unittest.TestCase):
                                                                    "fuente": "x"})
         self.assertFalse(premium)
         self.assertTrue(free.called)
+
+    def test_desde_70_es_error_aunque_no_de_para_reventa(self):
+        # 01/12/2026 (Enrique): con -70% o más sale en Caza Errores como error de precio
+        premium, free = self._procesar("Isiwi Redi Cámara motorizada", {"precio": 20.0, "beneficio": 3.0, "roi": 20,
+                                                                         "fuente": "estimación 60% del normal"},
+                                       precio=16.0)
+        self.assertTrue(premium)
+        self.assertTrue(free.called)
+        premium, _ = self._procesar("Pantene Champú Anticaspa Pack 3", None, precio=12.0)
+        self.assertTrue(premium)
+
+    def test_desde_70_el_copy_es_error_de_precio(self):
+        copy = ec.hacer_copy("Isiwi Redi", {"price": 15.14, "reference": 94.6}, {}, "warehouse", "L", None, None)
+        self.assertTrue(copy.startswith("❗️ #ErrorDePrecio · -84%"))
+        self.assertNotIn("ROI", copy)
+
+    def test_zorro_ahorrador_habitual_del_texto(self):
+        import precios_kevin as pk
+        self.assertIn("ZorroAhorrador", ec.CANALES)
+        hab = pk.habitual_libre("🛒 Dell Monitor Pro 27\n¡Se queda en 23,82 €!\nPrecio habitual (30 días): 135,52 € (-82%)")
+        self.assertEqual((hab["current"], hab["reference"]), (23.82, 135.52))
+        hab = pk.habitual_libre("🔥 CHOLLAZO -69%\nApple 35 W\n💶 19,90 € (habitual 64,99 €)")
+        self.assertEqual((hab["current"], hab["reference"]), (19.9, 64.99))
+        self.assertIsNone(pk.habitual_libre("Gran bajada de precio zorros!!"))
 
     def test_con_roi_a_los_dos(self):
         premium, free = self._procesar("Corsair RM1000e Fuente", {"precio": 45.0, "beneficio": 25.0, "roi": 125,

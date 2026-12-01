@@ -51,7 +51,10 @@ CANALES = {
     "erroresychollosropa": "ropa",
     "ErroresRutaYChollos": "general",  # 22/11/2026: lo pidió Enrique
     "erroresychollosbasicos": "basicos",  # 23/11/2026: lo pidió Enrique (Errores y Chollos Básicos de Kevin)
+    "ZorroAhorrador": "general",  # 01/12/2026: lo pidió Enrique (errores de precio → Caza Errores)
 }
+# 01/12/2026: canales con «Precio habitual» en el texto (precio actual siempre de la API)
+HABITUAL_EN_TEXTO = {"ZorroAhorrador"}
 CADA = 20          # segundos entre vueltas
 REPETIDO_DIAS = 3  # un mismo ASIN no se vuelve a publicar en estos días
 ERROR_PCT = 70     # desde -70% es #ErrorDePrecio (umbral del premium)
@@ -519,6 +522,13 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         else:
             log(f"  {asin}: no leo los precios del texto, uso los de la API")
         kevin = None
+    elif post["canal"] in HABITUAL_EN_TEXTO:
+        # 01/12/2026 (@ZorroAhorrador): precio actual de la API (el de ahora mismo) y tachado su «precio habitual»
+        hab = precios_kevin.habitual_libre(post.get("texto") or "")
+        if hab and hab["reference"] > live["price"]:
+            log(f"  {asin}: precio del post {hab['current']} · habitual {hab['reference']} · API {live['price']}")
+            live["reference"], live["ref_label"] = hab["reference"], "habitual"
+        kevin = None
     else:
         kevin = precios_kevin.desde_post(post)  # 23/11/2026: los precios, siempre los de la tarjeta de Kevin
     if kevin:
@@ -527,7 +537,7 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         live["price"], live["reference"] = kevin["current"], kevin["reference"]
         if tipo != "warehouse":
             live["ref_label"] = "normal"
-    elif post["canal"] not in PRECIOS_EN_TEXTO:
+    elif post["canal"] not in PRECIOS_EN_TEXTO | HABITUAL_EN_TEXTO:
         log(f"  {asin}: no leo los precios de la tarjeta de Kevin, uso los de la API")
 
     # 30/11/2026 (Enrique): con cupón de Amazon, precio final con el cupón aplicado y la línea «🎟️ Aplica el
@@ -554,17 +564,26 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
     nombre = extra.get("nombre") or titulo_corto(live.get("title") or "")
     # 01/12/2026 (Enrique): en Caza Errores solo lo que sirve para revender con buen ROI (filtro_reventa.py)
     reglas_rv = filtro_reventa.reglas()
+    # 01/12/2026 (Enrique, «con que tenga un dto del 70% mínimo podría salir como error»): desde -70% sale en
+    # Caza Errores como #ErrorDePrecio aunque no pase el filtro de reventa (Funko y vetados siguen fuera).
+    ref_ = live.get("reference")
+    pct_ = round((ref_ - live["price"]) / ref_ * 100) if ref_ and ref_ > live["price"] else 0
+    directo = pct_ >= float(reglas_rv.get("error_directo_pct", ERROR_PCT))
     fuera = filtro_reventa.no_revendible(nombre, live.get("title") or "", reglas_rv)
-    if fuera:
+    if fuera and not directo:
         log(f"  {origen}: {asin} no es de reventa («{fuera}»), solo va a Caza Chollos")
         return
     venta = reventa(nombre, live.get("title") or "", live["price"], live["reference"])
-    flojo = filtro_reventa.motivo_sin_roi(venta, reglas_rv) \
+    flojo = fuera or filtro_reventa.motivo_sin_roi(venta, reglas_rv) \
         or filtro_reventa.motivo_poca_cosa(nombre, live.get("title") or "", float(live["price"]), venta, reglas_rv)
-    if flojo:
+    if flojo and not directo:
         log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
         return
-    donde = filtro_reventa.plataforma(nombre, live.get("title") or "", tipo)
+    if flojo:  # error de precio directo: sin cabecera de reventa ni ROI que no se sostiene
+        log(f"  {origen}: {asin} -{pct_}%, error de precio directo aunque {flojo}")
+        venta, donde = None, None
+    else:
+        donde = filtro_reventa.plataforma(nombre, live.get("title") or "", tipo)
     copy = hacer_copy(nombre, live, extra, tipo, link, venta, donde)
     if seco:
         log(f"  [seco] {origen} → publicaría:\n{copy}")

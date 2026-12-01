@@ -186,6 +186,25 @@ def desde_texto(texto: str) -> dict | None:
     return {"current": current, "reference": reference, "pct": pct, "ref_label": label}
 
 
+def habitual_libre(texto: str) -> dict | None:
+    """01/12/2026, canales tipo @ZorroAhorrador: «¡Se queda en 23,82 €!» / «Precio habitual (30 días): 135,52 €»
+    o «19,90 € (habitual 64,99 €)». Devuelve {"current", "reference", "ref_label": "habitual"} o None.
+    El precio actual que se publica es siempre el de la API; de aquí sale el precio habitual tachado."""
+    texto = texto or ""
+    h = re.search(r"habitual(?:\s*\(\d+\s*d[ií]as\))?[^\d\n]{0,30}(\d{1,4}(?:\.\d{3})*,\d{2})\s*€", texto, re.I)
+    if not h:
+        return None
+    m = re.search(r"se queda en\s*(\d{1,4}(?:\.\d{3})*,\d{2})\s*€", texto, re.I)
+    if not m:
+        m = next((p for p in PRECIO_TXT.finditer(texto) if p.start() < h.start()), None)
+    if not m:
+        return None
+    current, reference = _num(m.group(1)), _num(h.group(1))
+    if reference <= current:
+        return None
+    return {"current": current, "reference": reference, "ref_label": "habitual"}
+
+
 if __name__ == "__main__":
     import json
     import sys
