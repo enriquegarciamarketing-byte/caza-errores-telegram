@@ -12120,6 +12120,26 @@
    "brand": "",
    "espejo": "erroresychollospeques",
    "origen": "https://t.me/erroresychollospeques/92"
+  },
+  {
+   "asin": "B0DX23YKH9",
+   "jl_id": "",
+   "price": 15.0,
+   "reference": 32.5,
+   "t": 1796165366,
+   "url": "https://www.amazon.es/dp/B0DX23YKH9?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 907,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-54%)</b>\n\n<b>Simba Peluche Star Wars Soldado de Asalto Stormtrooper 25 cm</b>\n\n💶 PRECIO: <b>15€</b>\n❌ (Antes: <s>32,50€</s>)\n🔥 ¡Te ahorras <b>17,50€</b>! (54 % dto.)\n\n🕒 Precio a las 23:49 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0DX23YKH9?tag=cazachollos0c-21\">amazon.es/dp/B0DX23YKH9</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Simba Peluche Star Wars Soldado de Asalto Stormtrooper 25 cm, Bordado de Calidad, Mezcla de Tejidos, Detalle de Armadura y Casco icónico, ar",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0DX23YKH9-3c77a52acd.jpg",
+   "brand": "",
+   "espejo": "erroresychollospeques",
+   "origen": "https://t.me/erroresychollospeques/94"
   }
  ],
  "seen": {
@@ -12513,11 +12533,6 @@
    "why": "solo -2% de bajada real frente a su mínimo de los 30 días anteriores (43,00 €)",
    "price": 42.0
   },
-  "18O0V5l": {
-   "t": 1793573065,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (49,19 €)",
-   "price": 69.96
-  },
   "MKPbgb7": {
    "t": 1793692604,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (24,90 €)",
@@ -12863,11 +12878,6 @@
    "why": "solo -17% frente a su PVP recomendado (57,99 €)",
    "price": 47.95
   },
-  "1BKDoPZ": {
-   "t": 1793572465,
-   "why": "precio fuera de rango (8.84 €)",
-   "price": 8.84
-  },
   "RXxaYlV": {
    "t": 1793797677,
    "why": "precio fuera de rango (4.79 €)",
@@ -13062,11 +13072,6 @@
    "t": 1793728507,
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (50,95 €)",
    "price": 55.45
-  },
-  "Ro44yP1": {
-   "t": 1793571592,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (49,99 €)",
-   "price": 50.99
   },
   "1qGkqe2": {
    "t": 1793645810,
@@ -14048,11 +14053,6 @@
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (50,40 €)",
    "price": 75.49
   },
-  "Mlxrzw9": {
-   "t": 1793572465,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (9,50 €)",
-   "price": 12.57
-  },
   "RNXKLPO": {
    "t": 1793729688,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (73,95 €)",
@@ -14317,11 +14317,6 @@
    "t": 1793974195,
    "why": "precio fuera de rango (6.89 €)",
    "price": 6.89
-  },
-  "1D0rmW1": {
-   "t": 1793571712,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (76,95 €)",
-   "price": 101.99
   },
   "1wgoOZ6": {
    "t": 1794322301,
@@ -278376,7 +278371,7 @@
    "2026-11-28": 5,
    "2026-11-29": 12,
    "2026-11-30": 11,
-   "2026-12-01": 18
+   "2026-12-01": 19
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -278394,8 +278389,8 @@
    "2026-11-28": 4,
    "2026-11-29": 11,
    "2026-11-30": 11,
-   "2026-12-01": 18
+   "2026-12-01": 19
   },
-  "last_deal": 1796162112
+  "last_deal": 1796165366
  }
 }
