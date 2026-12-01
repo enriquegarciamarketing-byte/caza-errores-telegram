@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796121188.796854,
-   "avisado": 1796121188.796854,
+   "avisado": 1796143802.873478,
    "detalle": "Su última ejecución ha fallado (failure)",
    "estado": "error"
   }
  },
- "ultima_revision": 1796142286.416849,
- "revisado": "2026-12-01T16:24:46.416849+00:00",
+ "ultima_revision": 1796143802.873478,
+ "revisado": "2026-12-01T16:50:02.873478+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46681637106"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46690804189"
   },
   {
    "nombre": "Agotados de Caza Chollos",
