@@ -1,10 +1,10 @@
 {
  "ultimo": {
-  "canalninja": 184613,
+  "canalninja": 184615,
   "canaldescuentos": 47575,
-  "canaldechollos": 40281,
-  "chollometro": 90232,
-  "Chollos": 20950,
+  "canaldechollos": 40282,
+  "chollometro": 90233,
+  "Chollos": 20953,
   "erroresychollos": 135,
   "erroresychollospeques": 80,
   "hotdealsspain": 355
@@ -81,17 +81,23 @@
    "origen": "https://t.me/chollometro/90232",
    "message_id": 859,
    "t": 1796117100
+  },
+  {
+   "asin": "B0HHF1PXPH",
+   "origen": "https://t.me/canalninja/184615",
+   "message_id": 861,
+   "t": 1796119060
   }
  ],
  "cola": [
   {
-   "asin": "B0FQHZC68D",
+   "asin": "B0HHF1PXPH",
    "segunda": false,
-   "t": 1796116943,
+   "t": 1796118941,
    "post": {
-    "canal": "chollometro",
-    "id": 90232,
-    "texto": "CHOLLO❗️🔥#Auricularesinalámbricos #Amazon\n\n🔹Auriculares Bluetooth Baseus EP10 NC solo 14.99€❗️🔥\n✨ANC híbrida de -43 dB, hasta 41 h con estuche, multipunto y resistencia IP55 a sudor y lluvia.\n\n        🛒https://chollo.to/3pd0f\n\n🗣 Compartido por chemax\n🔎 639 ofertas más de Auriculares inalámbricos\n🔥 Más chollos: @chollos / @descuentos"
+    "canal": "canalninja",
+    "id": 184615,
+    "texto": "GXTRUST❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Cascos Gaming Inalámbricos GXTrust Rayne II solo 29,9€ ❗️⚔️️ (PVP: 39,9€)\n\n✨ Muy buena oferta para estos auriculares gaming inalámbricos GXTrust Rayne II, compatibles con PC, PS5, dispositivos móviles y Nintendo Switch. Ideales para disfrutar de tus videojuegos favoritos con mayor libertad de movimiento. Enviado por Amazon.\n\n🛡 https://michollo.to/X8sy0\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
    }
   }
  ]
