@@ -4,7 +4,7 @@
   "erroresycholloswarehouse": 43,
   "ErroresRutaYChollos": 310,
   "erroresychollosropa": 163,
-  "erroresychollosbasicos": 182
+  "erroresychollosbasicos": 183
  },
  "publicados": [
   {
@@ -1250,19 +1250,14 @@
     "origen": "https://t.me/erroresycholloswarehouse/43",
     "message_id": 858,
     "t": 1796116914
+   },
+   {
+    "asin": "B0HBW5SM2M",
+    "origen": "https://t.me/ErroresRutaYChollos/311",
+    "message_id": 860,
+    "t": 1796118879
    }
   ],
-  "cola": [
-   {
-    "asin": "B0FCSJQGLJ",
-    "segunda": true,
-    "t": 1796116799,
-    "post": {
-     "canal": "erroresycholloswarehouse",
-     "id": 43,
-     "texto": "🆔 SEGUNDA MANO\n\n🛍️ Isiwi Redi e+ Cámara motorizada PT 4 G\n\n📦 Estado: Como nuevo\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 10:18 del 01/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
