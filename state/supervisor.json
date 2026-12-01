@@ -1,0 +1,91 @@
+{
+ "problemas": {
+  "AZ News": {
+   "desde": 1796121188.796854,
+   "avisado": 1796121188.796854,
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "estado": "error"
+  }
+ },
+ "ultima_revision": 1796121188.796854,
+ "revisado": "2026-12-01T10:33:08.796854+00:00",
+ "sistemas": [
+  {
+   "nombre": "Vigía de Caza Errores",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46613377454"
+  },
+  {
+   "nombre": "Vigía de Caza Chollos",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46613663666"
+  },
+  {
+   "nombre": "Canal normal de Caza Chollos",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46618202750"
+  },
+  {
+   "nombre": "Agotados de Caza Errores",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46560781505"
+  },
+  {
+   "nombre": "Agotados de Caza Chollos",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46609509446"
+  },
+  {
+   "nombre": "Resumen de la noche",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46479642879"
+  },
+  {
+   "nombre": "Votos del canal free",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46527649036"
+  },
+  {
+   "nombre": "Posts de X",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46518847848"
+  },
+  {
+   "nombre": "Post del domingo",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46479654276"
+  },
+  {
+   "nombre": "AZ News",
+   "repo": "az-alertas-bot",
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46625631548"
+  },
+  {
+   "nombre": "AZ Pisos",
+   "repo": "azp-bot",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/46578639349"
+  }
+ ]
+}
