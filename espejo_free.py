@@ -315,11 +315,13 @@ def procesar(post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco:
 
 
 def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, privado_: bool, seco: bool,
-                  now: datetime | None = None, guardar=None) -> str:
+                  now: datetime | None = None, guardar=None, segunda: bool = False) -> str:
     """Con el ASIN ya sacado: reglas del canal free y, si pasa, post con el formato de siempre.
     01/12/2026: también lo usa el vigía del premium (espejo_canales.py) para que lo de los canales de Kevin que este
     vigía no lee (ropa, básicos, ErroresRutaYChollos) salga igual en Caza Chollos. `guardar(msg)` sustituye a
-    guardar_estado + subir_memoria cuando la memoria del que llama es otra."""
+    guardar_estado + subir_memoria cuando la memoria del que llama es otra.
+    segunda=True (canal warehouse de Kevin): precio de la oferta de segunda mano, el nuevo tachado, cabecera
+    «#REACONDICIONADO» y la línea del estado (01/12/2026, Enrique)."""
     import affiliate
     import canal_nube as cn
     import vetados
@@ -344,7 +346,11 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
             return f"[seco] {asin} es de Amazon ({link}); sin API no miro el precio"
         return "sin API de Amazon"
     try:
-        live = api.get_item(asin)
+        if segunda:
+            import espejo_canales
+            live = espejo_canales.segunda_mano(api, asin)
+        else:
+            live = api.get_item(asin)
     except Exception as exc:
         return f"{asin}: la API de Amazon no responde ({str(exc)[:80]})"
     if not live or not live.get("price"):
@@ -384,12 +390,18 @@ def publicar_asin(asin: str, post: dict, api, tg, state: dict, conf: dict, priva
     if not live.get("image"):
         return f"{asin}: sin foto en la API"
     try:
+        lineas = [cupones.linea(cupon)] if cupon else []
+        if segunda:
+            estado = (live.get("condition") or "").replace("Reacondicionado - ", "").strip()
+            lineas.insert(0, "♻️ Segunda mano" + (f" · {estado[:1].upper()}{estado[1:]}" if estado else ""))
         deal = cn.manual_deal({"asin": asin, "title": title, "price": price, "reference": reference,
                                "image": live["image"], "ref_kind": "pvp",
                                "seen_at": f"{now.astimezone(MADRID):%H:%M}",
-                               "lines": [cupones.linea(cupon)] if cupon else []}, rules)
+                               "lines": lineas}, rules)
     except ValueError as exc:
         return f"{asin}: {exc}"
+    if segunda:
+        deal["tag_cabecera"] = "#REACONDICIONADO"
     deal.update({"interest": gusto.get("score") or 0, "interest_label": gusto.get("label") or "",
                  "brand": cn.known_brand(title, rules), "api_price": True, "jl_id": ""})
     if not (privado_ or seco):

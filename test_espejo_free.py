@@ -258,3 +258,13 @@ def test_cupon_de_amazon_precio_final_y_una_linea():
     final = cn.price_tag(ITEM["price"] - 5)
     assert f"💶 PRECIO: <b>{final}</b>" in res
     assert "🎟️ Aplica el cupón de 5€" in res
+
+
+def test_cabecera_reacondicionado():
+    """01/12/2026: la segunda mano sale en Caza Chollos con #REACONDICIONADO en vez de #AMAZON."""
+    import canal_nube as cn
+    rules = cn.rules_from(cn.load_json(cn.CONFIG_PATH, {}))
+    deal = {"discount": 44.0, "drop_30": 0.0, "tag_cabecera": "#REACONDICIONADO"}
+    assert "#REACONDICIONADO (-44%)" in cn.header_line(deal, rules)
+    assert "#AMAZON" not in cn.header_line(deal, rules)
+    assert "#AMAZON (-44%)" in cn.header_line({"discount": 44.0, "drop_30": 0.0}, rules)

@@ -281,7 +281,8 @@ def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta
     current, reference = live["price"], live.get("reference")
     pct = round((reference - current) / reference * 100) if reference else None
     if plataforma:
-        cabecera = f"❗️ #ERROR #Reventa{plataforma}" + (f" (-{pct}%)" if pct else "")
+        cabecera = f"❗️ #ERROR #Reventa{plataforma}" + (" #REACONDICIONADO" if tipo == "warehouse" else "") \
+            + (f" (-{pct}%)" if pct else "")
         seccion = None
     else:
         error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
@@ -423,10 +424,11 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
 
 def al_free(post: dict, tipo: str, asin: str, api, tg, state: dict, privado_: bool, seco: bool) -> None:
     """Lo de los canales de Kevin, también en Caza Chollos con su formato normal y sus reglas (01/12/2026).
-    Los canales que ya lee el vigía free (erroresychollos…) los publica él; warehouse es segunda mano y no va."""
+    Los canales que ya lee el vigía free (erroresychollos…) los publica él. Warehouse (segunda mano) también va,
+    con #REACONDICIONADO y el precio de segunda mano (01/12/2026, Enrique: «sí que quiero que salgan en Caza Chollos»)."""
     import espejo_free as ef
     conf = ef.reglas()
-    if SIN_FREE or tipo == "warehouse" or post["canal"].lower() in {c.lower() for c in conf.get("fuentes") or []}:
+    if SIN_FREE or post["canal"].lower() in {c.lower() for c in conf.get("fuentes") or []}:
         return
     fstate = state.setdefault("free", {"publicados": []})
 
@@ -438,7 +440,8 @@ def al_free(post: dict, tipo: str, asin: str, api, tg, state: dict, privado_: bo
             subir_memoria(msg)
 
     try:
-        res = ef.publicar_asin(asin, post, api, tg, fstate, conf, privado_, seco, guardar=guardar)
+        res = ef.publicar_asin(asin, post, api, tg, fstate, conf, privado_, seco, guardar=guardar,
+                               segunda=tipo == "warehouse")
     except Exception as exc:  # Caza Chollos nunca tumba el vigía del premium
         res = f"fallo ({exc})"
     log(f"  Caza Chollos: {res}")

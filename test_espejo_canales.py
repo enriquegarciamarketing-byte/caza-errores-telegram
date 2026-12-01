@@ -446,5 +446,23 @@ class FiltroReventaTest(unittest.TestCase):
     def test_lo_que_lee_el_vigia_free_no_se_duplica(self):
         _, free = self._procesar("Corsair RM1000e Fuente", None, canal="erroresychollos", tipo="general")
         self.assertFalse(free.called)
-        _, free = self._procesar("Corsair RM1000e Fuente", None, canal="erroresycholloswarehouse", tipo="warehouse")
-        self.assertFalse(free.called)
+
+    def test_segunda_mano_reacondicionado_en_los_dos(self):
+        venta = {"precio": 60.0, "beneficio": 25.0, "roi": 71, "fuente": "x"}
+        wh = ec.hacer_copy("Lefant M3", {"price": 35.0, "reference": 55.0}, {}, "warehouse", "L", venta, "Wallapop")
+        self.assertTrue(wh.startswith("❗️ #ERROR #ReventaWallapop #REACONDICIONADO (-36%)\n"))
+        with mock.patch.object(ec, "segunda_mano", return_value={"price": 20.0, "saving_basis": 60.0,
+                                                                 "in_stock": True, "title": "Lefant M3",
+                                                                 "image": "i"}):
+            _, free = self._procesar("Lefant M3 Robot Aspirador", None, canal="erroresycholloswarehouse",
+                                     tipo="warehouse")
+        self.assertTrue(free.called)
+        self.assertTrue(free.call_args.kwargs["segunda"])
+
+    def test_perfumes_y_relojes_a_vinted(self):
+        import filtro_reventa as fr
+        for cosa in ("Paco Rabanne 1 Million Eau de Toilette 100ml", "Casio G-Shock GA-2100",
+                     "Reloj Tommy Hilfiger para hombre"):
+            self.assertIsNone(fr.no_revendible(cosa, ""), cosa)
+            self.assertEqual(fr.plataforma(cosa, "", "general"), "Vinted", cosa)
+        self.assertEqual(fr.plataforma("Samsung Galaxy Watch 7 smartwatch", "", "general"), "Wallapop")

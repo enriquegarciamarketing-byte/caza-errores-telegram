@@ -64,11 +64,19 @@ def es_moda(nombre: str, title: str, tipo: str) -> bool:
     if tipo == "ropa":
         return True
     import resale_market
+    import wallapop
     try:
         resale = json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("resale") or {}
     except (OSError, ValueError):
         resale = {}
-    return resale_market.is_fashion({"name": nombre or "", "title": title or ""}, resale)
+    cand = {"name": nombre or "", "title": title or ""}
+    texto = f"{nombre or ''} {_cabeza(title or '')}"
+    if any(wallapop.keyword_in(texto, w) for w in resale.get("fashion_exceptions") or []):
+        return False  # smartwatch, Apple Watch… → Wallapop
+    # 01/12/2026: perfumes y relojes se mueven en Vinted
+    if any(wallapop.keyword_in(texto, w) for w in reglas().get("vinted_extra") or []):
+        return True
+    return resale_market.is_fashion(cand, resale)
 
 
 def plataforma(nombre: str, title: str, tipo: str) -> str:

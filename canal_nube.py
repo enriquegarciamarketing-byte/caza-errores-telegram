@@ -1195,7 +1195,10 @@ def header_line(deal: dict, rules: dict) -> str:
     """Primera línea del post: «💎 #CHOLLO #AMAZON (-44%)»."""
     pct = float(deal.get("discount") or 0)
     suffix = f" (-{round(pct)}%)" if pct >= 1 else ""
-    return HEADERS[badge_for(pct, rules, real_drop(deal))].format(pct=suffix)
+    line = HEADERS[badge_for(pct, rules, real_drop(deal))].format(pct=suffix)
+    if deal.get("tag_cabecera"):  # 01/12/2026: segunda mano → «💎 #CHOLLO #REACONDICIONADO (-44%)»
+        line = line.replace("#AMAZON", deal["tag_cabecera"])
+    return line
 
 
 def build_caption(deal: dict, url: str, rules: dict) -> str:
