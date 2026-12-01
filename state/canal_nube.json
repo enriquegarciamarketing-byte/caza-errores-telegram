@@ -11304,6 +11304,24 @@
    "brand": "",
    "espejo": "erroresychollospeques",
    "origen": "https://t.me/erroresychollospeques/81"
+  },
+  {
+   "asin": "B09BFGYPRH",
+   "jl_id": "",
+   "price": 599.99,
+   "reference": 827.35,
+   "t": 1796120437,
+   "url": "https://www.amazon.es/dp/B09BFGYPRH?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 865,
+   "photo_message_id": null,
+   "slides": [],
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B09BFGYPRH-b10344bc74.jpg",
+   "caption": "💎 <b>#CHOLLO #AMAZON (-27%)</b>\n\n<b>Placa Base ASUS ROG Crosshair X870E Dark Hero AM5 con WiFi 7 y USB4</b>\n\n💶 PRECIO: <b>599,99€</b>\n❌ (Antes: <s>827,35€</s>)\n🔥 ¡Te ahorras <b>227,36€</b>! (27 % dto.)\n\n🕒 Precio a las 11:19 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B09BFGYPRH?tag=cazachollos0c-21\">amazon.es/dp/B09BFGYPRH</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Placa Base ASUS ROG Crosshair X870E Dark Hero AM5 con WiFi 7 y USB4",
+   "manual": true,
+   "brand": "asus"
   }
  ],
  "seen": {
@@ -34817,7 +34835,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795245282,
   1795257787,
   1795265288,
   1795336113,
@@ -34866,7 +34883,8 @@
   1796106109,
   1796110635,
   1796114391,
-  1796118892
+  1796118892,
+  1796120449
  ],
  "x_recent": [
   "alguien",
@@ -277650,7 +277668,7 @@
    "2026-11-28": 5,
    "2026-11-29": 12,
    "2026-11-30": 11,
-   "2026-12-01": 6
+   "2026-12-01": 7
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -277668,8 +277686,8 @@
    "2026-11-28": 4,
    "2026-11-29": 11,
    "2026-11-30": 11,
-   "2026-12-01": 6
+   "2026-12-01": 7
   },
-  "last_deal": 1796118879
+  "last_deal": 1796120437
  }
 }
