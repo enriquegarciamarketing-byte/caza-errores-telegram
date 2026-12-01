@@ -6,8 +6,8 @@
   "chollometro": 90237,
   "Chollos": 20954,
   "erroresychollos": 135,
-  "erroresychollospeques": 82,
-  "hotdealsspain": 357
+  "erroresychollospeques": 83,
+  "hotdealsspain": 359
  },
  "publicados": [
   {
@@ -111,7 +111,34 @@
    "origen": "https://t.me/erroresychollospeques/83",
    "message_id": 869,
    "t": 1796123093
+  },
+  {
+   "asin": "B00PD71KBI",
+   "origen": "https://t.me/hotdealsspain/358",
+   "message_id": 870,
+   "t": 1796123291
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B00PD71KBI",
+   "segunda": false,
+   "t": 1796123136,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 358,
+    "texto": "Reloj Bering 11435 Cuarzo por 85,93€ (antes 189€ -55%) (Ad)\n\nhttps://www.amazon.es/dp/B00PD71KBI?tag=Dealsspaintg-21"
+   }
+  },
+  {
+   "asin": "B0CT929C6J",
+   "segunda": false,
+   "t": 1796123138,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 359,
+    "texto": "Lässig Bolso cambiador por 15€ (antes 27,95€ -46%) (Ad)\n\nhttps://amzn.to/4g3oSnf"
+   }
+  }
+ ]
 }
