@@ -1,5 +1,5 @@
 {
- "ultimo": 626,
+ "ultimo": 638,
  "posts": {
   "154": {
    "tipo": "tarjeta",
@@ -72,7 +72,7 @@
    "cupon": false,
    "fecha": 1794572687,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 59.16
   },
   "172": {
@@ -241,9 +241,10 @@
    "titulo": "Russell Hobbs Fiesta Crepera 30 cm",
    "cupon": false,
    "fecha": 1794823682,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 21.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 31.08,
+   "sellado": 1796091983
   },
   "198": {
    "tipo": "tarjeta",
@@ -276,9 +277,10 @@
    "titulo": "Ring Intercom + Echo Dot (última generación)",
    "cupon": false,
    "fecha": 1794826882,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 54.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 114.98,
+   "sellado": 1796091989
   },
   "204": {
    "tipo": "tarjeta",
@@ -498,7 +500,7 @@
    "cupon": false,
    "fecha": 1795016886,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 139.0
   },
   "250": {
@@ -665,7 +667,7 @@
    "cupon": false,
    "fecha": 1795092470,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 79.95
   },
   "276": {
@@ -714,9 +716,10 @@
    "titulo": "Remington Straight Brush CB7400 cepillo alisador cerámico",
    "cupon": false,
    "fecha": 1795114353,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 17.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 36.49,
+   "sellado": 1796091995
   },
   "287": {
    "tipo": "tarjeta",
@@ -776,9 +779,10 @@
    "titulo": "Helly Hansen Loke · Chaqueta impermeable hombre Navy (talla 3XL)",
    "cupon": false,
    "fecha": 1795129868,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 65.0
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 126.13,
+   "sellado": 1796092001
   },
   "299": {
    "tipo": "otro"
@@ -875,7 +879,7 @@
    "cupon": false,
    "fecha": 1795192802,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 80.76
   },
   "315": {
@@ -898,7 +902,7 @@
    "cupon": false,
    "fecha": 1795200646,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 79.9
   },
   "318": {
@@ -926,9 +930,10 @@
    "titulo": "Cámara de seguridad solar GNCC 2K exterior inalámbrica",
    "cupon": false,
    "fecha": 1795248262,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 18.86
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 29.99,
+   "sellado": 1796092008
   },
   "324": {
    "tipo": "tarjeta",
@@ -1004,7 +1009,7 @@
    "cupon": false,
    "fecha": 1795280069,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 79.9
   },
   "332": {
@@ -1016,7 +1021,7 @@
    "segunda": false,
    "fecha": 1795286177,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 52.99
   },
   "333": {
@@ -1028,8 +1033,8 @@
    "segunda": false,
    "fecha": 1795289968,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 6.0
+   "comprobado": 1796091878,
+   "ultimo_precio": 6.55
   },
   "334": {
    "tipo": "tarjeta",
@@ -1039,9 +1044,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795295517,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 26.17
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092014
   },
   "335": {
    "tipo": "tarjeta",
@@ -1078,7 +1084,7 @@
    "segunda": true,
    "fecha": 1795298925,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 187.03
   },
   "338": {
@@ -1103,7 +1109,7 @@
    "segunda": true,
    "fecha": 1795304542,
    "estado": "vivo",
-   "comprobado": 1796061955
+   "comprobado": 1796091878
   },
   "340": {
    "tipo": "otro"
@@ -1143,7 +1149,7 @@
    "segunda": true,
    "fecha": 1795346671,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 15.9
   },
   "345": {
@@ -1241,9 +1247,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795412420,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 4.55
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 13.95,
+   "sellado": 1796092021
   },
   "356": {
    "tipo": "otro"
@@ -1270,7 +1277,7 @@
    "segunda": false,
    "fecha": 1795416375,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 22.5
   },
   "359": {
@@ -1281,9 +1288,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795416381,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 23.36
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 25.1,
+   "sellado": 1796092026
   },
   "360": {
    "tipo": "tarjeta",
@@ -1293,9 +1301,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795416388,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 9.47
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 12.63,
+   "sellado": 1796092032
   },
   "361": {
    "tipo": "otro"
@@ -1340,9 +1349,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795425253,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 16.74
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 23.0,
+   "sellado": 1796092038
   },
   "367": {
    "tipo": "tarjeta",
@@ -1352,9 +1362,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795428593,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 4.5
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 7.77,
+   "sellado": 1796092044
   },
   "370": {
    "tipo": "tarjeta",
@@ -1403,9 +1414,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795434453,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 13.91
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 23.88,
+   "sellado": 1796092050
   },
   "374": {
    "tipo": "tarjeta",
@@ -1415,9 +1427,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795438753,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 8.23
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 8.49,
+   "sellado": 1796092056
   },
   "375": {
    "tipo": "tarjeta",
@@ -1440,9 +1453,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795450200,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 55.0
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092062
   },
   "377": {
    "tipo": "tarjeta",
@@ -1469,7 +1483,7 @@
    "segunda": false,
    "fecha": 1795452623,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 2.99
   },
   "380": {
@@ -1522,9 +1536,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795462494,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 13.2
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 19.1,
+   "sellado": 1796092068
   },
   "385": {
    "tipo": "tarjeta",
@@ -1547,9 +1562,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795469294,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 6.75
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 14.94,
+   "sellado": 1796092074
   },
   "387": {
    "tipo": "tarjeta",
@@ -1559,9 +1575,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795470132,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 87.15
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 102.54,
+   "sellado": 1796092080
   },
   "388": {
    "tipo": "tarjeta",
@@ -1637,7 +1654,7 @@
    "segunda": false,
    "fecha": 1795514605,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 18.81
   },
   "394": {
@@ -1648,9 +1665,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795515487,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 29.99
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092086
   },
   "395": {
    "tipo": "tarjeta",
@@ -1687,7 +1705,7 @@
    "segunda": false,
    "fecha": 1795521728,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 69.99
   },
   "398": {
@@ -1913,7 +1931,7 @@
    "segunda": true,
    "fecha": 1795598007,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": null
   },
   "419": {
@@ -1950,9 +1968,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795599485,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 7.59
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 11.99,
+   "sellado": 1796092092
   },
   "422": {
    "tipo": "tarjeta",
@@ -1989,8 +2008,8 @@
    "segunda": true,
    "fecha": 1795600346,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": null
+   "comprobado": 1796091878,
+   "ultimo_precio": 6.34
   },
   "425": {
    "tipo": "tarjeta",
@@ -2014,7 +2033,7 @@
    "segunda": true,
    "fecha": 1795601427,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": null
   },
   "427": {
@@ -2026,7 +2045,7 @@
    "segunda": true,
    "fecha": 1795602136,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": null
   },
   "428": {
@@ -2056,9 +2075,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795606535,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 12.0
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 23.76,
+   "sellado": 1796092099
   },
   "437": {
    "tipo": "tarjeta",
@@ -2069,7 +2089,7 @@
    "segunda": false,
    "fecha": 1795608575,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 1493.99
   },
   "439": {
@@ -2136,7 +2156,7 @@
    "segunda": false,
    "fecha": 1795639515,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 20.95
   },
   "448": {
@@ -2177,7 +2197,7 @@
    "segunda": false,
    "fecha": 1795676281,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 14.95
   },
   "454": {
@@ -2214,9 +2234,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795682201,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 16.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 29.95,
+   "sellado": 1796092105
   },
   "457": {
    "tipo": "tarjeta",
@@ -2226,9 +2247,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795683241,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 11.95
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092111
   },
   "458": {
    "tipo": "tarjeta",
@@ -2238,9 +2260,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795687342,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 49.9
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092117
   },
   "459": {
    "tipo": "otro"
@@ -2257,7 +2280,7 @@
    "segunda": false,
    "fecha": 1795690021,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 14.95
   },
   "462": {
@@ -2294,9 +2317,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795699170,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 5.6
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 7.0,
+   "sellado": 1796092123
   },
   "465": {
    "tipo": "tarjeta",
@@ -2306,9 +2330,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795700190,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 21.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 40.45,
+   "sellado": 1796092130
   },
   "466": {
    "tipo": "tarjeta",
@@ -2347,9 +2372,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795705229,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 26.5
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 54.95,
+   "sellado": 1796092135
   },
   "471": {
    "tipo": "tarjeta",
@@ -2360,7 +2386,7 @@
    "segunda": true,
    "fecha": 1795708312,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 62.33
   },
   "472": {
@@ -2371,9 +2397,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795714034,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 5.5
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 7.52,
+   "sellado": 1796092141
   },
   "473": {
    "tipo": "tarjeta",
@@ -2396,9 +2423,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795726253,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 5.22
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 7.42,
+   "sellado": 1796092147
   },
   "475": {
    "tipo": "tarjeta",
@@ -2448,7 +2476,7 @@
    "segunda": true,
    "fecha": 1795753096,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 2.65
   },
   "479": {
@@ -2460,7 +2488,7 @@
    "segunda": true,
    "fecha": 1795755100,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 5.0
   },
   "480": {
@@ -2542,9 +2570,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795779386,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 19.87
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092153
   },
   "488": {
    "tipo": "tarjeta",
@@ -2554,9 +2583,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795782386,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 38.95
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092159
   },
   "489": {
    "tipo": "tarjeta",
@@ -2567,8 +2597,8 @@
    "segunda": false,
    "fecha": 1795783085,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 6.0
+   "comprobado": 1796091878,
+   "ultimo_precio": 6.55
   },
   "490": {
    "tipo": "tarjeta",
@@ -2591,9 +2621,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795785127,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 5.49
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092165
   },
   "492": {
    "tipo": "tarjeta",
@@ -2604,7 +2635,7 @@
    "segunda": true,
    "fecha": 1795785145,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 54.99
   },
   "493": {
@@ -2618,9 +2649,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795787206,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 56.89
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 99.99,
+   "sellado": 1796092172
   },
   "495": {
    "tipo": "tarjeta",
@@ -2669,9 +2701,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795800076,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 7.46
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 13.89,
+   "sellado": 1796092178
   },
   "499": {
    "tipo": "tarjeta",
@@ -2694,9 +2727,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795803773,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 16.04
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 38.45,
+   "sellado": 1796092185
   },
   "501": {
    "tipo": "otro"
@@ -2725,9 +2759,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795805393,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 59.64
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 103.99,
+   "sellado": 1796092191
   },
   "505": {
    "tipo": "tarjeta",
@@ -2738,7 +2773,7 @@
    "segunda": true,
    "fecha": 1795805836,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 5.29
   },
   "506": {
@@ -2775,9 +2810,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795807874,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 20.02
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092198
   },
   "509": {
    "tipo": "tarjeta",
@@ -2788,7 +2824,7 @@
    "segunda": true,
    "fecha": 1795808075,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 3.99
   },
   "510": {
@@ -2800,7 +2836,7 @@
    "segunda": true,
    "fecha": 1795809496,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 27.43
   },
   "511": {
@@ -2815,7 +2851,7 @@
    "segunda": false,
    "fecha": 1795809635,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 109.06
   },
   "513": {
@@ -2827,7 +2863,7 @@
    "segunda": false,
    "fecha": 1795811634,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 69.99
   },
   "514": {
@@ -2855,7 +2891,7 @@
    "segunda": true,
    "fecha": 1795817066,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 19.9
   },
   "517": {
@@ -2866,9 +2902,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795819339,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 29.95
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092203
   },
   "518": {
    "tipo": "otro"
@@ -2895,7 +2932,7 @@
    "segunda": false,
    "fecha": 1795849160,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 38.95
   },
   "522": {
@@ -2907,7 +2944,7 @@
    "segunda": false,
    "fecha": 1795850743,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 8.28
   },
   "523": {
@@ -2918,9 +2955,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795852122,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 5.69
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 8.94,
+   "sellado": 1796092209
   },
   "524": {
    "tipo": "tarjeta",
@@ -2944,7 +2982,7 @@
    "segunda": true,
    "fecha": 1795855963,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 30.47
   },
   "526": {
@@ -2956,7 +2994,7 @@
    "segunda": false,
    "fecha": 1795858450,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 20.95
   },
   "527": {
@@ -2993,9 +3031,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795860248,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 14.53
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 64.95,
+   "sellado": 1796092215
   },
   "530": {
    "tipo": "tarjeta",
@@ -3006,7 +3045,7 @@
    "segunda": true,
    "fecha": 1795860451,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 59.96
   },
   "531": {
@@ -3018,7 +3057,7 @@
    "segunda": true,
    "fecha": 1795860670,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 94.38
   },
   "532": {
@@ -3032,9 +3071,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795861970,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 8.23
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 8.49,
+   "sellado": 1796092221
   },
   "534": {
    "tipo": "otro"
@@ -3109,7 +3149,7 @@
    "segunda": true,
    "fecha": 1795868891,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 31.26
   },
   "543": {
@@ -3147,7 +3187,7 @@
    "segunda": false,
    "fecha": 1795874611,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 5.99
   },
   "546": {
@@ -3174,9 +3214,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795890744,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 15.66
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 59.95,
+   "sellado": 1796092227
   },
   "549": {
    "tipo": "tarjeta",
@@ -3186,9 +3227,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795896304,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 11.09
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 21.95,
+   "sellado": 1796092233
   },
   "550": {
    "tipo": "tarjeta",
@@ -3240,9 +3282,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795907575,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 9.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 11.55,
+   "sellado": 1796092239
   },
   "555": {
    "tipo": "tarjeta",
@@ -3266,7 +3309,7 @@
    "segunda": false,
    "fecha": 1795940323,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 20.95
   },
   "557": {
@@ -3277,9 +3320,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795940505,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 32.48
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 55.88,
+   "sellado": 1796092245
   },
   "558": {
    "tipo": "tarjeta",
@@ -3290,7 +3334,7 @@
    "segunda": false,
    "fecha": 1795940744,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 20.95
   },
   "559": {
@@ -3315,7 +3359,7 @@
    "segunda": false,
    "fecha": 1795947064,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 24.08
   },
   "561": {
@@ -3327,7 +3371,7 @@
    "segunda": true,
    "fecha": 1795953013,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 1579.99
   },
   "562": {
@@ -3342,7 +3386,7 @@
    "segunda": true,
    "fecha": 1795953905,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 380.17
   },
   "564": {
@@ -3353,9 +3397,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795954845,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 10.69
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 13.5,
+   "sellado": 1796092251
   },
   "565": {
    "tipo": "tarjeta",
@@ -3365,9 +3410,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795955525,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 7.29
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092257
   },
   "566": {
    "tipo": "tarjeta",
@@ -3391,7 +3437,7 @@
    "segunda": true,
    "fecha": 1795957413,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 69.99
   },
   "568": {
@@ -3406,7 +3452,7 @@
    "segunda": false,
    "fecha": 1795960824,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 20.95
   },
   "570": {
@@ -3418,7 +3464,7 @@
    "segunda": true,
    "fecha": 1795969238,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 43.9
   },
   "571": {
@@ -3429,9 +3475,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1795969547,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 62.99
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092263
   },
   "572": {
    "tipo": "tarjeta",
@@ -3484,8 +3531,8 @@
    "segunda": true,
    "fecha": 1795971710,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 4.99
+   "comprobado": 1796091878,
+   "ultimo_precio": 10.99
   },
   "577": {
    "tipo": "tarjeta",
@@ -3496,7 +3543,7 @@
    "segunda": true,
    "fecha": 1795971846,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 97.06
   },
   "578": {
@@ -3508,7 +3555,7 @@
    "segunda": true,
    "fecha": 1795972286,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 19.99
   },
   "579": {
@@ -3558,7 +3605,7 @@
    "segunda": false,
    "fecha": 1795979356,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 35.95
   },
   "586": {
@@ -3570,8 +3617,8 @@
    "segunda": true,
    "fecha": 1795980664,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 107.89
+   "comprobado": 1796091878,
+   "ultimo_precio": 101.89
   },
   "587": {
    "tipo": "otro"
@@ -3585,7 +3632,7 @@
    "segunda": false,
    "fecha": 1795982447,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 13.16
   },
   "589": {
@@ -3597,7 +3644,7 @@
    "segunda": false,
    "fecha": 1795983608,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 17.55
   },
   "590": {
@@ -3608,9 +3655,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795984287,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 15.9
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 15.99,
+   "sellado": 1796092269
   },
   "591": {
    "tipo": "tarjeta",
@@ -3620,9 +3668,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795984827,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 7.59
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 11.99,
+   "sellado": 1796092275
   },
   "592": {
    "tipo": "tarjeta",
@@ -3633,7 +3682,7 @@
    "segunda": true,
    "fecha": 1795991209,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 10.46
   },
   "593": {
@@ -3645,7 +3694,7 @@
    "segunda": false,
    "fecha": 1795994850,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 22.49
   },
   "594": {
@@ -3656,9 +3705,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1795995068,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 10.06
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 14.41,
+   "sellado": 1796092282
   },
   "595": {
    "tipo": "tarjeta",
@@ -3695,7 +3745,7 @@
    "segunda": true,
    "fecha": 1796017193,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 16.52
   },
   "598": {
@@ -3706,9 +3756,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796025918,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 7.85
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 9.49,
+   "sellado": 1796092288
   },
   "599": {
    "tipo": "tarjeta",
@@ -3719,7 +3770,7 @@
    "segunda": true,
    "fecha": 1796026801,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 19.95
   },
   "600": {
@@ -3743,9 +3794,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796029237,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 28.11
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092294
   },
   "602": {
    "tipo": "tarjeta",
@@ -3785,7 +3837,7 @@
    "segunda": true,
    "fecha": 1796034737,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 8.29
   },
   "606": {
@@ -3797,7 +3849,7 @@
    "segunda": true,
    "fecha": 1796035738,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 7.09
   },
   "607": {
@@ -3808,9 +3860,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796037197,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 35.49
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 77.0,
+   "sellado": 1796092300
   },
   "608": {
    "tipo": "tarjeta",
@@ -3820,9 +3873,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796037206,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 38.95
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 90.93,
+   "sellado": 1796092306
   },
   "609": {
    "tipo": "tarjeta",
@@ -3832,9 +3886,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1796038061,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 79.94
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092312
   },
   "610": {
    "tipo": "tarjeta",
@@ -3897,8 +3952,8 @@
    "segunda": true,
    "fecha": 1796042280,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 129.0
+   "comprobado": 1796091878,
+   "ultimo_precio": 125.13
   },
   "615": {
    "tipo": "otro"
@@ -3924,9 +3979,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796043880,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 19.99
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 35.15,
+   "sellado": 1796092318
   },
   "618": {
    "tipo": "tarjeta",
@@ -3936,9 +3992,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796044811,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 24.91
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 68.99,
+   "sellado": 1796092324
   },
   "619": {
    "tipo": "tarjeta",
@@ -3961,9 +4018,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796049232,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 6.4
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 10.46,
+   "sellado": 1796092330
   },
   "621": {
    "tipo": "tarjeta",
@@ -3973,9 +4031,10 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796049690,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 125.59
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 218.56,
+   "sellado": 1796092336
   },
   "622": {
    "tipo": "tarjeta",
@@ -3998,9 +4057,10 @@
    "cupon": false,
    "segunda": true,
    "fecha": 1796058152,
-   "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 71.03
+   "estado": "agotado",
+   "comprobado": 1796091878,
+   "ultimo_precio": null,
+   "sellado": 1796092342
   },
   "624": {
    "tipo": "otro"
@@ -4014,7 +4074,7 @@
    "segunda": true,
    "fecha": 1796060933,
    "estado": "vivo",
-   "comprobado": 1796061955,
+   "comprobado": 1796091878,
    "ultimo_precio": 7.45
   },
   "626": {
@@ -4025,9 +4085,120 @@
    "cupon": false,
    "segunda": false,
    "fecha": 1796061692,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 44.95,
+   "sellado": 1796092348
+  },
+  "627": {
+   "tipo": "tarjeta",
+   "asin": "B0CX25Z6SM",
+   "precio": 19.9,
+   "titulo": "Apple Adaptador de Corriente con Dos Puertos USB-C de 35W",
+   "cupon": false,
+   "segunda": true,
+   "fecha": 1796063055,
    "estado": "vivo",
-   "comprobado": 1796061955,
-   "ultimo_precio": 29.95
+   "comprobado": 1796091878,
+   "ultimo_precio": null
+  },
+  "628": {
+   "tipo": "tarjeta",
+   "asin": "B077S4TX92",
+   "precio": 10.95,
+   "titulo": "Neutrogena Rutina Hydro Boost",
+   "cupon": false,
+   "segunda": false,
+   "fecha": 1796063333,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 12.95,
+   "sellado": 1796092355
+  },
+  "629": {
+   "tipo": "otro"
+  },
+  "630": {
+   "tipo": "tarjeta",
+   "asin": "B0FDL67KVC",
+   "precio": 21.99,
+   "titulo": "Tommy Hilfiger BT-cl Linen BLND Solid SS RF S-b Pack de 1",
+   "cupon": false,
+   "segunda": false,
+   "fecha": 1796066661,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 40.45,
+   "sellado": 1796092361
+  },
+  "631": {
+   "tipo": "tarjeta",
+   "asin": "B0BFJJ718X",
+   "precio": 10.39,
+   "titulo": "KIMISS Luz de Lectura de Domo",
+   "cupon": false,
+   "segunda": true,
+   "fecha": 1796067994,
+   "estado": "vivo",
+   "comprobado": 1796091878,
+   "ultimo_precio": null
+  },
+  "632": {
+   "tipo": "tarjeta",
+   "asin": "B08R9NZ65K",
+   "precio": 10.44,
+   "titulo": "Axe Dark Temptation Desodorante",
+   "cupon": false,
+   "segunda": false,
+   "fecha": 1796075093,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 13.08,
+   "sellado": 1796092368
+  },
+  "634": {
+   "tipo": "otro"
+  },
+  "635": {
+   "tipo": "tarjeta",
+   "asin": "B0F6YP8WD4",
+   "precio": 15.5,
+   "titulo": "PUMA teamLIGA26 - Chaqueta de entrenamiento",
+   "cupon": false,
+   "segunda": false,
+   "fecha": 1796076031,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 34.32,
+   "sellado": 1796092375
+  },
+  "636": {
+   "tipo": "otro"
+  },
+  "637": {
+   "tipo": "tarjeta",
+   "asin": "B0FH6NF5B7",
+   "precio": 29.99,
+   "titulo": "Quedaban 3 unidades al verificar",
+   "cupon": false,
+   "segunda": true,
+   "fecha": 1796084642,
+   "estado": "terminada",
+   "comprobado": 1796091878,
+   "ultimo_precio": 41.29,
+   "sellado": 1796092381
+  },
+  "638": {
+   "tipo": "tarjeta",
+   "asin": "B000WF2UTC",
+   "precio": 117.53,
+   "titulo": "Fellowes Quasar E 500",
+   "cupon": false,
+   "segunda": true,
+   "fecha": 1796090901,
+   "estado": "vivo",
+   "comprobado": 1796091878,
+   "ultimo_precio": 331.28
   }
  }
 }
