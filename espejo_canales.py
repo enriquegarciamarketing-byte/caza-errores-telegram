@@ -282,38 +282,33 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
 
 def hacer_copy(nombre: str, live: dict, extra: dict, tipo: str, link: str, venta: dict | None = None,
                plataforma: str | None = None) -> str:
-    """Copy de Caza Errores al estilo de Caza Chollos, adaptado a reventa y solo con lo esencial (01/12/2026):
+    """Copy de Caza Errores (01/12/2026, formato que pasó Enrique):
 
-        ❗️ #ERROR #ReventaVinted (-76%)
+        ❗️ #ErrorDePrecio #ReventaVinted (-76%)   ← 💎 #Chollo por debajo de -70%; sin reventa, la sección (#Hogar…)
         Título corto                              ← negrita (premium_manual.caption_html)
-        💶 PRECIO: 21,99€                         ← negrita
-        ❌ (Antes: 89,99€)                        ← tachado
-        ♻️ Reventa estimada: ~54€
-        📈 ¡Ganas +32€ por unidad! (ROI estimado +146%)
-        👕 Talla M / ♻️ Segunda mano · estado / 🎟️ cupón / 📦 plazo / 🏷️ vendedor externo (solo si hay)
+        💶 Precio: 21,99€
+        ♻️ Reventa: ~54€                          ← sin reventa: «🔥 Ahorro: 20,43€»
+        📈 ROI Estimado: +146%
+        👕 Talla M / 📦 Segunda mano · estado / 🎟️ cupón / ⚠️ aviso / 🚚 plazo / 🏷️ vendedor externo (si hay)
         🛒 enlace
-    Sin #REACONDICIONADO en la cabecera: la segunda mano va en su línea. Botones debajo (botones_premium.py)."""
+    Botones «Comprar en Amazon» y Caza Chollos debajo (botones_premium.py)."""
     current, reference = live["price"], live.get("reference")
     pct = round((reference - current) / reference * 100) if reference else None
-    error = plataforma or (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
-    if plataforma:
+    error = (pct is not None and pct >= ERROR_PCT) or "ERROR" in (extra.get("etiqueta") or "")
+    if plataforma and venta:
         etiqueta = f"#Reventa{plataforma}"
     else:
         import secciones
         etiqueta = secciones.seccion(f"{nombre} {live.get('title') or ''}",
                                      "general" if tipo == "warehouse" else tipo) or ""
-    cabecera = " ".join(x for x in ("❗️ #ERROR" if error else "💎 #CHOLLO", etiqueta) if x) \
+    cabecera = " ".join(x for x in ("❗️ #ErrorDePrecio" if error else "💎 #Chollo", etiqueta) if x) \
         + (f" (-{pct}%)" if pct else "")
-    lines = [cabecera, "", titulo_corto(nombre, 55), "", f"💶 PRECIO: {eur(current)}"]
-    if reference:
-        lines.append(f"❌ (Antes: {eur(reference)})")
+    lines = [cabecera, "", titulo_corto(nombre, 55), "", f"💶 Precio: {eur(current)}"]
     if venta:
-        texto = f"{nombre} {live.get('title') or ''}".lower()
-        unidad = "por par" if re.search(r"zapatill|zapato|bota|sandalia|deportiva|sneaker", texto) else "por unidad"
-        lines.append(f"♻️ Reventa estimada: ~{venta['precio']:.0f}€")
-        lines.append(f"📈 ¡Ganas +{venta['beneficio']:.0f}€ {unidad}! (ROI estimado +{venta['roi']}%)")
+        lines.append(f"♻️ Reventa: ~{venta['precio']:.0f}€")
+        lines.append(f"📈 ROI Estimado: +{venta['roi']}%")
     elif reference:
-        lines.append(f"🔥 ¡Te ahorras {eur(reference - current)}!")
+        lines.append(f"🔥 Ahorro: {eur(reference - current)}")
 
     detalles = []
     if tipo == "ropa" and extra.get("talla"):
@@ -600,9 +595,11 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
     if flojo and not directo:
         log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
         return
-    if flojo:  # error de precio directo: sin cabecera de reventa ni ROI que no se sostiene
+    if flojo:  # error de precio directo: la reventa estimada se enseña si hay (salvo lo que no es de reventa)
         log(f"  {origen}: {asin} -{pct_}%, error de precio directo aunque {flojo}")
-        venta, donde = None, None
+        if fuera:
+            venta = None
+        donde = filtro_reventa.plataforma(nombre, live.get("title") or "", tipo) if venta else None
     else:
         donde = filtro_reventa.plataforma(nombre, live.get("title") or "", tipo)
     copy = hacer_copy(nombre, live, extra, tipo, link, venta, donde)
