@@ -117,19 +117,15 @@
    "origen": "https://t.me/hotdealsspain/358",
    "message_id": 870,
    "t": 1796123291
+  },
+  {
+   "asin": "B0CT929C6J",
+   "origen": "https://t.me/hotdealsspain/359",
+   "message_id": 871,
+   "t": 1796123471
   }
  ],
  "cola": [
-  {
-   "asin": "B00PD71KBI",
-   "segunda": false,
-   "t": 1796123136,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 358,
-    "texto": "Reloj Bering 11435 Cuarzo por 85,93€ (antes 189€ -55%) (Ad)\n\nhttps://www.amazon.es/dp/B00PD71KBI?tag=Dealsspaintg-21"
-   }
-  },
   {
    "asin": "B0CT929C6J",
    "segunda": false,
