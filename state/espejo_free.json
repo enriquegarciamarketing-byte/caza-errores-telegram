@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184632,
+  "canalninja": 184634,
   "canaldescuentos": 47580,
   "canaldechollos": 40282,
-  "chollometro": 90251,
+  "chollometro": 90253,
   "Chollos": 20954,
   "erroresychollos": 135,
   "erroresychollospeques": 89,
@@ -213,18 +213,13 @@
    "origen": "https://t.me/hotdealsspain/370",
    "message_id": 891,
    "t": 1796145035
+  },
+  {
+   "asin": "B0BQYLPTPP",
+   "origen": "https://t.me/erroresychollospeques/90",
+   "message_id": 893,
+   "t": 1796147241
   }
  ],
- "cola": [
-  {
-   "asin": "B0GMHWSHR4",
-   "segunda": false,
-   "t": 1796144853,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 370,
-    "texto": "Bebeconfort Azur por 60€ (antes 109,99€ -45%) (Ad)\n\nhttps://amzn.to/3W0SjzB"
-   }
-  }
- ]
+ "cola": []
 }
