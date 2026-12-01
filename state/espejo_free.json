@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184619,
-  "canaldescuentos": 47576,
+  "canalninja": 184621,
+  "canaldescuentos": 47577,
   "canaldechollos": 40282,
-  "chollometro": 90240,
+  "chollometro": 90241,
   "Chollos": 20954,
   "erroresychollos": 135,
   "erroresychollospeques": 84,
@@ -135,18 +135,13 @@
    "origen": "https://t.me/hotdealsspain/361",
    "message_id": 875,
    "t": 1796127171
+  },
+  {
+   "asin": "B0G49LW315",
+   "origen": "https://t.me/chollometro/90242",
+   "message_id": 878,
+   "t": 1796130196
   }
  ],
- "cola": [
-  {
-   "asin": "B07WNKPX2B",
-   "segunda": false,
-   "t": 1796127056,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 361,
-    "texto": "Arena Gafas Airsoft De Natación por 11,99€ (antes 20€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B07WNKPX2B?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
