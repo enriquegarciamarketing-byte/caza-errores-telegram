@@ -118,7 +118,7 @@ def motivo_poca_cosa(nombre: str, title: str, precio: float, venta: dict | None,
     rules = rules or reglas()
     if precio < float(rules["min_precio_eur"]):
         return f"{precio:.2f}€, poca cosa para reventa (mínimo {rules['min_precio_eur']:g}€)"
-    estimada = str((venta or {}).get("fuente") or "").startswith("estimación")
-    if estimada and not marca_conocida(nombre, title, rules):
-        return "marca desconocida y sin anuncios reales de segunda mano"
+    # 01/12/2026 (2) (Enrique: «aunque salga una opción en Vinted o Wallapop sirve, incluso si no hay puedes hacer
+    # tú un estimado […] pero puedes sacarlo»): ya no se descarta la marca desconocida; su reventa estimada se
+    # calcula a la mitad del factor normal (espejo_canales.reventa), así un PVP inflado no infla el ROI.
     return None

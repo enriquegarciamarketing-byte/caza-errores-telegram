@@ -263,17 +263,31 @@ def reventa(nombre: str, title: str, current: float, reference: float | None) ->
     cand = {"brand": "", "name": nombre, "title": title or nombre, "price": current}
     market = rules.get("wallapop") or {}
     precio, fuente = None, ""
+    pocos: list[float] = []
     try:
         res = resale_market.lookup(cand, rules, None)
         if res.get("price") and int(res.get("count") or 0) >= int(market.get("min_listings", 3)):
             precio, fuente = float(res["price"]), f"{res.get('count')} anuncios {res.get('source_label') or ''}".strip()
+        else:  # 01/12/2026 (Enrique): «aunque salga una opción en Vinted o Wallapop sirve»
+            pocos = [float(p) for p in res.get("prices") or [] if p]
     except Exception as exc:  # Wallapop caído o bloqueado: se estima
         log(f"  reventa: sin anuncios ({exc})")
     if precio is None and reference:
+        # 01/12/2026 (Enrique): sin anuncios, una estimación por fórmula y se publica. Prudente: el factor de su
+        # categoría sobre el precio normal y, si la marca no es conocida (PVP que suele estar inflado), la mitad.
+        import filtro_reventa
         est = (rules.get("estimate") or {})
         cat = premium.priority_info(cand, rules).get("id") or ""
         factor = float((est.get("factors") or {}).get(cat, est.get("default_factor", 0.6)))
+        if not filtro_reventa.marca_conocida(nombre, title or ""):
+            factor = round(factor / 2, 2)
         precio, fuente = round(reference * factor, 2), f"estimación {round(factor * 100)}% del normal"
+    if pocos:  # con 1-2 anuncios: lo más prudente entre lo que piden y la estimación
+        import wallapop
+        mercado = float(wallapop.market_quote(pocos, market))
+        if precio is None or mercado < precio:
+            precio = mercado
+        fuente = f"{len(pocos)} anuncio{'s' if len(pocos) > 1 else ''} de segunda mano"
     if not precio:
         return None
     beneficio = precio - current
@@ -584,9 +598,6 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
     flojo = fuera or filtro_reventa.motivo_sin_roi(venta, reglas_rv)
     if flojo and not directo:
         log(f"  {origen}: {asin} {flojo}, solo va a Caza Chollos")
-        return
-    if flojo and not filtro_reventa.marca_conocida(nombre, live.get("title") or "", reglas_rv):
-        log(f"  {origen}: {asin} -{pct_} pero marca desconocida ({flojo}), solo va a Caza Chollos")
         return
     if flojo:  # error de precio directo: sin cabecera de reventa ni ROI que no se sostiene
         log(f"  {origen}: {asin} -{pct_}%, error de precio directo aunque {flojo}")

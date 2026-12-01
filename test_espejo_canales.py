@@ -450,7 +450,7 @@ class FiltroReventaTest(unittest.TestCase):
                                     "fuente": "estimación 60% del normal"}, precio=7.69)
         self.assertFalse(premium)
         premium, _ = self._procesar("Isiwi Redi Cámara motorizada", None, precio=16.0)
-        self.assertFalse(premium)
+        self.assertTrue(premium)  # 01/12/2026 (2): marca desconocida desde 15€ sí sale
 
     def test_desde_70_el_copy_es_error_de_precio(self):
         copy = ec.hacer_copy("Isiwi Redi", {"price": 15.14, "reference": 94.6}, {}, "warehouse", "L", None, None)
@@ -470,6 +470,18 @@ class FiltroReventaTest(unittest.TestCase):
         d = ec.datos_post("🔥 CHOLLAZO · -72%\n01/12 13:55 · Los precios pueden cambiar en cualquier momento.\n"
                           "Gorgeri Juego de sábanas")
         self.assertEqual(d.get("nombre"), "Gorgeri Juego de sábanas")
+
+    def test_reventa_con_un_solo_anuncio_y_estimacion_prudente(self):
+        with mock.patch("resale_market.lookup", return_value={"price": 0, "count": 1, "prices": [40.0]}), \
+             mock.patch("premium.priority_info", return_value={"id": ""}):
+            v = ec.reventa("Isiwi Redi Cámara", "Isiwi Redi Cámara", 15.14, 94.6)
+        self.assertIn("1 anuncio", v["fuente"])
+        self.assertLess(v["precio"], 40.0 + 0.01)
+        with mock.patch("resale_market.lookup", return_value={"price": 0, "count": 0, "prices": []}), \
+             mock.patch("premium.priority_info", return_value={"id": ""}):
+            gen = ec.reventa("Isiwi Redi Cámara", "Isiwi Redi Cámara", 15.14, 100.0)
+            mar = ec.reventa("Philips Hue Bridge", "Philips Hue Bridge", 15.14, 100.0)
+        self.assertLess(gen["precio"], mar["precio"])  # genérico: estimación a la mitad
 
     def test_con_roi_a_los_dos(self):
         premium, free = self._procesar("Corsair RM1000e Fuente", {"precio": 45.0, "beneficio": 25.0, "roi": 125,
@@ -509,7 +521,7 @@ class MejorasTest(unittest.TestCase):
         import filtro_reventa as fr
         est = {"fuente": "estimación 60% del normal"}
         self.assertIn("poca cosa", fr.motivo_poca_cosa("KIMISS Enjuague Motor", "", 7.59, est))
-        self.assertIn("marca desconocida", fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, est))
+        self.assertIsNone(fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, est))  # 01/12 (2): ya no se descarta
         self.assertIsNone(fr.motivo_poca_cosa("KIMISS Luz de Lectura", "", 25.0, {"fuente": "5 anuncios WALLAPOP"}))
         self.assertIsNone(fr.motivo_poca_cosa("Michael Kors Reloj Bradshaw", "", 125.59, est))
 
