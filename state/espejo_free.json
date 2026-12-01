@@ -3,10 +3,10 @@
   "canalninja": 184613,
   "canaldescuentos": 47575,
   "canaldechollos": 40281,
-  "chollometro": 90231,
+  "chollometro": 90232,
   "Chollos": 20950,
   "erroresychollos": 135,
-  "erroresychollospeques": 79,
+  "erroresychollospeques": 80,
   "hotdealsspain": 355
  },
  "publicados": [
@@ -75,7 +75,24 @@
    "origen": "https://t.me/erroresychollospeques/80",
    "message_id": 857,
    "t": 1796116720
+  },
+  {
+   "asin": "B0FQHZC68D",
+   "origen": "https://t.me/chollometro/90232",
+   "message_id": 859,
+   "t": 1796117100
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0FQHZC68D",
+   "segunda": false,
+   "t": 1796116943,
+   "post": {
+    "canal": "chollometro",
+    "id": 90232,
+    "texto": "CHOLLO❗️🔥#Auricularesinalámbricos #Amazon\n\n🔹Auriculares Bluetooth Baseus EP10 NC solo 14.99€❗️🔥\n✨ANC híbrida de -43 dB, hasta 41 h con estuche, multipunto y resistencia IP55 a sudor y lluvia.\n\n        🛒https://chollo.to/3pd0f\n\n🗣 Compartido por chemax\n🔎 639 ofertas más de Auriculares inalámbricos\n🔥 Más chollos: @chollos / @descuentos"
+   }
+  }
+ ]
 }
