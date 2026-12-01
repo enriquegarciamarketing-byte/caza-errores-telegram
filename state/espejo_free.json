@@ -3,7 +3,7 @@
   "canalninja": 184613,
   "canaldescuentos": 47574,
   "canaldechollos": 40281,
-  "chollometro": 90230,
+  "chollometro": 90231,
   "Chollos": 20950,
   "erroresychollos": 135,
   "erroresychollospeques": 78,
@@ -63,6 +63,12 @@
    "origen": "https://t.me/hotdealsspain/353",
    "message_id": 851,
    "t": 1796112397
+  },
+  {
+   "asin": "B09KMFW38Y",
+   "origen": "https://t.me/erroresychollospeques/79",
+   "message_id": 855,
+   "t": 1796115833
   }
  ]
 }
