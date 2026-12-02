@@ -9,7 +9,7 @@ Formato del copy (el que aprobó):
 
     Amazon la baja de 199,00€ ➡️ 69,99€
 
-    🛒 https://www.amazon.es/dp/ASIN?tag=cazachollos0c-21
+    🛒 https://www.amazon.es/dp/ASIN?tag=cazaerroresx-21   (Caza Chollos: cazachollosx-21)
 
 02/12/2026 (Enrique): sin la línea del nombre del producto («NOMBRE POR MENOS DE N€ 🚨»), para generar más clics.
 Con -70% o más la cabecera es ❗️ #ERRORDEPRECIO. Si falla, no toca el post del canal: solo se avisa en el log.
@@ -67,15 +67,23 @@ def _hashtag(seccion: str | None) -> str:
     return " " + plano.upper()
 
 
-TAG = "cazachollos0c-21"
+# 02/12/2026 (Enrique): cada red y canal con su ID de seguimiento, para ver en Amazon Afiliados cuál vende más.
+# Los tweets de Caza Errores llevan cazaerroresx-21 y los de Caza Chollos cazachollosx-21.
+TAGS_X = {"caza_errores": "cazaerroresx-21", "cazachollos": "cazachollosx-21"}
+TAG = TAGS_X["caza_errores"]
 
 
-def enlace_con_tag(link: str, asin: str = "", resolve=None) -> str:
-    """29/11/2026 (Enrique): el enlace del tweet SIEMPRE con su tag. El corto (link.amazon…) se deja solo si al
-    abrirlo lleva tag=cazachollos0c-21 y ningún otro tag; si no, o si no se puede comprobar, va el largo limpio
-    https://www.amazon.es/dp/ASIN?tag=cazachollos0c-21."""
+def tag_x(canal: str = "caza_errores") -> str:
+    return TAGS_X.get(canal, TAG)
+
+
+def enlace_con_tag(link: str, asin: str = "", resolve=None, canal: str = "caza_errores") -> str:
+    """29/11/2026 (Enrique): el enlace del tweet SIEMPRE con su tag (el de X del canal, ver TAGS_X). El corto
+    (link.amazon…) se deja solo si al abrirlo lleva ese tag y ningún otro; si no, o si no se puede comprobar,
+    va el largo limpio https://www.amazon.es/dp/ASIN?tag=<tag de X del canal>."""
     import urllib.parse
     import affiliate
+    TAG = tag_x(canal)
     link = (link or "").strip()
     host = urllib.parse.urlparse(link).netloc.lower()
     if not (affiliate.is_short_link(link) or "amazon." in host):
@@ -189,8 +197,8 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
         if seccion is None:
             import secciones
             seccion = secciones.seccion(titulo)
-        enlace = enlace_con_tag(link, nombre)
-        if f"tag={TAG}" not in enlace and not enlace.startswith("https://link.amazon"):
+        enlace = enlace_con_tag(link, nombre, canal=canal)
+        if f"tag={tag_x(canal)}" not in enlace and not enlace.startswith("https://link.amazon"):
             print(f"Tweet X: el enlace {enlace} no lleva tu tag, no lo mando")
             return False
         texto = copy_x(titulo_x(titulo), current, reference, enlace, seccion)

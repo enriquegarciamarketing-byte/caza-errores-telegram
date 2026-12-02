@@ -44,7 +44,7 @@ GATE = "https://gate.whapi.cloud"
 MADRID = ZoneInfo("Europe/Madrid")
 TELEGRAM = "https://t.me/cazachollos_com"
 DEFAULT_INVITE = "0029VbE063mEwEk5M7m9Xe17"
-DEFAULT_TAG = "cazachollos0c-21"
+from affiliate import TAG_WHATSAPP as DEFAULT_TAG  # 02/12/2026: cazacholloswhats-21, su propio ID
 NUMBERS = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
 MAX_ITEMS = 8  # con más, en el móvil se hace eterno
 # Línea de etiqueta de IA al final de cada mensaje (config: amazon_channel.whatsapp_ai_label). El 17/11/2026
@@ -282,6 +282,20 @@ def target(token: str, state: dict | None, now: datetime, invite: str, test: boo
 TELEGRAM_LINE = re.compile(r"^Visto en @cazachollos_com\s*", re.M)
 
 
+AMAZON_URL = re.compile(r"https?://(?:www\.)?amazon\.es/[^\s<>\"']+")
+
+
+def retag(text: str, tag: str = DEFAULT_TAG) -> str:
+    """02/12/2026 (Enrique): en WhatsApp los enlaces de Amazon llevan su ID propio (cazacholloswhats-21) en vez
+    del de Telegram, para ver en Amazon Afiliados cuánto vende cada canal."""
+    def one(m: re.Match) -> str:
+        url = m.group(0)
+        parts = urllib.parse.urlsplit(url)
+        query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if k not in ("tag", "ascsubtag")] + [("tag", tag)]
+        return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query, safe="/:")))
+    return AMAZON_URL.sub(one, text or "")
+
+
 def html_to_whatsapp(text: str) -> str:
     """El copy de Telegram (HTML) con el formato de WhatsApp: negrita *x*, tachado ~x~, enlaces a la vista."""
     import html as _html
@@ -292,6 +306,7 @@ def html_to_whatsapp(text: str) -> str:
         return url if not label or bare.startswith(re.sub(r"^https?://(www\.)?", "", label)) else f"{label} {url}"
 
     out = re.sub(r'<a\s+href="([^"]+)"[^>]*>(.*?)</a>', link, text, flags=re.S | re.I)
+    out = retag(out)
     for tag, mark in (("b", "*"), ("strong", "*"), ("s", "~"), ("del", "~"), ("strike", "~"), ("i", "_"), ("em", "_")):
         out = re.sub(rf"<{tag}>\s*(.*?)\s*</{tag}>", lambda m: f"{mark}{m.group(1)}{mark}" if m.group(1) else "",
                      out, flags=re.S | re.I)

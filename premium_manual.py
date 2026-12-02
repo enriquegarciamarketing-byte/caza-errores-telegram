@@ -41,7 +41,7 @@ from tarjeta_premium import crear_tarjeta
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state" / "premium_manual.json"
 OUT = ROOT / "output" / "premium_manual"
-TAG = "cazachollos0c-21"
+from affiliate import TAG_ERRORES_TG as TAG  # 02/12/2026: cazaerrorestg-21, el ID de Telegram Caza Errores
 PRICE = r"\d{1,3}(?:\.\d{3})*,\d{2}€"
 JOIN = re.compile(r"(\d) +(€|%)")  # Enrique: el € y el % siempre pegados al número
 

@@ -1423,7 +1423,7 @@ def send_x_errores(tg, admin, title: str, price: float, reference: float | None,
     if token and not test and aviso_x.avisar(token, title, price, reference, url, nombre=asin, canal="cazachollos",
                                              chat=admin):
         return True
-    enlace = aviso_x.enlace_con_tag(url, asin)
+    enlace = aviso_x.enlace_con_tag(url, asin, canal="cazachollos")
     texto = aviso_x.copy_x(aviso_x.titulo_x(title), price, reference, enlace, secciones.seccion(title))
     tg.call("sendMessage", {"chat_id": admin, "text": ("🧪 PRUEBA\n\n" if test else "") + texto,
                             "link_preview_options": {"url": enlace, "prefer_large_media": True}})
@@ -1471,7 +1471,7 @@ def x_auto_text(link: str, rules: dict, log=print) -> tuple[str, str]:
     data, why = x_auto_data(link, rules, log)
     if not data:
         return "", why
-    enlace = aviso_x.enlace_con_tag(data["url"], data["asin"])
+    enlace = aviso_x.enlace_con_tag(data["url"], data["asin"], canal="cazachollos")
     return aviso_x.copy_x(aviso_x.titulo_x(data["title"]), data["price"], data["reference"], enlace,
                           secciones.seccion(data["title"])), enlace
 
@@ -2771,7 +2771,7 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
         except Exception:
             wa_collage = collage
         whatsapp.publish_summary(wa_items, wa_collage, now,
-                                 test=bool(args.test_private), tag=rules.get("tag") or whatsapp.DEFAULT_TAG,
+                                 test=bool(args.test_private), tag=whatsapp.DEFAULT_TAG,  # 02/12/2026: su ID propio
                                  invite=rules.get("whatsapp_invite") or whatsapp.DEFAULT_INVITE, log=log,
                                  state=state, budget=int(rules.get("whatsapp_monthly_budget") or 950))
     except Exception as exc:
@@ -3024,7 +3024,7 @@ def main() -> int:
             import aviso_x
             import secciones
             print(aviso_x.copy_x(aviso_x.titulo_x(data["title"]), data["price"], data["reference"],
-                                 aviso_x.enlace_con_tag(data["url"], data["asin"]), secciones.seccion(data["title"])))
+                                 aviso_x.enlace_con_tag(data["url"], data["asin"], canal="cazachollos"), secciones.seccion(data["title"])))
             code = 0
         else:
             admin = admin_chat_id(state, rules, tg)

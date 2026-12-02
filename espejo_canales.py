@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state" / "espejo_canales.json"
-TAG = "cazachollos0c-21"
+from affiliate import TAG_ERRORES_TG as TAG  # 02/12/2026: cazaerrorestg-21 (Telegram Caza Errores)
 MADRID = ZoneInfo("Europe/Madrid")
 PREMIUM = os.environ.get("PREMIUM_CHAT_ID", "").strip() or "-1004494143183"  # Caza Errores | PREMIUM
 CANALES = {
@@ -433,7 +433,7 @@ def procesar(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco: 
         log(f"  {origen}: sin enlace de Amazon, lo salto")
         return
     try:
-        link = clean_link(raw)  # https://www.amazon.es/dp/ASIN?tag=cazachollos0c-21, sin rastro de su tag
+        link = clean_link(raw)  # https://www.amazon.es/dp/ASIN?tag=cazaerrorestg-21, sin rastro de su tag
     except ValueError as exc:
         avisar(tg, f"⚠️ Vigía: no saco el producto de {origen} ({exc})")
         return

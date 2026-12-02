@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 
 import canal_nube as cn
 import x_post
@@ -282,9 +283,48 @@ class FormatoCazaErroresEnChollos(unittest.TestCase):
         self.assertNotIn("POR MENOS DE", text)  # 02/12/2026: sin el nombre del producto
         self.assertNotIn("SUDADERA", text)
         self.assertIn("Amazon la baja de 33,58€ ➡️ 18,00€", text)
-        self.assertIn("🛒 https://www.amazon.es/dp/B0D9FZS2YH?tag=cazachollos0c-21", text)
+        self.assertIn("🛒 https://www.amazon.es/dp/B0D9FZS2YH?tag=cazachollosx-21", text)  # 02/12/2026: ID de X de Caza Chollos
         self.assertNotIn("otro-21", text)
 
     def test_marco_de_caza_chollos(self):
         import aviso_x
         self.assertEqual(aviso_x.MARCOS["cazachollos"], ("Caza Chollos", "t.me/cazachollos_com"))
+
+
+class TagsPorCanal(unittest.TestCase):
+    """02/12/2026 (Enrique): un ID de seguimiento por canal para ver cuál vende más en Amazon Afiliados."""
+
+    def test_cada_canal_con_su_id(self):
+        import affiliate
+        import aviso_x
+        import premium_manual
+        import espejo_canales
+        self.assertEqual(premium_manual.TAG, "cazaerrorestg-21")
+        self.assertEqual(espejo_canales.TAG, "cazaerrorestg-21")
+        self.assertEqual(aviso_x.tag_x("caza_errores"), "cazaerroresx-21")
+        self.assertEqual(aviso_x.tag_x("cazachollos"), "cazachollosx-21")
+        cfg = json.loads(Path(__file__).with_name("config.json").read_text(encoding="utf-8"))
+        rules = cn.rules_from(cfg)
+        self.assertEqual(rules["tag"], "cazachollos0c-21")            # solo Telegram Caza Chollos
+        self.assertEqual(rules["x_affiliate_tag"], "cazachollosx-21")  # X de Caza Chollos
+        self.assertEqual(cfg["affiliate_tag"], "cazaerrorestg-21")      # premium / escáner
+        self.assertEqual(affiliate.TAG_API, "cazachollos0c-21")
+        self.assertEqual(affiliate.TAG_WHATSAPP, "cazacholloswhats-21")
+
+    def test_tweet_de_errores_cambia_el_tag_del_corto(self):
+        import aviso_x
+        tg = "https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerrorestg-21"
+        self.assertEqual(aviso_x.enlace_con_tag("https://link.amazon/abc", resolve=lambda u: tg),
+                         "https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerroresx-21")
+        self.assertEqual(aviso_x.enlace_con_tag("https://link.amazon/abc", resolve=lambda u: tg, canal="cazachollos"),
+                         "https://www.amazon.es/dp/B0HPL85XWH?tag=cazachollosx-21")
+        x = "https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerroresx-21"
+        self.assertEqual(aviso_x.enlace_con_tag("https://link.amazon/abc", resolve=lambda u: x), "https://link.amazon/abc")
+
+    def test_la_api_va_con_el_id_principal(self):
+        import os
+        from unittest import mock
+        from amazon_api import CreatorsAPI
+        with mock.patch.dict(os.environ, {"AMAZON_CREATORS_ID": "a", "AMAZON_CREATORS_SECRET": "b"}):
+            os.environ.pop("AMAZON_PARTNER_TAG", None)
+            self.assertEqual(CreatorsAPI.from_env("cazaerrorestg-21").partner_tag, "cazachollos0c-21")

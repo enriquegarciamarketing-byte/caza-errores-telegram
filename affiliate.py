@@ -21,6 +21,14 @@ REDIRECT_SUFFIXES = (
 ASIN_RE = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:[/?#]|$)", re.I)
 USER_AGENT = "CazaErroresBot/1.0 (+https://t.me/caza_errores)"
 
+# 02/12/2026 (Enrique): un ID de seguimiento por canal para ver en Amazon Afiliados cuál vende más.
+TAG_ERRORES_TG = "cazaerrorestg-21"   # Telegram Caza Errores (@caza_errores): manuales, espejo de Kevin, escáner
+TAG_ERRORES_X = "cazaerroresx-21"     # posts de X que salen de Caza Errores
+TAG_CHOLLOS_X = "cazachollosx-21"     # posts de X que salen de Caza Chollos
+TAG_CHOLLOS_TG = "cazachollos0c-21"   # solo Telegram Caza Chollos (@cazachollos_com)
+TAG_WHATSAPP = "cazacholloswhats-21"  # canal de WhatsApp (réplica de Caza Chollos)
+TAG_API = "cazachollos0c-21"          # partnerTag de la Creators API (el ID principal de la cuenta; no sale en enlaces)
+
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):

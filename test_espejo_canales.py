@@ -63,7 +63,7 @@ class Espejo(unittest.TestCase):
         d = ec.datos_post(texto)
         self.assertEqual(d["nombre"], "INSTA360 ACE PRO")
         copy = ec.hacer_copy(d["nombre"], {"price": 191.2, "reference": None}, d, "warehouse",
-                             "https://www.amazon.es/dp/B0CNGQYF5Z?tag=cazachollos0c-21")
+                             "https://www.amazon.es/dp/B0CNGQYF5Z?tag=cazaerrorestg-21")
         self.assertIn("\nINSTA360 ACE PRO\n", copy)
         self.assertIn("📦 Segunda mano · Como nuevo", copy)
         self.assertIn("⚠️ El embalaje llegará dañado", copy)
@@ -93,7 +93,7 @@ class Espejo(unittest.TestCase):
     def test_copy(self):
         live = {"price": 27.92, "reference": 105.62}
         copy = ec.hacer_copy("Bolso X", live, {"vendedor": "Vendido por Kalado y enviado por Amazon"}, "general",
-                             "https://www.amazon.es/dp/B0D2RYP973?tag=cazachollos0c-21")
+                             "https://www.amazon.es/dp/B0D2RYP973?tag=cazaerrorestg-21")
         self.assertTrue(copy.startswith("❗️ #ErrorPrecio"))
         self.assertIn("(-74%)", copy.splitlines()[0])
         self.assertIn("💶 Precio: 27,92€", copy)
@@ -134,11 +134,11 @@ class Espejo(unittest.TestCase):
                     self.assertEqual(len(tg.sent), 1)  # el agotado no sale
                     chat, caption = tg.sent[0]
                     self.assertEqual(chat, ec.PREMIUM)
-                    self.assertIn("tag=cazachollos0c-21", caption)
-                    self.assertRegex(caption, r'🛒 <a href="https://www\.amazon\.es/dp/\w{10}\?tag=cazachollos0c-21">amazon\.es/dp/\w{10}</a>')
+                    self.assertIn("tag=cazaerrorestg-21", caption)
+                    self.assertRegex(caption, r'🛒 <a href="https://www\.amazon\.es/dp/\w{10}\?tag=cazaerrorestg-21">amazon\.es/dp/\w{10}</a>')
                     botones = tg.markups[0]["inline_keyboard"]
                     self.assertEqual(botones[0][0]["text"], "🛒 Comprar en Amazon")
-                    self.assertIn("tag=cazachollos0c-21", botones[0][0]["url"])
+                    self.assertIn("tag=cazaerrorestg-21", botones[0][0]["url"])
                     self.assertEqual(botones[1][0]["url"], "https://t.me/cazachollos_com")
                     self.assertNotIn("kevincrestt", caption)
                     self.assertIn("<b>Cecotec Freidora de Aire</b>", caption)

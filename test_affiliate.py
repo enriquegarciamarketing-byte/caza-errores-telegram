@@ -152,7 +152,7 @@ class SinSubtagsAjenos(unittest.TestCase):
         import premium_manual as pm
         copy = "💎 #Chollo\n\nGTA\n🌟https://link.amazon/B00LIWK2g"
         out = pm.clean_copy(copy, "B0HPL85XWH", resolve=lambda u: self.PEPPER)
-        self.assertTrue(out.endswith("🌟https://www.amazon.es/dp/B0HPL85XWH?tag=cazachollos0c-21"))
+        self.assertTrue(out.endswith("🌟https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerrorestg-21"))
         self.assertNotIn("ppr-es", out)
         with self.assertRaises(ValueError):
             pm.clean_link("https://link.amazon/x", "B0OTROPROD", resolve=lambda u: self.PEPPER)
@@ -162,7 +162,7 @@ class SinSubtagsAjenos(unittest.TestCase):
         copy = "💎 #Chollo\n\nGTA\n\n🌟https://link.amazon/B00LIWK2g"
         links = pm.copy_links(copy, "B0HPL85XWH", resolve=lambda u: self.PEPPER)
         cap = pm.caption_html(copy, links)
-        self.assertIn('🌟<a href="https://www.amazon.es/dp/B0HPL85XWH?tag=cazachollos0c-21">'
+        self.assertIn('🌟<a href="https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerrorestg-21">'
                       'https://link.amazon/B00LIWK2g</a>', cap)
         self.assertTrue(cap.endswith("Visto en t.me/caza_errores #Publicidad #Chollo"))
         self.assertNotIn("ppr-es", cap)
@@ -173,4 +173,4 @@ class BotonConSubtags(unittest.TestCase):
         import scanner
         url = SinSubtagsAjenos.PEPPER
         button = scanner.buttons_for(url)["inline_keyboard"][0][0]["url"]
-        self.assertEqual(button, "https://www.amazon.es/dp/B0HPL85XWH?tag=cazachollos0c-21")
+        self.assertEqual(button, "https://www.amazon.es/dp/B0HPL85XWH?tag=cazaerrorestg-21")

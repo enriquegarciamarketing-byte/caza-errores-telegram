@@ -19,8 +19,8 @@ ITEMS = [
 class TestWhatsApp(unittest.TestCase):
     def test_texto_lleva_tag_formato_y_publicidad(self):
         text = whatsapp.build_text(ITEMS, NOW)
-        self.assertIn("https://www.amazon.es/dp/B0AAAAAAA1?tag=cazachollos0c-21", text)
-        self.assertIn("https://www.amazon.es/dp/B0BBBBBBB2?tag=cazachollos0c-21", text)
+        self.assertIn("https://www.amazon.es/dp/B0AAAAAAA1?tag=cazacholloswhats-21", text)
+        self.assertIn("https://www.amazon.es/dp/B0BBBBBBB2?tag=cazacholloswhats-21", text)
         self.assertNotIn("otro-21", text)
         self.assertIn("*129,99 €*  ~299,99 €~  📉 *-57 %*", text)
         self.assertIn("*Robot aspirador Roborock*", text)
@@ -109,7 +109,7 @@ class TestPostsSueltos(unittest.TestCase):
         self.assertIn("*CHOLLAZO EN AMAZON*", text)
         self.assertIn("*Echo Dot (5.ª generación) & Tapo*", text)
         self.assertIn("~108,99€~", text)
-        self.assertIn("🛒 https://www.amazon.es/dp/B0DXQ67BW4?tag=cazachollos0c-21", text)
+        self.assertIn("🛒 https://www.amazon.es/dp/B0DXQ67BW4?tag=cazacholloswhats-21", text)
         self.assertIn("👉 https://t.me/cazachollos_com\n#Publicidad #Chollazo", text)
         self.assertNotIn("<", text)
 
@@ -184,3 +184,17 @@ class TestBotonWhatsApp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TagPropioWhatsApp(unittest.TestCase):
+    """02/12/2026 (Enrique): WhatsApp con su propio ID, cazacholloswhats-21."""
+
+    def test_el_copy_de_telegram_cambia_de_tag(self):
+        cap = ('<b>Robot</b>\n🛒 <a href="https://www.amazon.es/dp/B0ABCDEF12?tag=cazachollos0c-21">'
+               'amazon.es/dp/B0ABCDEF12</a>')
+        out = whatsapp.html_to_whatsapp(cap)
+        self.assertIn("https://www.amazon.es/dp/B0ABCDEF12?tag=cazacholloswhats-21", out)
+        self.assertNotIn("cazachollos0c-21", out)
+
+    def test_resumen_con_su_tag(self):
+        self.assertIn("tag=cazacholloswhats-21", whatsapp.build_text(ITEMS, NOW))

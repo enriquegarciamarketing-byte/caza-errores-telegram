@@ -47,7 +47,7 @@ from tarjeta_premium import es_blanco_y_negro, sellar
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state" / "premium_vigilancia.json"
 MADRID = ZoneInfo("Europe/Madrid")
-TAG = "cazachollos0c-21"
+TAG = "cazachollos0c-21"  # solo para la API; los enlaces del premium llevan cazaerrorestg-21 (premium_manual)
 PREMIUM = os.environ.get("PREMIUM_CHAT_ID", "").strip() or "-1004494143183"  # Caza Errores | PREMIUM
 SEED_FROM = 150          # los posts de antes del 10/11 ya se borraron el 17/11
 MISSES_SEED = 40         # huecos seguidos (mensajes borrados) antes de dar por acabado el canal

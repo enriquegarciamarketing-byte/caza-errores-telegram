@@ -62,7 +62,11 @@ class CreatorsAPI:
         self._token_exp = 0.0
 
     @classmethod
-    def from_env(cls, partner_tag: str) -> "CreatorsAPI | None":
+    def from_env(cls, partner_tag: str = "") -> "CreatorsAPI | None":
+        """02/12/2026: la API va siempre con el ID principal de la cuenta (affiliate.TAG_API), pase lo que pase en
+        partner_tag: los enlaces que publicamos los monta cada canal con su propio ID de seguimiento."""
+        import affiliate
+        partner_tag = (os.environ.get("AMAZON_PARTNER_TAG") or "").strip() or affiliate.TAG_API
         env = os.environ
         cid = (env.get("AMAZON_CREATORS_ID") or env.get("AMAZON_CREATORS_CLIENT_ID") or "").strip()
         secret = (env.get("AMAZON_CREATORS_SECRET") or env.get("AMAZON_CREATORS_CLIENT_SECRET") or "").strip()
