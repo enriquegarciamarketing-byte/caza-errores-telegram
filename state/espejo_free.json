@@ -3,10 +3,10 @@
   "canalninja": 184664,
   "canaldescuentos": 47587,
   "canaldechollos": 40284,
-  "chollometro": 90278,
+  "chollometro": 90279,
   "Chollos": 20956,
   "erroresychollos": 139,
-  "erroresychollospeques": 102,
+  "erroresychollospeques": 104,
   "hotdealsspain": 382
  },
  "publicados": [
@@ -411,7 +411,24 @@
    "origen": "https://t.me/erroresychollospeques/103",
    "message_id": 939,
    "t": 1796220073
+  },
+  {
+   "asin": "B0DL6GWJXH",
+   "origen": "https://t.me/erroresychollospeques/104",
+   "message_id": 940,
+   "t": 1796220268
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0DL6GWJXH",
+   "segunda": false,
+   "t": 1796220213,
+   "post": {
+    "canal": "erroresychollospeques",
+    "id": 104,
+    "texto": "🎯 PRECIAZO\n\n🧸 Barbie Muñeca y accesorios Party Unboxed\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 15:03 del 02/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+   }
+  }
+ ]
 }
