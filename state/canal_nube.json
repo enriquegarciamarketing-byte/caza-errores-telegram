@@ -12593,6 +12593,26 @@
    "brand": "",
    "espejo": "erroresychollospeques",
    "origen": "https://t.me/erroresychollospeques/100"
+  },
+  {
+   "asin": "B0H884HWX8",
+   "jl_id": "",
+   "price": 169.99,
+   "reference": 239.99,
+   "t": 1796216142,
+   "url": "https://www.amazon.es/dp/B0H884HWX8?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 931,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-29%)</b>\n\n<b>Deshumidificador 26L/Día - Deshumificadores Eléctrico con Compresor</b>\n\n💶 PRECIO: <b>169,99€</b>\n❌ (Antes: <s>239,99€</s>)\n🔥 ¡Te ahorras <b>70€</b>! (29 % dto.)\n\n🕒 Precio a las 13:55 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0H884HWX8?tag=cazachollos0c-21\">amazon.es/dp/B0H884HWX8</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Deshumidificador 26L/Día - Deshumificadores Eléctrico con Compresor, 3 Modos, Silencioso y de Bajo Consumo, Drenaje Continuo, Depósito 5L, T",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Clima",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0H884HWX8-38967f90b0.jpg",
+   "brand": "",
+   "espejo": "canalninja",
+   "origen": "https://t.me/canalninja/184662"
   }
  ],
  "seen": {
@@ -13835,11 +13855,6 @@
    "t": 1793728507,
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (19,35 €)",
    "price": 28.88
-  },
-  "7x8NxvP": {
-   "t": 1793623915,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (15,60 €)",
-   "price": 19.36
   },
   "1BK8DKg": {
    "t": 1793781798,
@@ -278915,7 +278930,7 @@
    "2026-11-29": 12,
    "2026-11-30": 11,
    "2026-12-01": 19,
-   "2026-12-02": 9
+   "2026-12-02": 10
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -278934,8 +278949,8 @@
    "2026-11-29": 11,
    "2026-11-30": 11,
    "2026-12-01": 19,
-   "2026-12-02": 9
+   "2026-12-02": 10
   },
-  "last_deal": 1796213581
+  "last_deal": 1796216142
  }
 }

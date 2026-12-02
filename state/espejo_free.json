@@ -6,7 +6,7 @@
   "chollometro": 90277,
   "Chollos": 20956,
   "erroresychollos": 139,
-  "erroresychollospeques": 99,
+  "erroresychollospeques": 100,
   "hotdealsspain": 380
  },
  "publicados": [
@@ -363,6 +363,12 @@
    "origen": "https://t.me/erroresychollospeques/100",
    "message_id": 930,
    "t": 1796215286
+  },
+  {
+   "asin": "B0H884HWX8",
+   "origen": "https://t.me/canalninja/184662",
+   "message_id": 931,
+   "t": 1796216142
   }
  ],
  "cola": []
