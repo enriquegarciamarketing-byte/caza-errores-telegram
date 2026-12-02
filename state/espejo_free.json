@@ -3,11 +3,11 @@
   "canalninja": 184662,
   "canaldescuentos": 47586,
   "canaldechollos": 40284,
-  "chollometro": 90277,
+  "chollometro": 90278,
   "Chollos": 20956,
   "erroresychollos": 139,
   "erroresychollospeques": 101,
-  "hotdealsspain": 381
+  "hotdealsspain": 382
  },
  "publicados": [
   {
@@ -381,6 +381,12 @@
    "origen": "https://t.me/hotdealsspain/382",
    "message_id": 933,
    "t": 1796217311
+  },
+  {
+   "asin": "B0CCB2T24T",
+   "origen": "https://t.me/canalninja/184663",
+   "message_id": 935,
+   "t": 1796217946
   }
  ],
  "cola": []
