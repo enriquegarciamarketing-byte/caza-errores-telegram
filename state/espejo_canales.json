@@ -1,11 +1,11 @@
 {
  "ultimo": {
   "erroresychollos": 139,
-  "erroresycholloswarehouse": 50,
+  "erroresycholloswarehouse": 51,
   "ErroresRutaYChollos": 318,
   "erroresychollosropa": 166,
   "erroresychollosbasicos": 190,
-  "ZorroAhorrador": 474
+  "ZorroAhorrador": 475
  },
  "publicados": [
   {
@@ -1347,8 +1347,25 @@
     "origen": "https://t.me/erroresycholloswarehouse/50",
     "message_id": 921,
     "t": 1796204380
+   },
+   {
+    "asin": "B0F1D981ZR",
+    "origen": "https://t.me/ZorroAhorrador/475",
+    "message_id": 934,
+    "t": 1796217495
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B0F1D981ZR",
+    "segunda": false,
+    "t": 1796217339,
+    "post": {
+     "canal": "ZorroAhorrador",
+     "id": 475,
+     "texto": "🔎 Detectado a las 14:02\n\n🏷️ OFERTA · -39 % #Amazon #Electrónica\n\n🔷 Samsung Barra de Sonido HW-QS750F/ZF Q-Symphony y Wireless Dolby\n\n💶 279,00 € · habitual 456,00 €\n🏪 Vendido por Amazon\n⭐ 4,5/5 (121 valoraciones)\n📉 Mínimo de los últimos 30 días\n\n🕒 Los precios pueden cambiar en cualquier momento"
+    }
+   }
+  ]
  }
 }
