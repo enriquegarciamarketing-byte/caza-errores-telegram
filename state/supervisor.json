@@ -2,27 +2,27 @@
  "problemas": {
   "Posts de X": {
    "desde": 1796169584.17298,
-   "avisado": 1796173203.201729,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.4 h (máximo 26 h)",
+   "avisado": 1796174049.582677,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.6 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796173296.719132,
- "revisado": "2026-12-02T01:01:36.719132+00:00",
+ "ultima_revision": 1796174049.582677,
+ "revisado": "2026-12-02T01:14:09.582677+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46725348690"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46726490094"
   },
   {
    "nombre": "Vigía de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46725122600"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46726208905"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -63,7 +63,7 @@
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.4 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.6 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46518847848"
   },
   {
