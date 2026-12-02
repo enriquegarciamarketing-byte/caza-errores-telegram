@@ -2,13 +2,19 @@
  "problemas": {
   "Posts de X": {
    "desde": 1796169584.17298,
-   "avisado": 1796175864.679225,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.1 h (máximo 26 h)",
+   "avisado": 1796177663.403459,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.6 h (máximo 26 h)",
+   "estado": "aviso"
+  },
+  "AZ News": {
+   "desde": 1796177663.403459,
+   "avisado": 1796177663.403459,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796175951.330057,
- "revisado": "2026-12-02T01:45:51.330057+00:00",
+ "ultima_revision": 1796177663.403459,
+ "revisado": "2026-12-02T02:14:23.403459+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -63,7 +69,7 @@
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.1 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.6 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46518847848"
   },
   {
@@ -76,8 +82,8 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "ok",
-   "detalle": "Funciona con normalidad",
+   "estado": "aviso",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46772607038"
   },
   {
