@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184670,
+  "canalninja": 184671,
   "canaldescuentos": 47589,
   "canaldechollos": 40284,
-  "chollometro": 90283,
+  "chollometro": 90284,
   "Chollos": 20956,
   "erroresychollos": 139,
   "erroresychollospeques": 107,
@@ -453,18 +453,13 @@
    "origen": "https://t.me/hotdealsspain/390",
    "message_id": 948,
    "t": 1796231624
+  },
+  {
+   "asin": "B0DB61NLH2",
+   "origen": "https://t.me/canalninja/184672",
+   "message_id": 952,
+   "t": 1796234105
   }
  ],
- "cola": [
-  {
-   "asin": "B00T69BPVY",
-   "segunda": false,
-   "t": 1796231529,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 390,
-    "texto": "Portátil Chicco Dispositivo Antimosquitos por 10,69€ (antes 17,90€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B00T69BPVY?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
