@@ -2,19 +2,13 @@
  "problemas": {
   "Posts de X": {
    "desde": 1796169584.17298,
-   "avisado": 1796181283.40258,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 29.6 h (máximo 26 h)",
-   "estado": "aviso"
-  },
-  "AZ News": {
-   "desde": 1796177663.403459,
-   "avisado": 1796181349.08976,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.5 h (máximo 2 h)",
+   "avisado": 1796183103.034582,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 30.1 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796181349.08976,
- "revisado": "2026-12-02T03:15:49.089760+00:00",
+ "ultima_revision": 1796183103.034582,
+ "revisado": "2026-12-02T03:45:03.034582+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -42,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46793633309"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46801250884"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -69,7 +63,7 @@
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 29.6 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 30.1 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46518847848"
   },
   {
@@ -82,9 +76,9 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.5 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46772607038"
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46803990733"
   },
   {
    "nombre": "AZ Pisos",
