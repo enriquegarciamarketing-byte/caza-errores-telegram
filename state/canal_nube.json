@@ -12613,6 +12613,26 @@
    "brand": "",
    "espejo": "canalninja",
    "origen": "https://t.me/canalninja/184662"
+  },
+  {
+   "asin": "B0GTQPZF5P",
+   "jl_id": "",
+   "price": 17.49,
+   "reference": 34.99,
+   "t": 1796216549,
+   "url": "https://www.amazon.es/dp/B0GTQPZF5P?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 932,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-50%)</b>\n\n<b>Monopoly: Super Mario Galaxy La Película Juego de Mesa I Divertidos Juegos Familiares…</b>\n\n💶 PRECIO: <b>17,49€</b>\n❌ (Antes: <s>34,99€</s>)\n🔥 ¡Te ahorras <b>17,50€</b>! (50 % dto.)\n\n🕒 Precio a las 14:02 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GTQPZF5P?tag=cazachollos0c-21\">amazon.es/dp/B0GTQPZF5P</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Monopoly: Super Mario Galaxy La Película Juego de Mesa I Divertidos Juegos Familiares para niños, Adolescentes y Adultos | De 2 a 6 Jugadore",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Muebles y descanso",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GTQPZF5P-f41e9e1203.jpg",
+   "brand": "galaxy",
+   "espejo": "erroresychollospeques",
+   "origen": "https://t.me/erroresychollospeques/101"
   }
  ],
  "seen": {
@@ -13255,11 +13275,6 @@
    "t": 1794209405,
    "why": "precio fuera de rango (6.84 €)",
    "price": 6.84
-  },
-  "MdDvNBp": {
-   "t": 1793624515,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (35,95 €)",
-   "price": 54.95
   },
   "MKy0Nxb": {
    "t": 1793728507,
@@ -14050,11 +14065,6 @@
    "t": 1793803899,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (9,92 €)",
    "price": 16.99
-  },
-  "7PB8n91": {
-   "t": 1793624515,
-   "why": "precio fuera de rango (9.95 €)",
-   "price": 9.95
   },
   "1pZPxP7": {
    "t": 1793888939,
@@ -36096,7 +36106,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795432840,
   1795555160,
   1795604700,
   1795609629,
@@ -36145,7 +36154,8 @@
   1796191746,
   1796197813,
   1796200935,
-  1796205238
+  1796205238,
+  1796216560
  ],
  "x_recent": [
   "alguien",
