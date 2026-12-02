@@ -1376,7 +1376,7 @@ def send_x_draft(tg, state: dict, rules: dict, deal: dict, url: str, log=print, 
                  manual: bool = False) -> None:
     """Te manda por privado el post listo para X. Nunca va al canal.
     29/11/2026 (Enrique): con precio, en el mismo formato que los de Caza Errores (GIF de precio con el marco de
-    Caza Chollos y copy «💎 #CHOLLO… POR MENOS DE X€ 🚨 / Amazon la baja de… ➡️… / 🛒 enlace»)."""
+    Caza Chollos y copy «💎 #CHOLLO… / Amazon la baja de… ➡️… / 🛒 enlace»)."""
     if rules.get("x_drafts") is False:
         return
     if not manual:

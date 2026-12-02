@@ -7,12 +7,11 @@ Formato del copy (el que aprobó):
 
     💎 #CHOLLO #HOGAR (-65%)
 
-    ASPIRADORA SIN CABLE VACTECHPRO POR MENOS DE 70€ 🚨
-
     Amazon la baja de 199,00€ ➡️ 69,99€
 
-    🛒 https://link.amazon/…
+    🛒 https://www.amazon.es/dp/ASIN?tag=cazachollos0c-21
 
+02/12/2026 (Enrique): sin la línea del nombre del producto («NOMBRE POR MENOS DE N€ 🚨»), para generar más clics.
 Con -70% o más la cabecera es ❗️ #ERRORDEPRECIO. Si falla, no toca el post del canal: solo se avisa en el log.
 """
 from __future__ import annotations
@@ -99,10 +98,10 @@ def enlace_con_tag(link: str, asin: str = "", resolve=None) -> str:
 def copy_x(titulo: str, current: float, reference: float | None, link: str, seccion: str | None = None) -> str:
     pct = round((reference - current) / reference * 100) if reference and reference > current else None
     cabecera = "❗️ #ERRORDEPRECIO" if pct and pct >= 70 else "💎 #CHOLLO"
-    linea = f"{titulo} POR MENOS DE {umbral(current):,}€ 🚨".replace(",", ".")
     dto = f" (-{pct}%)" if pct else ""  # 29/11/2026 (Enrique): el descuento siempre después de los hashtags
     precio = f"Amazon la baja de {eur(reference)} ➡️ {eur(current)}" if pct else f"Amazon la deja a {eur(current)}"
-    return f"{cabecera}{_hashtag(seccion)}{dto}\n\n{linea}\n\n{precio}\n\n🛒 {link}"
+    # 02/12/2026 (Enrique): sin el nombre del producto, para que haya que hacer clic (`titulo` ya no sale en el copy)
+    return f"{cabecera}{_hashtag(seccion)}{dto}\n\n{precio}\n\n🛒 {link}"
 
 
 # 29/11/2026 (Enrique): los posts de X de Caza Chollos salen con el mismo formato que los de Caza Errores (mismo GIF

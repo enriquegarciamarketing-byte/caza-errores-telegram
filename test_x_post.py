@@ -279,7 +279,8 @@ class FormatoCazaErroresEnChollos(unittest.TestCase):
         text = tg.sent[0][1]["text"]
         self.assertTrue(text.startswith("💎 #CHOLLO"))
         self.assertIn("(-46%)", text.split("\n")[0])
-        self.assertIn("POR MENOS DE 19€ 🚨", text)
+        self.assertNotIn("POR MENOS DE", text)  # 02/12/2026: sin el nombre del producto
+        self.assertNotIn("SUDADERA", text)
         self.assertIn("Amazon la baja de 33,58€ ➡️ 18,00€", text)
         self.assertIn("🛒 https://www.amazon.es/dp/B0D9FZS2YH?tag=cazachollos0c-21", text)
         self.assertNotIn("otro-21", text)
