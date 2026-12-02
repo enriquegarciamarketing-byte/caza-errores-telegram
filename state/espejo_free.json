@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184663,
+  "canalninja": 184664,
   "canaldescuentos": 47587,
   "canaldechollos": 40284,
   "chollometro": 90278,
@@ -405,6 +405,12 @@
    "origen": "https://t.me/canalninja/184664",
    "message_id": 938,
    "t": 1796219749
+  },
+  {
+   "asin": "B0DMW8BM9Q",
+   "origen": "https://t.me/erroresychollospeques/103",
+   "message_id": 939,
+   "t": 1796220073
   }
  ],
  "cola": []
