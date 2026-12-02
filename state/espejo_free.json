@@ -417,18 +417,13 @@
    "origen": "https://t.me/erroresychollospeques/104",
    "message_id": 940,
    "t": 1796220268
+  },
+  {
+   "asin": "B07H46XKR5",
+   "origen": "https://t.me/hotdealsspain/383",
+   "message_id": 941,
+   "t": 1796220674
   }
  ],
- "cola": [
-  {
-   "asin": "B0DL6GWJXH",
-   "segunda": false,
-   "t": 1796220213,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 104,
-    "texto": "🎯 PRECIAZO\n\n🧸 Barbie Muñeca y accesorios Party Unboxed\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 15:03 del 02/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-   }
-  }
- ]
+ "cola": []
 }
