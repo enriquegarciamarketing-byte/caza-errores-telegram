@@ -1,11 +1,11 @@
 {
  "ultimo": {
-  "canalninja": 184678,
+  "canalninja": 184679,
   "canaldescuentos": 47592,
   "canaldechollos": 40284,
-  "chollometro": 90291,
+  "chollometro": 90293,
   "Chollos": 20957,
-  "erroresychollos": 139,
+  "erroresychollos": 141,
   "erroresychollospeques": 112,
   "hotdealsspain": 392
  },
@@ -489,6 +489,12 @@
    "origen": "https://t.me/erroresychollos/140",
    "message_id": 963,
    "t": 1796245211
+  },
+  {
+   "asin": "B0GXVK3NQ9",
+   "origen": "https://t.me/canalninja/184680",
+   "message_id": 966,
+   "t": 1796248509
   }
  ],
  "cola": []
