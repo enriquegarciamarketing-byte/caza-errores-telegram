@@ -7,7 +7,7 @@
   "Chollos": 20954,
   "erroresychollos": 137,
   "erroresychollospeques": 95,
-  "hotdealsspain": 372
+  "hotdealsspain": 374
  },
  "publicados": [
   {
@@ -291,7 +291,24 @@
    "origen": "https://t.me/hotdealsspain/373",
    "message_id": 914,
    "t": 1796199114
+  },
+  {
+   "asin": "B0FY756ZX9",
+   "origen": "https://t.me/hotdealsspain/374",
+   "message_id": 915,
+   "t": 1796199307
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0FY756ZX9",
+   "segunda": false,
+   "t": 1796199194,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 374,
+    "texto": "Vans Wheeling Sunglasses Gafas por 12,50€ (antes 25€ -50%) (Ad)\n\nhttps://amzn.to/4fciWYS"
+   }
+  }
+ ]
 }
