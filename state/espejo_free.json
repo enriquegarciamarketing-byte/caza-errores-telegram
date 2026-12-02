@@ -6,7 +6,7 @@
   "chollometro": 90270,
   "Chollos": 20954,
   "erroresychollos": 137,
-  "erroresychollospeques": 95,
+  "erroresychollospeques": 96,
   "hotdealsspain": 376
  },
  "publicados": [
@@ -315,18 +315,13 @@
    "origen": "https://t.me/hotdealsspain/376",
    "message_id": 919,
    "t": 1796202615
+  },
+  {
+   "asin": "B0DQWLLM7Z",
+   "origen": "https://t.me/canalninja/184655",
+   "message_id": 920,
+   "t": 1796203517
   }
  ],
- "cola": [
-  {
-   "asin": "B0F5NY5BNT",
-   "segunda": false,
-   "t": 1796202482,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 376,
-    "texto": "Cuisinart Máquina de Café Automática;4 cafés por 245,99€ (antes 499,90€ -51%) (Ad)\n\nhttps://amzn.to/4AoNKhA"
-   }
-  }
- ]
+ "cola": []
 }
