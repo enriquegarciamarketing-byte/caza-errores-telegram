@@ -2,19 +2,19 @@
  "problemas": {
   "Posts de X": {
    "desde": 1796169584.17298,
-   "avisado": 1796177663.403459,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.6 h (máximo 26 h)",
+   "avisado": 1796179483.360279,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 29.1 h (máximo 26 h)",
    "estado": "aviso"
   },
   "AZ News": {
    "desde": 1796177663.403459,
-   "avisado": 1796177749.068937,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.5 h (máximo 2 h)",
+   "avisado": 1796179483.360279,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796177749.068937,
- "revisado": "2026-12-02T02:15:49.068937+00:00",
+ "ultima_revision": 1796179483.360279,
+ "revisado": "2026-12-02T02:44:43.360279+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -42,7 +42,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46785730983"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46793633309"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -69,7 +69,7 @@
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.6 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 29.1 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46518847848"
   },
   {
@@ -83,7 +83,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.5 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46772607038"
   },
   {
