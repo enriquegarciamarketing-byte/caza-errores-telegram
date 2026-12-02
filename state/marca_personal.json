@@ -258,6 +258,11 @@
    "t": 1796074719,
    "slot": "tarde",
    "topic": "Ahorro y promos"
+  },
+  {
+   "t": 1796191516,
+   "slot": "manana",
+   "topic": "El bot por dentro"
   }
  ]
 }
