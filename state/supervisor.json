@@ -2,19 +2,19 @@
  "problemas": {
   "AZ News": {
    "desde": 1796190333.204622,
-   "avisado": 1796199203.459183,
+   "avisado": 1796222551.157143,
    "detalle": "Su última ejecución ha fallado (failure)",
    "estado": "error"
   },
   "Resumen de la noche": {
    "desde": 1796217127.626294,
-   "avisado": 1796220751.972881,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.4 h (máximo 26 h)",
+   "avisado": 1796222551.157143,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.9 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796220799.954097,
- "revisado": "2026-12-02T14:13:19.954097+00:00",
+ "ultima_revision": 1796222551.157143,
+ "revisado": "2026-12-02T14:42:31.157143+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -35,27 +35,27 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46880888324"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46890452408"
   },
   {
    "nombre": "Agotados de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46888877666"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46899778408"
   },
   {
    "nombre": "Agotados de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46894450185"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46900018953"
   },
   {
    "nombre": "Resumen de la noche",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.4 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.9 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46630092762"
   },
   {
