@@ -13093,6 +13093,26 @@
    "brand": "",
    "espejo": "canalninja",
    "origen": "https://t.me/canalninja/184674"
+  },
+  {
+   "asin": "B0GHRLK67Q",
+   "jl_id": "",
+   "price": 47.97,
+   "reference": 79.95,
+   "t": 1796238331,
+   "url": "https://www.amazon.es/dp/B0GHRLK67Q?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 957,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-40%)</b>\n\n<b>Desigual Mochila Mujer Blanca One size</b>\n\n💶 PRECIO: <b>47,97€</b>\n❌ (Antes: <s>79,95€</s>)\n🔥 ¡Te ahorras <b>31,98€</b>! (40 % dto.)\n\n🕒 Precio a las 20:05 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GHRLK67Q?tag=cazachollos0c-21\">amazon.es/dp/B0GHRLK67Q</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Desigual Mochila Mujer Blanca One size",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GHRLK67Q-aabbe9a3d1.jpg",
+   "brand": "",
+   "espejo": "hotdealsspain",
+   "origen": "https://t.me/hotdealsspain/392"
   }
  ],
  "seen": {
@@ -13860,11 +13880,6 @@
    "t": 1793728507,
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (50,95 €)",
    "price": 55.45
-  },
-  "1qGkqe2": {
-   "t": 1793645810,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (11,99 €)",
-   "price": 11.99
   },
   "7y9QYj7": {
    "t": 1793690045,
@@ -279295,7 +279310,7 @@
    "2026-11-29": 12,
    "2026-11-30": 11,
    "2026-12-01": 19,
-   "2026-12-02": 17
+   "2026-12-02": 18
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -279314,8 +279329,8 @@
    "2026-11-29": 11,
    "2026-11-30": 11,
    "2026-12-01": 19,
-   "2026-12-02": 17
+   "2026-12-02": 18
   },
-  "last_deal": 1796236012
+  "last_deal": 1796238331
  }
 }
