@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184702,
+  "canalninja": 184704,
   "canaldescuentos": 47597,
   "canaldechollos": 40285,
-  "chollometro": 90318,
+  "chollometro": 90321,
   "Chollos": 20959,
   "erroresychollos": 143,
-  "erroresychollospeques": 120,
-  "hotdealsspain": 406
+  "erroresychollospeques": 121,
+  "hotdealsspain": 409
  },
  "publicados": [
   {
@@ -639,7 +639,34 @@
    "origen": "https://t.me/hotdealsspain/407",
    "message_id": 1005,
    "t": 1796317988
+  },
+  {
+   "asin": "B083YF4G7V",
+   "origen": "https://t.me/hotdealsspain/408",
+   "message_id": 1008,
+   "t": 1796321607
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B083YF4G7V",
+   "segunda": false,
+   "t": 1796321453,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 408,
+    "texto": "Portátil Kipling Seoul por 44,90€ (antes 99,90€ -55%) (Ad)\n\nhttps://www.amazon.es/dp/B083YF4G7V?tag=Dealsspaintg-21"
+   }
+  },
+  {
+   "asin": "B0BGHBZR2B",
+   "segunda": false,
+   "t": 1796321454,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 409,
+    "texto": "Mochila Totto Morral Alenza por 39,98€ (antes 79,99€ -50%) (Ad)\n\nhttps://www.amazon.es/dp/B0BGHBZR2B?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
