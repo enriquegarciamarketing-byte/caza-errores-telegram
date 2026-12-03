@@ -1,8 +1,8 @@
 {
  "ultimo": {
-  "erroresychollos": 141,
-  "erroresycholloswarehouse": 55,
-  "ErroresRutaYChollos": 341,
+  "erroresychollos": 143,
+  "erroresycholloswarehouse": 56,
+  "ErroresRutaYChollos": 342,
   "erroresychollosropa": 171,
   "erroresychollosbasicos": 192,
   "ZorroAhorrador": 484
@@ -1509,19 +1509,14 @@
     "origen": "https://t.me/erroresychollosropa/171",
     "message_id": 987,
     "t": 1796297560
+   },
+   {
+    "asin": "B0F1N257N8",
+    "origen": "https://t.me/erroresychollosbasicos/193",
+    "message_id": 992,
+    "t": 1796301585
    }
   ],
-  "cola": [
-   {
-    "asin": "B0FVX9QHBC",
-    "segunda": false,
-    "t": 1796297476,
-    "post": {
-     "canal": "erroresychollosropa",
-     "id": 171,
-     "texto": "🎯 PRECIAZO\n\n👕 Tommy Hilfiger Abrigo de un Solo Botonadura para Mujer\n\n📏 Talla 66\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 12:30 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
