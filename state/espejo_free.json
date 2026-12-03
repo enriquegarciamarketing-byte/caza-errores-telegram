@@ -7,7 +7,7 @@
   "Chollos": 20959,
   "erroresychollos": 143,
   "erroresychollospeques": 119,
-  "hotdealsspain": 404
+  "hotdealsspain": 406
  },
  "publicados": [
   {
@@ -627,7 +627,24 @@
    "origen": "https://t.me/hotdealsspain/405",
    "message_id": 1000,
    "t": 1796313900
+  },
+  {
+   "asin": "B0FVTH7PBY",
+   "origen": "https://t.me/hotdealsspain/406",
+   "message_id": 1001,
+   "t": 1796314082
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0FVTH7PBY",
+   "segunda": false,
+   "t": 1796313920,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 406,
+    "texto": "Crema Cantabria Labs por 27,74€ (antes 45€ -38%) (Ad)\n\nhttps://www.amazon.es/dp/B0FVTH7PBY?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
