@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184686,
+  "canalninja": 184687,
   "canaldescuentos": 47594,
   "canaldechollos": 40285,
   "chollometro": 90301,
@@ -543,18 +543,13 @@
    "origen": "https://t.me/hotdealsspain/396",
    "message_id": 976,
    "t": 1796288863
+  },
+  {
+   "asin": "B0D9YTGWDZ",
+   "origen": "https://t.me/chollometro/90302",
+   "message_id": 979,
+   "t": 1796290908
   }
  ],
- "cola": [
-  {
-   "asin": "B0C3BC4QG2",
-   "segunda": false,
-   "t": 1796288678,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 396,
-    "texto": "Lámpara Gritin 19 LED Luz Lectura por 10,99€ (antes 17,59€ -38%) (Ad)\n\nhttps://www.amazon.es/dp/B0C3BC4QG2?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
