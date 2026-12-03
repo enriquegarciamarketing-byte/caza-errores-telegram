@@ -3,7 +3,7 @@
   "erroresychollos": 143,
   "erroresycholloswarehouse": 58,
   "ErroresRutaYChollos": 345,
-  "erroresychollosropa": 173,
+  "erroresychollosropa": 174,
   "erroresychollosbasicos": 195,
   "ZorroAhorrador": 485
  },
@@ -1569,6 +1569,12 @@
     "origen": "https://t.me/erroresychollosropa/173",
     "message_id": 1002,
     "t": 1796314274
+   },
+   {
+    "asin": "B06XNLNQC6",
+    "origen": "https://t.me/erroresycholloswarehouse/58",
+    "message_id": 1003,
+    "t": 1796314470
    }
   ],
   "cola": [
@@ -1580,6 +1586,16 @@
      "canal": "erroresycholloswarehouse",
      "id": 58,
      "texto": "🆔 WAREHOUSE\n\n🎯 Durable 172307 Portaetiquetas\n\n📦 Estado: Muy bueno\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 17:09 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+    }
+   },
+   {
+    "asin": "B0FDL6X2FH",
+    "segunda": false,
+    "t": 1796314305,
+    "post": {
+     "canal": "erroresychollosropa",
+     "id": 174,
+     "texto": "🤑 CHOLLAZO\n\n🎉 Tommy Hilfiger Papertouch Pop STP Mw0mw42986 Pack de 1\n\n📏 Talla L\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 17:11 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
     }
    }
   ]
