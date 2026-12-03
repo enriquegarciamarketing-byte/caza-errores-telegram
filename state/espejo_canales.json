@@ -2,10 +2,10 @@
  "ultimo": {
   "erroresychollos": 141,
   "erroresycholloswarehouse": 53,
-  "ErroresRutaYChollos": 329,
+  "ErroresRutaYChollos": 330,
   "erroresychollosropa": 168,
   "erroresychollosbasicos": 191,
-  "ZorroAhorrador": 480
+  "ZorroAhorrador": 481
  },
  "publicados": [
   {
@@ -1339,6 +1339,12 @@
    "origen": "https://t.me/ErroresRutaYChollos/330",
    "message_id": 687,
    "t": 1796272328
+  },
+  {
+   "asin": "B09MTNYT7B",
+   "origen": "https://t.me/ZorroAhorrador/482",
+   "message_id": 688,
+   "t": 1796273967
   }
  ],
  "sin_vista": [],
