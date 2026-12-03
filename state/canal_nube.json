@@ -14214,6 +14214,26 @@
    "brand": "",
    "espejo": "erroresychollosbasicos",
    "origen": "https://t.me/erroresychollosbasicos/196"
+  },
+  {
+   "asin": "B0BZP82H7M",
+   "jl_id": "",
+   "price": 11.39,
+   "reference": 18.99,
+   "t": 1796336757,
+   "url": "https://www.amazon.es/dp/B0BZP82H7M?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1017,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-40%)</b>\n\n<b>Diyife Cajetin Llaves con Codigo</b>\n\n💶 PRECIO: <b>11,39€</b>\n❌ (Antes: <s>18,99€</s>)\n🔥 ¡Te ahorras <b>7,60€</b>! (40 % dto.)\n\n🕒 Precio a las 23:25 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0BZP82H7M?tag=cazachollos0c-21\">amazon.es/dp/B0BZP82H7M</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Diyife Cajetin Llaves con Codigo, Impermeable, 2 Pcs | Pequeña, Fácil Instalación, Portátil, Grillete Extraíble, para Home, Office, Garage, ",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0BZP82H7M-6c69a811e5.jpg",
+   "brand": "",
+   "espejo": "canalninja",
+   "origen": "https://t.me/canalninja/184713"
   }
  ],
  "seen": {
@@ -14802,11 +14822,6 @@
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (109,00 €)",
    "price": 139.0
   },
-  "RVgEJka": {
-   "t": 1793743515,
-   "why": "precio fuera de rango (4.49 €)",
-   "price": 4.49
-  },
   "R9v6abY": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
@@ -14922,20 +14937,10 @@
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (199,99 €)",
    "price": 299.99
   },
-  "M6rLVZx": {
-   "t": 1793743515,
-   "why": "solo -47% frente a su PVP recomendado (14,99 €)",
-   "price": 7.99
-  },
   "RVgL668": {
    "t": 1793885939,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 12.99
-  },
-  "72joyE8": {
-   "t": 1793743755,
-   "why": "precio fuera de rango (6.03 €)",
-   "price": 6.03
   },
   "7nQyWYv": {
    "t": 1793803899,
@@ -15141,11 +15146,6 @@
    "t": 1793960129,
    "why": "solo -31% frente a su PVP recomendado (44,90 €)",
    "price": 31.11
-  },
-  "RrpXvGM": {
-   "t": 1793742495,
-   "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (17,68 €)",
-   "price": 19.87
   },
   "MKwjz4M": {
    "t": 1793896587,
@@ -279942,7 +279942,7 @@
    "2026-11-30": 11,
    "2026-12-01": 19,
    "2026-12-02": 22,
-   "2026-12-03": 15
+   "2026-12-03": 16
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -279962,8 +279962,8 @@
    "2026-11-30": 11,
    "2026-12-01": 19,
    "2026-12-02": 22,
-   "2026-12-03": 15
+   "2026-12-03": 16
   },
-  "last_deal": 1796332431
+  "last_deal": 1796336757
  }
 }
