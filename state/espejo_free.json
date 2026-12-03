@@ -573,18 +573,13 @@
    "origen": "https://t.me/hotdealsspain/400",
    "message_id": 984,
    "t": 1796296317
+  },
+  {
+   "asin": "B01BNIBQ8W",
+   "origen": "https://t.me/canalninja/184691",
+   "message_id": 985,
+   "t": 1796297179
   }
  ],
- "cola": [
-  {
-   "asin": "B08JQX8FZB",
-   "segunda": false,
-   "t": 1796296204,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 400,
-    "texto": "Gorro Arena 92338 por 13,90€ (antes 24€ -42%) (Ad)\n\nhttps://www.amazon.es/dp/B08JQX8FZB?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
