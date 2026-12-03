@@ -2,13 +2,13 @@
  "problemas": {
   "Resumen de la noche": {
    "desde": 1796326256.687936,
-   "avisado": 1796328070.428246,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.6 h (máximo 26 h)",
+   "avisado": 1796329882.297735,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.1 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796328095.844023,
- "revisado": "2026-12-03T20:01:35.844023+00:00",
+ "ultima_revision": 1796329882.297735,
+ "revisado": "2026-12-03T20:31:22.297735+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,20 +36,20 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47186698484"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47191205509"
   },
   {
    "nombre": "Agotados de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47185786149"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47191264785"
   },
   {
    "nombre": "Resumen de la noche",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.6 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.1 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46933177602"
   },
   {
