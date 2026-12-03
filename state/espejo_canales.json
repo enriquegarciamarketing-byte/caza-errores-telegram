@@ -2,8 +2,8 @@
  "ultimo": {
   "erroresychollos": 143,
   "erroresycholloswarehouse": 59,
-  "ErroresRutaYChollos": 345,
-  "erroresychollosropa": 177,
+  "ErroresRutaYChollos": 347,
+  "erroresychollosropa": 178,
   "erroresychollosbasicos": 195,
   "ZorroAhorrador": 486
  },
@@ -1623,8 +1623,25 @@
     "origen": "https://t.me/erroresychollosropa/178",
     "message_id": 1010,
     "t": 1796327494
+   },
+   {
+    "asin": "B09T75TNQT",
+    "origen": "https://t.me/ErroresRutaYChollos/347",
+    "message_id": 1012,
+    "t": 1796328618
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B09T75TNQT",
+    "segunda": false,
+    "t": 1796328505,
+    "post": {
+     "canal": "ErroresRutaYChollos",
+     "id": 347,
+     "texto": "🔥 CHOLLAZO · -66% SOBRE PVP\nTaurus Inception Connect – Báscula de Baño Digital, Grasa Corporal, Masa Muscular y Ósea, Alta Precisión, Pantalla Iluminada, Bluetooth, App, Memoria 14 Usuari…\n\n💶 12,85 €  PVP 37,99 €\n🏪 Amazon España · Vendido por Amazon\n📦 Quedaban 3 unidades al verificar\n\n🕒 03/12 21:07 · Los precios pueden cambiar en cualquier momento.\n🔗 Enlace de afiliado"
+    }
+   }
+  ]
  }
 }
