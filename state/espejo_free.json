@@ -3,10 +3,10 @@
   "canalninja": 184691,
   "canaldescuentos": 47595,
   "canaldechollos": 40285,
-  "chollometro": 90304,
+  "chollometro": 90305,
   "Chollos": 20957,
-  "erroresychollos": 141,
-  "erroresychollospeques": 117,
+  "erroresychollos": 143,
+  "erroresychollospeques": 118,
   "hotdealsspain": 400
  },
  "publicados": [
@@ -585,6 +585,12 @@
    "origen": "https://t.me/erroresychollospeques/118",
    "message_id": 986,
    "t": 1796297366
+  },
+  {
+   "asin": "B07GXZ6LQK",
+   "origen": "https://t.me/canalninja/184692",
+   "message_id": 988,
+   "t": 1796298942
   }
  ],
  "cola": []
