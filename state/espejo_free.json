@@ -7,7 +7,7 @@
   "Chollos": 20957,
   "erroresychollos": 143,
   "erroresychollospeques": 118,
-  "hotdealsspain": 400
+  "hotdealsspain": 402
  },
  "publicados": [
   {
@@ -597,7 +597,24 @@
    "origen": "https://t.me/hotdealsspain/401",
    "message_id": 989,
    "t": 1796299757
+  },
+  {
+   "asin": "B01LZUSF8H",
+   "origen": "https://t.me/hotdealsspain/402",
+   "message_id": 990,
+   "t": 1796299952
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B01LZUSF8H",
+   "segunda": false,
+   "t": 1796299819,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 402,
+    "texto": "Zwilling Vitality Batería de Cocina 5 Piezas por 190,80€ (antes 329€ -42%) (Ad)\n\nhttps://www.amazon.es/dp/B01LZUSF8H?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
