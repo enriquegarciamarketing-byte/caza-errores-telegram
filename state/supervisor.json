@@ -2,13 +2,19 @@
  "problemas": {
   "AZ News": {
    "desde": 1796245097.396442,
-   "avisado": 1796284793.355856,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 13.4 h (máximo 2 h)",
+   "avisado": 1796286594.118085,
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "estado": "error"
+  },
+  "Posts de X": {
+   "desde": 1796286594.118085,
+   "avisado": 1796286594.118085,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.4 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796284814.908666,
- "revisado": "2026-12-03T08:00:14.908666+00:00",
+ "ultima_revision": 1796286594.118085,
+ "revisado": "2026-12-03T08:29:54.118085+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,7 +42,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47058155181"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47066774770"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -62,8 +68,8 @@
   {
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
-   "estado": "ok",
-   "detalle": "Funciona con normalidad",
+   "estado": "aviso",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.4 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46821880287"
   },
   {
@@ -76,9 +82,9 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 13.4 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/46941907764"
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47065399256"
   },
   {
    "nombre": "AZ Pisos",
