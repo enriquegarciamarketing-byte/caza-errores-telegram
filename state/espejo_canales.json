@@ -1,7 +1,7 @@
 {
  "ultimo": {
   "erroresychollos": 143,
-  "erroresycholloswarehouse": 57,
+  "erroresycholloswarehouse": 58,
   "ErroresRutaYChollos": 345,
   "erroresychollosropa": 172,
   "erroresychollosbasicos": 195,
@@ -1387,6 +1387,12 @@
    "origen": "https://t.me/erroresycholloswarehouse/58",
    "message_id": 705,
    "t": 1796314246
+  },
+  {
+   "asin": "B0FVXDZYVJ",
+   "origen": "https://t.me/erroresychollosropa/173",
+   "message_id": 706,
+   "t": 1796314267
   }
  ],
  "sin_vista": [],
@@ -1553,6 +1559,17 @@
     "t": 1796308725
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B06XNLNQC6",
+    "segunda": true,
+    "t": 1796314254,
+    "post": {
+     "canal": "erroresycholloswarehouse",
+     "id": 58,
+     "texto": "🆔 WAREHOUSE\n\n🎯 Durable 172307 Portaetiquetas\n\n📦 Estado: Muy bueno\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 17:09 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+    }
+   }
+  ]
  }
 }
