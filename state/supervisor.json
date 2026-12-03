@@ -8,27 +8,27 @@
   },
   "Posts de X": {
    "desde": 1796286594.118085,
-   "avisado": 1796292028.436872,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.9 h (máximo 26 h)",
+   "avisado": 1796292847.253661,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.1 h (máximo 26 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796292049.055524,
- "revisado": "2026-12-03T10:00:49.055524+00:00",
+ "ultima_revision": 1796292847.253661,
+ "revisado": "2026-12-03T10:14:07.253661+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46987270029"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47035158444"
   },
   {
    "nombre": "Vigía de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46987400541"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47035247788"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -49,7 +49,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47076588046"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47081645117"
   },
   {
    "nombre": "Resumen de la noche",
@@ -69,7 +69,7 @@
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.9 h (máximo 26 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 28.1 h (máximo 26 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/46821880287"
   },
   {
@@ -84,7 +84,7 @@
    "repo": "az-alertas-bot",
    "estado": "error",
    "detalle": "Su última ejecución ha fallado (failure)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47065399256"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47083318581"
   },
   {
    "nombre": "AZ Pisos",
