@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184684,
-  "canaldescuentos": 47593,
+  "canalninja": 184686,
+  "canaldescuentos": 47594,
   "canaldechollos": 40284,
-  "chollometro": 90299,
+  "chollometro": 90300,
   "Chollos": 20957,
   "erroresychollos": 141,
   "erroresychollospeques": 114,
@@ -525,18 +525,13 @@
    "origen": "https://t.me/hotdealsspain/394",
    "message_id": 973,
    "t": 1796285681
+  },
+  {
+   "asin": "B08THXF4GN",
+   "origen": "https://t.me/erroresychollospeques/115",
+   "message_id": 974,
+   "t": 1796288185
   }
  ],
- "cola": [
-  {
-   "asin": "B0F24PSHVJ",
-   "segunda": false,
-   "t": 1796285496,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 394,
-    "texto": "Reloj Michael Kors Pyper por 118,58€ (antes 189€ -37%) (Ad)\n\nhttps://www.amazon.es/dp/B0F24PSHVJ?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
