@@ -2,7 +2,7 @@
  "ultimo": {
   "erroresychollos": 141,
   "erroresycholloswarehouse": 54,
-  "ErroresRutaYChollos": 340,
+  "ErroresRutaYChollos": 341,
   "erroresychollosropa": 169,
   "erroresychollosbasicos": 192,
   "ZorroAhorrador": 483
@@ -1357,6 +1357,12 @@
    "origen": "https://t.me/erroresycholloswarehouse/54",
    "message_id": 690,
    "t": 1796288950
+  },
+  {
+   "asin": "B0FDD8F4YR",
+   "origen": "https://t.me/erroresychollosropa/170",
+   "message_id": 691,
+   "t": 1796290410
   }
  ],
  "sin_vista": [],
@@ -1481,17 +1487,6 @@
     "t": 1796289043
    }
   ],
-  "cola": [
-   {
-    "asin": "B0BMB6DW6N",
-    "segunda": true,
-    "t": 1796288958,
-    "post": {
-     "canal": "erroresycholloswarehouse",
-     "id": 54,
-     "texto": "🆔 WAREHOUSE\n\n📷 Port Designs Puerto Mini cámara de Conferencia 4K\n\n📦 Estado: Bueno\n⚠️ El embalaje llegará dañado\n🅰️ Vendido por Amazon Segunda mano\n\n🎁 Ideal para regalar\n\nPrecio en Amazon.es a las 10:08 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
