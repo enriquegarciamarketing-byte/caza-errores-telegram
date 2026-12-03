@@ -645,19 +645,15 @@
    "origen": "https://t.me/hotdealsspain/408",
    "message_id": 1008,
    "t": 1796321607
+  },
+  {
+   "asin": "B0BGHBZR2B",
+   "origen": "https://t.me/hotdealsspain/409",
+   "message_id": 1009,
+   "t": 1796321790
   }
  ],
  "cola": [
-  {
-   "asin": "B083YF4G7V",
-   "segunda": false,
-   "t": 1796321453,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 408,
-    "texto": "Portátil Kipling Seoul por 44,90€ (antes 99,90€ -55%) (Ad)\n\nhttps://www.amazon.es/dp/B083YF4G7V?tag=Dealsspaintg-21"
-   }
-  },
   {
    "asin": "B0BGHBZR2B",
    "segunda": false,
