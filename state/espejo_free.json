@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184704,
+  "canalninja": 184708,
   "canaldescuentos": 47597,
   "canaldechollos": 40285,
-  "chollometro": 90321,
+  "chollometro": 90326,
   "Chollos": 20959,
   "erroresychollos": 143,
-  "erroresychollospeques": 121,
+  "erroresychollospeques": 122,
   "hotdealsspain": 409
  },
  "publicados": [
@@ -651,18 +651,13 @@
    "origen": "https://t.me/hotdealsspain/409",
    "message_id": 1009,
    "t": 1796321790
+  },
+  {
+   "asin": "B0BWRB6WXS",
+   "origen": "https://t.me/hotdealsspain/410",
+   "message_id": 1011,
+   "t": 1796328426
   }
  ],
- "cola": [
-  {
-   "asin": "B0BGHBZR2B",
-   "segunda": false,
-   "t": 1796321454,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 409,
-    "texto": "Mochila Totto Morral Alenza por 39,98€ (antes 79,99€ -50%) (Ad)\n\nhttps://www.amazon.es/dp/B0BGHBZR2B?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
