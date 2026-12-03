@@ -1,11 +1,11 @@
 {
  "ultimo": {
   "erroresychollos": 143,
-  "erroresycholloswarehouse": 59,
+  "erroresycholloswarehouse": 60,
   "ErroresRutaYChollos": 347,
   "erroresychollosropa": 178,
   "erroresychollosbasicos": 195,
-  "ZorroAhorrador": 486
+  "ZorroAhorrador": 487
  },
  "publicados": [
   {
@@ -1635,8 +1635,25 @@
     "origen": "https://t.me/ErroresRutaYChollos/347",
     "message_id": 1012,
     "t": 1796328618
+   },
+   {
+    "asin": "B078NW2DD9",
+    "origen": "https://t.me/erroresycholloswarehouse/60",
+    "message_id": 1013,
+    "t": 1796328804
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B078NW2DD9",
+    "segunda": true,
+    "t": 1796328678,
+    "post": {
+     "canal": "erroresycholloswarehouse",
+     "id": 60,
+     "texto": "🆔 WAREHOUSE\n\n🎯 KS TOOLS 12V/24V Kondensator-Booster mobiles\n\n📦 Estado: Muy bueno\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 21:09 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+    }
+   }
+  ]
  }
 }
