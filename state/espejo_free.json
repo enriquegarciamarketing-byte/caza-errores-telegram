@@ -1,10 +1,10 @@
 {
  "ultimo": {
-  "canalninja": 184694,
+  "canalninja": 184696,
   "canaldescuentos": 47596,
   "canaldechollos": 40285,
-  "chollometro": 90308,
-  "Chollos": 20957,
+  "chollometro": 90312,
+  "Chollos": 20959,
   "erroresychollos": 143,
   "erroresychollospeques": 118,
   "hotdealsspain": 404
@@ -615,18 +615,13 @@
    "origen": "https://t.me/hotdealsspain/404",
    "message_id": 995,
    "t": 1796303483
+  },
+  {
+   "asin": "B0DCKBVM7S",
+   "origen": "https://t.me/canalninja/184697",
+   "message_id": 997,
+   "t": 1796307946
   }
  ],
- "cola": [
-  {
-   "asin": "B0GDYQ9P2J",
-   "segunda": false,
-   "t": 1796303320,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 404,
-    "texto": "Mr. Mr. Wonderful Botella Térmica por 11,48€ (antes 22,95€ -50%) (Ad)\n\nhttps://www.amazon.es/dp/B0GDYQ9P2J?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
