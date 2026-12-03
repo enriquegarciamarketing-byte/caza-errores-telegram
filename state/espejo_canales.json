@@ -1399,6 +1399,12 @@
    "origen": "https://t.me/erroresychollosropa/174",
    "message_id": 707,
    "t": 1796314297
+  },
+  {
+   "asin": "B0FDGX7874",
+   "origen": "https://t.me/erroresychollosropa/175",
+   "message_id": 708,
+   "t": 1796320216
   }
  ],
  "sin_vista": [],
@@ -1583,17 +1589,6 @@
     "t": 1796314650
    }
   ],
-  "cola": [
-   {
-    "asin": "B0FDL6X2FH",
-    "segunda": false,
-    "t": 1796314305,
-    "post": {
-     "canal": "erroresychollosropa",
-     "id": 174,
-     "texto": "🤑 CHOLLAZO\n\n🎉 Tommy Hilfiger Papertouch Pop STP Mw0mw42986 Pack de 1\n\n📏 Talla L\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 17:11 del 03/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
