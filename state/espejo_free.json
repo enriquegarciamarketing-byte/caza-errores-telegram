@@ -7,7 +7,7 @@
   "Chollos": 20957,
   "erroresychollos": 141,
   "erroresychollospeques": 117,
-  "hotdealsspain": 398
+  "hotdealsspain": 400
  },
  "publicados": [
   {
@@ -567,7 +567,24 @@
    "origen": "https://t.me/hotdealsspain/399",
    "message_id": 983,
    "t": 1796296135
+  },
+  {
+   "asin": "B08JQX8FZB",
+   "origen": "https://t.me/hotdealsspain/400",
+   "message_id": 984,
+   "t": 1796296317
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B08JQX8FZB",
+   "segunda": false,
+   "t": 1796296204,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 400,
+    "texto": "Gorro Arena 92338 por 13,90€ (antes 24€ -42%) (Ad)\n\nhttps://www.amazon.es/dp/B08JQX8FZB?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
