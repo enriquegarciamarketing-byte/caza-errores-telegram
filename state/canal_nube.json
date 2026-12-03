@@ -13534,6 +13534,26 @@
    "brand": "",
    "espejo": "canaldescuentos",
    "origen": "https://t.me/canaldescuentos/47595"
+  },
+  {
+   "asin": "B0D9P7HJ5K",
+   "jl_id": "",
+   "price": 104.95,
+   "reference": 179.0,
+   "t": 1796296135,
+   "url": "https://www.amazon.es/dp/B0D9P7HJ5K?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 983,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-41%)</b>\n\n<b>DKNY Bryant Ave Tz Demi Crossbody Bolso de mano para mujer</b>\n\n💶 PRECIO: <b>104,95€</b>\n❌ (Antes: <s>179€</s>)\n🔥 ¡Te ahorras <b>74,05€</b>! (41 % dto.)\n\n🕒 Precio a las 12:08 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0D9P7HJ5K?tag=cazachollos0c-21\">amazon.es/dp/B0D9P7HJ5K</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "DKNY Bryant Ave Tz Demi Crossbody Bolso de mano para mujer, Blk/Gold, talla única",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0D9P7HJ5K-a3c6d587e6.jpg",
+   "brand": "",
+   "espejo": "hotdealsspain",
+   "origen": "https://t.me/hotdealsspain/399"
   }
  ],
  "seen": {
@@ -14246,11 +14266,6 @@
    "t": 1793870106,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 729.0
-  },
-  "RomeYNo": {
-   "t": 1793703535,
-   "why": "sin valoraciones",
-   "price": 135.1
   },
   "RNXv4pz": {
    "t": 1793810593,
@@ -279567,7 +279582,7 @@
    "2026-11-30": 11,
    "2026-12-01": 19,
    "2026-12-02": 22,
-   "2026-12-03": 5
+   "2026-12-03": 6
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -279587,8 +279602,8 @@
    "2026-11-30": 11,
    "2026-12-01": 19,
    "2026-12-02": 22,
-   "2026-12-03": 5
+   "2026-12-03": 6
   },
-  "last_deal": 1796292743
+  "last_deal": 1796296135
  }
 }
