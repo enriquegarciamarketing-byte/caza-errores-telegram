@@ -3,7 +3,7 @@
   "canalninja": 184717,
   "canaldescuentos": 47597,
   "canaldechollos": 40285,
-  "chollometro": 90336,
+  "chollometro": 90337,
   "Chollos": 20961,
   "erroresychollos": 143,
   "erroresychollospeques": 123,
@@ -699,18 +699,13 @@
    "origen": "https://t.me/canalninja/184717",
    "message_id": 1025,
    "t": 1796372886
+  },
+  {
+   "asin": "B07NKR5WZM",
+   "origen": "https://t.me/canaldescuentos/47598",
+   "message_id": 1027,
+   "t": 1796373810
   }
  ],
- "cola": [
-  {
-   "asin": "B0FPX4FCJ5",
-   "segunda": false,
-   "t": 1796372708,
-   "post": {
-    "canal": "canalninja",
-    "id": 184717,
-    "texto": "OFERTA ESTACIÓN❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Estación de alimentación portátil de 800 W solo 279€ ❗️⚔️️ (PVP: 399€)\n\n✨ Muy buena oferta para la estación de alimentación portátil AFERIY de 800 W, una solución práctica para disponer de energía en lugares sin acceso a la red eléctrica. Destaca por su sistema de carga rápida, capaz de completar la recarga en aproximadamente 1 hora. Ideal para escapadas de camping, viajes en autocaravana, actividades al aire libre o como fuente de energía auxiliar en casa. Envío gratis.\n\n🛡 https://michollo.to/ii9we\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
-   }
-  }
- ]
+ "cola": []
 }
