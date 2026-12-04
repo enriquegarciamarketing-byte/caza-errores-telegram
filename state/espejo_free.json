@@ -7,7 +7,7 @@
   "Chollos": 20963,
   "erroresychollos": 148,
   "erroresychollospeques": 128,
-  "hotdealsspain": 419
+  "hotdealsspain": 421
  },
  "publicados": [
   {
@@ -771,7 +771,24 @@
    "origen": "https://t.me/hotdealsspain/420",
    "message_id": 1041,
    "t": 1796393231
+  },
+  {
+   "asin": "B001N2MGYM",
+   "origen": "https://t.me/hotdealsspain/421",
+   "message_id": 1042,
+   "t": 1796393428
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B001N2MGYM",
+   "segunda": false,
+   "t": 1796393294,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 421,
+    "texto": "Helly Hansen Gorra HH Logo por 15,59€ (antes 30€ -48%) (Ad)\n\nhttps://www.amazon.es/dp/B001N2MGYM?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
