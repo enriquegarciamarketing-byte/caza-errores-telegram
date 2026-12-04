@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796381271.796057,
- "revisado": "2026-12-04T10:47:51.796057+00:00",
+ "ultima_revision": 1796383051.512395,
+ "revisado": "2026-12-04T11:17:31.512395+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,14 +36,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47314432580"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47319176846"
   },
   {
    "nombre": "Resumen de la noche",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47207309107"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47321357368"
   },
   {
    "nombre": "Votos del canal free",
