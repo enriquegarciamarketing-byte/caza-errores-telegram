@@ -7,7 +7,7 @@
   "Chollos": 20961,
   "erroresychollos": 143,
   "erroresychollospeques": 123,
-  "hotdealsspain": 413
+  "hotdealsspain": 415
  },
  "publicados": [
   {
@@ -719,5 +719,16 @@
    "t": 1796375534
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B07KRC6T53",
+   "segunda": false,
+   "t": 1796375597,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 415,
+    "texto": "Braun TexStyle 3 SI 3055 por 40,90€ (antes 83€ -51%) (Ad)\n\nhttps://www.amazon.es/dp/B07KRC6T53?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
