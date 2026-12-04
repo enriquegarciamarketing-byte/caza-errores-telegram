@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184735,
+  "canalninja": 184737,
   "canaldescuentos": 47603,
   "canaldechollos": 40286,
-  "chollometro": 90357,
+  "chollometro": 90360,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 128,
@@ -813,18 +813,13 @@
    "origen": "https://t.me/hotdealsspain/429",
    "message_id": 1052,
    "t": 1796407786
+  },
+  {
+   "asin": "B0FJMR7VNY",
+   "origen": "https://t.me/hotdealsspain/430",
+   "message_id": 1053,
+   "t": 1796411451
   }
  ],
- "cola": [
-  {
-   "asin": "B083YCZVXK",
-   "segunda": false,
-   "t": 1796407602,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 429,
-    "texto": "Mochila Kipling City Mini por 53,94€ (antes 89,90€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B083YCZVXK?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
