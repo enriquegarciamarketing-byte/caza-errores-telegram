@@ -1,11 +1,11 @@
 {
  "ultimo": {
   "erroresychollos": 143,
-  "erroresycholloswarehouse": 64,
+  "erroresycholloswarehouse": 66,
   "ErroresRutaYChollos": 349,
   "erroresychollosropa": 185,
   "erroresychollosbasicos": 200,
-  "ZorroAhorrador": 491
+  "ZorroAhorrador": 494
  },
  "publicados": [
   {
@@ -1501,6 +1501,12 @@
    "origen": "https://t.me/erroresycholloswarehouse/64",
    "message_id": 730,
    "t": 1796385446
+  },
+  {
+   "asin": "B0BXB37876",
+   "origen": "https://t.me/ErroresRutaYChollos/350",
+   "message_id": 733,
+   "t": 1796389329
   }
  ],
  "sin_vista": [],
@@ -1769,17 +1775,6 @@
     "t": 1796385521
    }
   ],
-  "cola": [
-   {
-    "asin": "B0FVXJV7DT",
-    "segunda": true,
-    "t": 1796385455,
-    "post": {
-     "canal": "erroresycholloswarehouse",
-     "id": 64,
-     "texto": "🆔 WAREHOUSE\n\n📦 Estado: Como nuevo\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 12:57 del 04/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
