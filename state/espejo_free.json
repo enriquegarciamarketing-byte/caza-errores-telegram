@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184718,
-  "canaldescuentos": 47598,
-  "canaldechollos": 40285,
-  "chollometro": 90338,
-  "Chollos": 20961,
+  "canalninja": 184723,
+  "canaldescuentos": 47600,
+  "canaldechollos": 40286,
+  "chollometro": 90346,
+  "Chollos": 20963,
   "erroresychollos": 143,
-  "erroresychollospeques": 123,
+  "erroresychollospeques": 126,
   "hotdealsspain": 415
  },
  "publicados": [
@@ -723,18 +723,13 @@
    "origen": "https://t.me/hotdealsspain/415",
    "message_id": 1031,
    "t": 1796375730
+  },
+  {
+   "asin": "B08483YST4",
+   "origen": "https://t.me/canalninja/184724",
+   "message_id": 1033,
+   "t": 1796385332
   }
  ],
- "cola": [
-  {
-   "asin": "B07KRC6T53",
-   "segunda": false,
-   "t": 1796375597,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 415,
-    "texto": "Braun TexStyle 3 SI 3055 por 40,90€ (antes 83€ -51%) (Ad)\n\nhttps://www.amazon.es/dp/B07KRC6T53?tag=Dealsspaintg-21"
-   }
-  }
- ]
+ "cola": []
 }
