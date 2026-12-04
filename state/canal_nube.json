@@ -14694,14 +14694,29 @@
    "brand": "skechers",
    "espejo": "chollometro",
    "origen": "https://t.me/chollometro/90348"
+  },
+  {
+   "asin": "B09WDK7GGJ",
+   "jl_id": "",
+   "price": 49.9,
+   "reference": 139.9,
+   "t": 1796393231,
+   "url": "https://www.amazon.es/dp/B09WDK7GGJ?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1041,
+   "caption": "🔥 <b>#CHOLLAZO #AMAZON (-64%)</b>\n\n<b>Sennheiser Sport True Wireless</b>\n\n💶 PRECIO: <b>49,90€</b>\n❌ (Antes: <s>139,90€</s>)\n🔥 ¡Te ahorras <b>90€</b>! (64 % dto.)\n\n🕒 Precio a las 15:07 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B09WDK7GGJ?tag=cazachollos0c-21\">amazon.es/dp/B09WDK7GGJ</a>\n\nVisto en @cazachollos_com #Publicidad #Chollazo",
+   "title": "Sennheiser Sport True Wireless - auriculares intraurales Bluetooth para estilos de vida activos, cancelación de ruido, controles táctiles, y",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "TV y sonido",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B09WDK7GGJ-c3b290dced.jpg",
+   "brand": "sennheiser",
+   "espejo": "hotdealsspain",
+   "origen": "https://t.me/hotdealsspain/420"
   }
  ],
  "seen": {
-  "RVryqPW": {
-   "t": 1793800517,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 329.98
-  },
   "7x5dzOR": {
    "t": 1793820742,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (40,18 €)",
@@ -14887,11 +14902,6 @@
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (17,00 €)",
    "price": 18.23
   },
-  "Ro6jvG4": {
-   "t": 1793800825,
-   "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (38,90 €)",
-   "price": 66.51
-  },
   "R05xw61": {
    "t": 1793907025,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (18,31 €)",
@@ -14961,11 +14971,6 @@
    "t": 1793819072,
    "why": "solo -0% de bajada real frente a su mínimo de los 30 días anteriores (9,49 €)",
    "price": 9.99
-  },
-  "1pA0qVX": {
-   "t": 1793801065,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (15,26 €)",
-   "price": 17.34
   },
   "Rrlo5YM": {
    "t": 1793911567,
@@ -16506,11 +16511,6 @@
    "t": 1794085067,
    "why": "solo -7% frente a su mínimo de los 30 días anteriores (647,47 €)",
    "price": 599.0
-  },
-  "RanzNk1": {
-   "t": 1793800517,
-   "why": "solo -39% frente a su PVP recomendado (29,39 €)",
-   "price": 17.9
   },
   "7y22XAj": {
    "t": 1794084587,
@@ -37472,7 +37472,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795620032,
   1795700073,
   1795707880,
   1795712336,
@@ -37521,7 +37520,8 @@
   1796223799,
   1796302367,
   1796321619,
-  1796372898
+  1796372898,
+  1796393244
  ],
  "x_recent": [
   "alguien",
