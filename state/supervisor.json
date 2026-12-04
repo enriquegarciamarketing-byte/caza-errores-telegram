@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796386672.197574,
-   "avisado": 1796393872.740909,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
+   "avisado": 1796395675.706859,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.6 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796393922.566966,
- "revisado": "2026-12-04T14:18:42.566966+00:00",
+ "ultima_revision": 1796395675.706859,
+ "revisado": "2026-12-04T14:47:55.706859+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,14 +36,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47342238602"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47352297127"
   },
   {
    "nombre": "Agotados de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47347413897"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47352554377"
   },
   {
    "nombre": "Resumen de la noche",
@@ -57,7 +57,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47114668838"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47298775183"
   },
   {
    "nombre": "Posts de X",
@@ -77,7 +77,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.6 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47313338623"
   },
   {
