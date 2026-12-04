@@ -1,13 +1,13 @@
 {
  "ultimo": {
   "canalninja": 184737,
-  "canaldescuentos": 47603,
+  "canaldescuentos": 47604,
   "canaldechollos": 40286,
   "chollometro": 90360,
   "Chollos": 20964,
   "erroresychollos": 148,
-  "erroresychollospeques": 128,
-  "hotdealsspain": 429
+  "erroresychollospeques": 129,
+  "hotdealsspain": 431
  },
  "publicados": [
   {
@@ -819,7 +819,24 @@
    "origen": "https://t.me/hotdealsspain/430",
    "message_id": 1053,
    "t": 1796411451
+  },
+  {
+   "asin": "B0CST4CYVH",
+   "origen": "https://t.me/hotdealsspain/431",
+   "message_id": 1054,
+   "t": 1796411636
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0CST4CYVH",
+   "segunda": false,
+   "t": 1796411521,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 431,
+    "texto": "Monitor Lisen Soporte por 13,90€ (antes 25,99€ -47%) (Ad)\n\nhttps://www.amazon.es/dp/B0CST4CYVH?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
