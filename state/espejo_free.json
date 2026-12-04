@@ -7,7 +7,7 @@
   "Chollos": 20963,
   "erroresychollos": 143,
   "erroresychollospeques": 126,
-  "hotdealsspain": 415
+  "hotdealsspain": 417
  },
  "publicados": [
   {
@@ -735,7 +735,24 @@
    "origen": "https://t.me/hotdealsspain/416",
    "message_id": 1035,
    "t": 1796385701
+  },
+  {
+   "asin": "B08L9DBVZ9",
+   "origen": "https://t.me/hotdealsspain/417",
+   "message_id": 1036,
+   "t": 1796385896
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B08L9DBVZ9",
+   "segunda": false,
+   "t": 1796385761,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 417,
+    "texto": "Sérum Nivea Luminous 630 antimanchas tratamiento por 14,25€ (antes 23,99€ -41%) (Ad)\n\nhttps://www.amazon.es/dp/B08L9DBVZ9?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
