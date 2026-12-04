@@ -4,7 +4,7 @@
   "erroresycholloswarehouse": 61,
   "ErroresRutaYChollos": 348,
   "erroresychollosropa": 181,
-  "erroresychollosbasicos": 197,
+  "erroresychollosbasicos": 198,
   "ZorroAhorrador": 490
  },
  "publicados": [
@@ -1453,6 +1453,12 @@
    "origen": "https://t.me/erroresychollosropa/181",
    "message_id": 718,
    "t": 1796367732
+  },
+  {
+   "asin": "B09VTKKVNJ",
+   "origen": "https://t.me/erroresycholloswarehouse/62",
+   "message_id": 719,
+   "t": 1796371323
   }
  ],
  "sin_vista": [],
@@ -1685,17 +1691,6 @@
     "t": 1796367918
    }
   ],
-  "cola": [
-   {
-    "asin": "B07H2TZVYM",
-    "segunda": false,
-    "t": 1796367821,
-    "post": {
-     "canal": "erroresychollosbasicos",
-     "id": 197,
-     "texto": "✅ Precio bueno\n\n🎄 LINDT CALENDARIO ARBOL 221g\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 08:03 del 04/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
