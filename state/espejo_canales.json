@@ -1459,6 +1459,12 @@
    "origen": "https://t.me/erroresycholloswarehouse/62",
    "message_id": 719,
    "t": 1796371323
+  },
+  {
+   "asin": "B0015ZB6TS",
+   "origen": "https://t.me/ZorroAhorrador/491",
+   "message_id": 721,
+   "t": 1796372684
   }
  ],
  "sin_vista": [],
@@ -1697,17 +1703,6 @@
     "t": 1796371478
    }
   ],
-  "cola": [
-   {
-    "asin": "B09VTKKVNJ",
-    "segunda": true,
-    "t": 1796371330,
-    "post": {
-     "canal": "erroresycholloswarehouse",
-     "id": 62,
-     "texto": "🆔 WAREHOUSE\n\n💥 Zoom XAH-8 micrófonos orientables\n\n📦 Estado: Muy bueno\n⚠️ El embalaje llegará dañado\n🅰️ Vendido por Amazon Segunda mano\n\nPrecio en Amazon.es a las 09:01 del 04/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-    }
-   }
-  ]
+  "cola": []
  }
 }
