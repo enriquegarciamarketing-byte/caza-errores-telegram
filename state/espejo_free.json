@@ -1,13 +1,13 @@
 {
  "ultimo": {
   "canalninja": 184729,
-  "canaldescuentos": 47601,
+  "canaldescuentos": 47602,
   "canaldechollos": 40286,
   "chollometro": 90350,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 128,
-  "hotdealsspain": 421
+  "hotdealsspain": 423
  },
  "publicados": [
   {
@@ -783,7 +783,24 @@
    "origen": "https://t.me/hotdealsspain/422",
    "message_id": 1043,
    "t": 1796397074
+  },
+  {
+   "asin": "B0GVJYCVH8",
+   "origen": "https://t.me/hotdealsspain/423",
+   "message_id": 1044,
+   "t": 1796397258
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0GVJYCVH8",
+   "segunda": false,
+   "t": 1796397143,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 423,
+    "texto": "Smartwatch OPPO ECG Acero 10Días 3000Nits por 131,13€ (antes 229€ -43%) (Ad)\n\nhttps://www.amazon.es/dp/B0GVJYCVH8?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
