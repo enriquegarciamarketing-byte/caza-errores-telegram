@@ -7,7 +7,7 @@
   "Chollos": 20963,
   "erroresychollos": 143,
   "erroresychollospeques": 127,
-  "hotdealsspain": 417
+  "hotdealsspain": 419
  },
  "publicados": [
   {
@@ -753,7 +753,24 @@
    "origen": "https://t.me/hotdealsspain/418",
    "message_id": 1038,
    "t": 1796389602
+  },
+  {
+   "asin": "B0CL9Y4BH6",
+   "origen": "https://t.me/hotdealsspain/419",
+   "message_id": 1039,
+   "t": 1796389800
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0CL9Y4BH6",
+   "segunda": false,
+   "t": 1796389619,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 419,
+    "texto": "Reloj TOUS Manifesto 3000130500 Acero Inoxidable IPRG por 119€ (antes 199€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B0CL9Y4BH6?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
