@@ -3,11 +3,11 @@
   "canalninja": 184716,
   "canaldescuentos": 47597,
   "canaldechollos": 40285,
-  "chollometro": 90334,
+  "chollometro": 90335,
   "Chollos": 20961,
   "erroresychollos": 143,
-  "erroresychollospeques": 122,
-  "hotdealsspain": 411
+  "erroresychollospeques": 123,
+  "hotdealsspain": 413
  },
  "publicados": [
   {
@@ -681,7 +681,34 @@
    "origen": "https://t.me/erroresychollospeques/123",
    "message_id": 1020,
    "t": 1796371287
+  },
+  {
+   "asin": "B087M99VBW",
+   "origen": "https://t.me/hotdealsspain/412",
+   "message_id": 1022,
+   "t": 1796371666
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B087M99VBW",
+   "segunda": false,
+   "t": 1796371592,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 412,
+    "texto": "Reloj Fossil Neutra por 131€ (antes 219€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B087M99VBW?tag=Dealsspaintg-21"
+   }
+  },
+  {
+   "asin": "B0F24QLL54",
+   "segunda": false,
+   "t": 1796371593,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 413,
+    "texto": "Reloj Fossil Crosby por 107€ (antes 179€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B0F24QLL54?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
