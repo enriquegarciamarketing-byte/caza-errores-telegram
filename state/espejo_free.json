@@ -687,19 +687,15 @@
    "origen": "https://t.me/hotdealsspain/412",
    "message_id": 1022,
    "t": 1796371666
+  },
+  {
+   "asin": "B0F24QLL54",
+   "origen": "https://t.me/hotdealsspain/413",
+   "message_id": 1023,
+   "t": 1796371846
   }
  ],
  "cola": [
-  {
-   "asin": "B087M99VBW",
-   "segunda": false,
-   "t": 1796371592,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 412,
-    "texto": "Reloj Fossil Neutra por 131€ (antes 219€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B087M99VBW?tag=Dealsspaintg-21"
-   }
-  },
   {
    "asin": "B0F24QLL54",
    "segunda": false,
