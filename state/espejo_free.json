@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184716,
+  "canalninja": 184717,
   "canaldescuentos": 47597,
   "canaldechollos": 40285,
-  "chollometro": 90335,
+  "chollometro": 90336,
   "Chollos": 20961,
   "erroresychollos": 143,
   "erroresychollospeques": 123,
@@ -693,17 +693,23 @@
    "origen": "https://t.me/hotdealsspain/413",
    "message_id": 1023,
    "t": 1796371846
+  },
+  {
+   "asin": "B0FPX4FCJ5",
+   "origen": "https://t.me/canalninja/184717",
+   "message_id": 1025,
+   "t": 1796372886
   }
  ],
  "cola": [
   {
-   "asin": "B0F24QLL54",
+   "asin": "B0FPX4FCJ5",
    "segunda": false,
-   "t": 1796371593,
+   "t": 1796372708,
    "post": {
-    "canal": "hotdealsspain",
-    "id": 413,
-    "texto": "Reloj Fossil Crosby por 107€ (antes 179€ -40%) (Ad)\n\nhttps://www.amazon.es/dp/B0F24QLL54?tag=Dealsspaintg-21"
+    "canal": "canalninja",
+    "id": 184717,
+    "texto": "OFERTA ESTACIÓN❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Estación de alimentación portátil de 800 W solo 279€ ❗️⚔️️ (PVP: 399€)\n\n✨ Muy buena oferta para la estación de alimentación portátil AFERIY de 800 W, una solución práctica para disponer de energía en lugares sin acceso a la red eléctrica. Destaca por su sistema de carga rápida, capaz de completar la recarga en aproximadamente 1 hora. Ideal para escapadas de camping, viajes en autocaravana, actividades al aire libre o como fuente de energía auxiliar en casa. Envío gratis.\n\n🛡 https://michollo.to/ii9we\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
    }
   }
  ]
