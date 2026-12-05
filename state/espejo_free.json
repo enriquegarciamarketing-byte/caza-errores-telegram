@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184759,
+  "canalninja": 184760,
   "canaldescuentos": 47609,
   "canaldechollos": 40286,
   "chollometro": 90390,
   "Chollos": 20965,
   "erroresychollos": 148,
-  "erroresychollospeques": 137,
+  "erroresychollospeques": 138,
   "hotdealsspain": 443
  },
  "publicados": [
@@ -975,7 +975,24 @@
    "origen": "https://t.me/canalninja/184760",
    "message_id": 1090,
    "t": 1796484376
+  },
+  {
+   "asin": "B0H7K6SJ73",
+   "origen": "https://t.me/erroresychollospeques/138",
+   "message_id": 1091,
+   "t": 1796484575
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0H7K6SJ73",
+   "segunda": false,
+   "t": 1796484520,
+   "post": {
+    "canal": "erroresychollospeques",
+    "id": 138,
+    "texto": "🤑 CHOLLAZO\n\n🎮 EA SPORTS FC™ 27 Edición Estándar| Xbox Series X| Disco\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 16:28 del 05/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+   }
+  }
+ ]
 }
