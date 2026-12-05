@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184749,
+  "canalninja": 184750,
   "canaldescuentos": 47606,
   "canaldechollos": 40286,
-  "chollometro": 90377,
+  "chollometro": 90379,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 134,
@@ -909,18 +909,13 @@
    "origen": "https://t.me/hotdealsspain/436",
    "message_id": 1074,
    "t": 1796465725
+  },
+  {
+   "asin": "B0CHFPLZT5",
+   "origen": "https://t.me/canalninja/184751",
+   "message_id": 1077,
+   "t": 1796468126
   }
  ],
- "cola": [
-  {
-   "asin": "B0BVKHX1Z2",
-   "segunda": false,
-   "t": 1796465391,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 436,
-    "texto": "Polaroid Pld 4139/S Gafas por 28,96€ (antes 59€ -51%) (Ad)\n\nhttps://amzn.to/4A1uo0M"
-   }
-  }
- ]
+ "cola": []
 }
