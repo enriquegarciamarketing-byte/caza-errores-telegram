@@ -1,14 +1,7 @@
 {
- "problemas": {
-  "AZ News": {
-   "desde": 1796450668.3431,
-   "avisado": 1796464134.383406,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 5.9 h (máximo 2 h)",
-   "estado": "aviso"
-  }
- },
- "ultima_revision": 1796464269.220325,
- "revisado": "2026-12-05T09:51:09.220325+00:00",
+ "problemas": {},
+ "ultima_revision": 1796465938.807988,
+ "revisado": "2026-12-05T10:18:58.807988+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -76,9 +69,9 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 5.9 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47475863190"
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47508301921"
   },
   {
    "nombre": "AZ Pisos",
