@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184747,
-  "canaldescuentos": 47605,
+  "canalninja": 184748,
+  "canaldescuentos": 47606,
   "canaldechollos": 40286,
-  "chollometro": 90375,
+  "chollometro": 90376,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 134,
@@ -891,6 +891,12 @@
    "origen": "https://t.me/canalninja/184748",
    "message_id": 1069,
    "t": 1796462762
+  },
+  {
+   "asin": "B005OQB91O",
+   "origen": "https://t.me/canalninja/184749",
+   "message_id": 1070,
+   "t": 1796464522
   }
  ],
  "cola": []
