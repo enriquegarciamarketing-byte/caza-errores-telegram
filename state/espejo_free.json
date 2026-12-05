@@ -903,19 +903,15 @@
    "origen": "https://t.me/hotdealsspain/435",
    "message_id": 1073,
    "t": 1796465545
+  },
+  {
+   "asin": "B0BVKHX1Z2",
+   "origen": "https://t.me/hotdealsspain/436",
+   "message_id": 1074,
+   "t": 1796465725
   }
  ],
  "cola": [
-  {
-   "asin": "B0C1CQZZV5",
-   "segunda": false,
-   "t": 1796465390,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 435,
-    "texto": "Mochila American Tourister Urban Track por 38,25€ (antes 85€ -55%) (Ad)\n\nhttps://amzn.to/48WJB8y"
-   }
-  },
   {
    "asin": "B0BVKHX1Z2",
    "segunda": false,
