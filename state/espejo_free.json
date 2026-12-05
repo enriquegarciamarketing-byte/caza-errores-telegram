@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184760,
-  "canaldescuentos": 47609,
+  "canalninja": 184761,
+  "canaldescuentos": 47610,
   "canaldechollos": 40286,
-  "chollometro": 90390,
+  "chollometro": 90391,
   "Chollos": 20965,
-  "erroresychollos": 148,
-  "erroresychollospeques": 138,
-  "hotdealsspain": 443
+  "erroresychollos": 149,
+  "erroresychollospeques": 139,
+  "hotdealsspain": 445
  },
  "publicados": [
   {
@@ -987,7 +987,34 @@
    "origen": "https://t.me/canaldescuentos/47610",
    "message_id": 1092,
    "t": 1796484758
+  },
+  {
+   "asin": "B0CDXYWVGQ",
+   "origen": "https://t.me/hotdealsspain/444",
+   "message_id": 1095,
+   "t": 1796487295
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0CDXYWVGQ",
+   "segunda": false,
+   "t": 1796487142,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 444,
+    "texto": "Aspiradora Philips Avent SCH401/00 por 13,60€ (antes 24,99€ -46%) (Ad)\n\nhttps://amzn.to/49lx3b7"
+   }
+  },
+  {
+   "asin": "B07GKB3K6L",
+   "segunda": false,
+   "t": 1796487143,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 445,
+    "texto": "Tefal 5 Segundos por 30,50€ (antes 53€ -42%) (Ad)\n\nhttps://amzn.to/4jwlPVz"
+   }
+  }
+ ]
 }
