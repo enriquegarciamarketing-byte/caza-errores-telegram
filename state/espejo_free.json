@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 148,
   "erroresychollospeques": 134,
-  "hotdealsspain": 437
+  "hotdealsspain": 439
  },
  "publicados": [
   {
@@ -927,7 +927,24 @@
    "origen": "https://t.me/hotdealsspain/438",
    "message_id": 1079,
    "t": 1796472413
+  },
+  {
+   "asin": "B081BHSZ2V",
+   "origen": "https://t.me/hotdealsspain/439",
+   "message_id": 1080,
+   "t": 1796472612
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B081BHSZ2V",
+   "segunda": false,
+   "t": 1796472431,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 439,
+    "texto": "Mochila Grupo Erik escolar Pusheen collection por 23,10€ (antes 42,95€ -46%) (Ad)\n\nhttps://amzn.to/4jWwA43"
+   }
+  }
+ ]
 }
