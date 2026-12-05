@@ -981,18 +981,13 @@
    "origen": "https://t.me/erroresychollospeques/138",
    "message_id": 1091,
    "t": 1796484575
+  },
+  {
+   "asin": "B0F6DHLG14",
+   "origen": "https://t.me/canaldescuentos/47610",
+   "message_id": 1092,
+   "t": 1796484758
   }
  ],
- "cola": [
-  {
-   "asin": "B0H7K6SJ73",
-   "segunda": false,
-   "t": 1796484520,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 138,
-    "texto": "🤑 CHOLLAZO\n\n🎮 EA SPORTS FC™ 27 Edición Estándar| Xbox Series X| Disco\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 16:28 del 05/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
-   }
-  }
- ]
+ "cola": []
 }
