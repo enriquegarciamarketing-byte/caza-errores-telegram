@@ -7,8 +7,8 @@
    "estado": "error"
   }
  },
- "ultima_revision": 1796479550.403763,
- "revisado": "2026-12-05T14:05:50.403763+00:00",
+ "ultima_revision": 1796479952.619867,
+ "revisado": "2026-12-05T14:12:32.619867+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47524484757"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47528567280"
   },
   {
    "nombre": "Agotados de Caza Chollos",
