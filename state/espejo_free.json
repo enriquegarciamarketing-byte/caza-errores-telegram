@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 149,
   "erroresychollospeques": 141,
-  "hotdealsspain": 445
+  "hotdealsspain": 447
  },
  "publicados": [
   {
@@ -1029,7 +1029,24 @@
    "origen": "https://t.me/hotdealsspain/446",
    "message_id": 1102,
    "t": 1796494305
+  },
+  {
+   "asin": "B0F2YJ13QX",
+   "origen": "https://t.me/hotdealsspain/447",
+   "message_id": 1103,
+   "t": 1796494504
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0F2YJ13QX",
+   "segunda": false,
+   "t": 1796494321,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 447,
+    "texto": "Recortadora Braun Todo Uno Series 3 por 22,01€ (antes 37,99€ -42%) (Ad)\n\nhttps://amzn.to/4joPcdL"
+   }
+  }
+ ]
 }
