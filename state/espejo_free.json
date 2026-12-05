@@ -993,19 +993,15 @@
    "origen": "https://t.me/hotdealsspain/444",
    "message_id": 1095,
    "t": 1796487295
+  },
+  {
+   "asin": "B07GKB3K6L",
+   "origen": "https://t.me/hotdealsspain/445",
+   "message_id": 1096,
+   "t": 1796487475
   }
  ],
  "cola": [
-  {
-   "asin": "B0CDXYWVGQ",
-   "segunda": false,
-   "t": 1796487142,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 444,
-    "texto": "Aspiradora Philips Avent SCH401/00 por 13,60€ (antes 24,99€ -46%) (Ad)\n\nhttps://amzn.to/49lx3b7"
-   }
-  },
   {
    "asin": "B07GKB3K6L",
    "segunda": false,
