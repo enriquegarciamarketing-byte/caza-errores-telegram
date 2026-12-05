@@ -4,8 +4,8 @@
   "erroresycholloswarehouse": 70,
   "ErroresRutaYChollos": 359,
   "erroresychollosropa": 197,
-  "erroresychollosbasicos": 203,
-  "ZorroAhorrador": 498
+  "erroresychollosbasicos": 204,
+  "ZorroAhorrador": 499
  },
  "publicados": [
   {
@@ -1950,8 +1950,25 @@
     "origen": "https://t.me/erroresychollosropa/196",
     "message_id": 1085,
     "t": 1796479933
+   },
+   {
+    "asin": "B0FXY41B2K",
+    "origen": "https://t.me/erroresychollosbasicos/204",
+    "message_id": 1093,
+    "t": 1796484950
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B0FXY41B2K",
+    "segunda": false,
+    "t": 1796484613,
+    "post": {
+     "canal": "erroresychollosbasicos",
+     "id": 204,
+     "texto": "🏃 Recado barato\n\n🏋️ Nestlé Fitness 0% Barritas Pack de 16\n📦 Pack de 16 · 0,64 €/ud\n\n🅰️ Vendido por Amazon\n\nPrecio en Amazon.es a las 15:49 del 05/12 (hora de Madrid). Puede cambiar; se aplica el que aparezca en Amazon.es al comprar."
+    }
+   }
+  ]
  }
 }
