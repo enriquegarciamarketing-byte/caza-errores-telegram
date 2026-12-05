@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184748,
+  "canalninja": 184749,
   "canaldescuentos": 47606,
   "canaldechollos": 40286,
-  "chollometro": 90376,
+  "chollometro": 90377,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 134,
-  "hotdealsspain": 434
+  "hotdealsspain": 436
  },
  "publicados": [
   {
@@ -897,7 +897,34 @@
    "origen": "https://t.me/canalninja/184749",
    "message_id": 1070,
    "t": 1796464522
+  },
+  {
+   "asin": "B0C1CQZZV5",
+   "origen": "https://t.me/hotdealsspain/435",
+   "message_id": 1073,
+   "t": 1796465545
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0C1CQZZV5",
+   "segunda": false,
+   "t": 1796465390,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 435,
+    "texto": "Mochila American Tourister Urban Track por 38,25€ (antes 85€ -55%) (Ad)\n\nhttps://amzn.to/48WJB8y"
+   }
+  },
+  {
+   "asin": "B0BVKHX1Z2",
+   "segunda": false,
+   "t": 1796465391,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 436,
+    "texto": "Polaroid Pld 4139/S Gafas por 28,96€ (antes 59€ -51%) (Ad)\n\nhttps://amzn.to/4A1uo0M"
+   }
+  }
+ ]
 }
