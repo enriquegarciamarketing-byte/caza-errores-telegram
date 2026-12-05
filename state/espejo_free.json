@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184763,
+  "canalninja": 184764,
   "canaldescuentos": 47611,
   "canaldechollos": 40286,
   "chollometro": 90393,
@@ -1017,18 +1017,13 @@
    "origen": "https://t.me/canaldescuentos/47611",
    "message_id": 1100,
    "t": 1796491479
+  },
+  {
+   "asin": "B0G441JJWG",
+   "origen": "https://t.me/erroresychollospeques/141",
+   "message_id": 1101,
+   "t": 1796492004
   }
  ],
- "cola": [
-  {
-   "asin": "B0FK5T1GV7",
-   "segunda": false,
-   "t": 1796491381,
-   "post": {
-    "canal": "canaldescuentos",
-    "id": 47611,
-    "texto": "SUPERTHINGS❗️⚡️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Superthings Kazoom Power solo 9,2€ ❗️⚡️️ (PVP: 16,9€)\n\n✨ Buen precio para este vehículo de batalla policía SUPERTHINGS KAZOOM POWER. Incluye 1 Battle Vehicle, 2 Superthings exclusivos y 1 proyectil para recrear emocionantes enfrentamientos. Vendido y enviado por Amazon.\n\n🛡 https://michollo.to/sCLFi\n\n◾️ michollo.com\n♦️ @canaldechollos / @canalninja"
-   }
-  }
- ]
+ "cola": []
 }
