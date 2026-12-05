@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184761,
+  "canalninja": 184762,
   "canaldescuentos": 47610,
   "canaldechollos": 40286,
   "chollometro": 90391,
@@ -999,18 +999,13 @@
    "origen": "https://t.me/hotdealsspain/445",
    "message_id": 1096,
    "t": 1796487475
+  },
+  {
+   "asin": "B0HG53VH6T",
+   "origen": "https://t.me/chollometro/90392",
+   "message_id": 1097,
+   "t": 1796488961
   }
  ],
- "cola": [
-  {
-   "asin": "B07GKB3K6L",
-   "segunda": false,
-   "t": 1796487143,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 445,
-    "texto": "Tefal 5 Segundos por 30,50€ (antes 53€ -42%) (Ad)\n\nhttps://amzn.to/4jwlPVz"
-   }
-  }
- ]
+ "cola": []
 }
