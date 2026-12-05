@@ -3,7 +3,7 @@
   "erroresychollos": 148,
   "erroresycholloswarehouse": 70,
   "ErroresRutaYChollos": 359,
-  "erroresychollosropa": 196,
+  "erroresychollosropa": 197,
   "erroresychollosbasicos": 203,
   "ZorroAhorrador": 498
  },
@@ -1597,6 +1597,12 @@
    "origen": "https://t.me/erroresychollosropa/197",
    "message_id": 756,
    "t": 1796481974
+  },
+  {
+   "asin": "B0CMD7LTPC",
+   "origen": "https://t.me/ZorroAhorrador/499",
+   "message_id": 757,
+   "t": 1796482375
   }
  ],
  "sin_vista": [],
