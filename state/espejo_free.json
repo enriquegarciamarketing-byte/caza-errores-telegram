@@ -3,11 +3,11 @@
   "canalninja": 184746,
   "canaldescuentos": 47605,
   "canaldechollos": 40286,
-  "chollometro": 90370,
+  "chollometro": 90371,
   "Chollos": 20964,
   "erroresychollos": 148,
   "erroresychollospeques": 132,
-  "hotdealsspain": 431
+  "hotdealsspain": 433
  },
  "publicados": [
   {
@@ -861,7 +861,34 @@
    "origen": "https://t.me/chollometro/90371",
    "message_id": 1063,
    "t": 1796457759
+  },
+  {
+   "asin": "B0GV1G8QRF",
+   "origen": "https://t.me/hotdealsspain/432",
+   "message_id": 1065,
+   "t": 1796457956
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0GV1G8QRF",
+   "segunda": false,
+   "t": 1796457841,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 432,
+    "texto": "Freidora de aire MOVA Aeroglass AF20 Pro powered by por 79,99€ (antes 139€ -42%) (Ad)\n\nhttps://amzn.to/4tL1h0A"
+   }
+  },
+  {
+   "asin": "B0B96L5S3B",
+   "segunda": false,
+   "t": 1796457921,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 433,
+    "texto": "mixsoon Tónico Centella Asiática de 5.07 fl oz / por 12,80€ (antes 21,99€ -42%) (Ad)\n\nhttps://amzn.to/4Bcme6K"
+   }
+  }
+ ]
 }
