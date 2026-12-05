@@ -2,27 +2,27 @@
  "problemas": {
   "AZ News": {
    "desde": 1796450668.3431,
-   "avisado": 1796457909.649622,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.2 h (máximo 2 h)",
+   "avisado": 1796458729.420412,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.4 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796457974.993348,
- "revisado": "2026-12-05T08:06:14.993348+00:00",
+ "ultima_revision": 1796458729.420412,
+ "revisado": "2026-12-05T08:18:49.420412+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47421889429"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47468107247"
   },
   {
    "nombre": "Vigía de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47421794823"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47467987465"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -77,7 +77,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.2 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.4 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47475863190"
   },
   {
@@ -85,7 +85,7 @@
    "repo": "azp-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47426753056"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47469423358"
   }
  ]
 }
