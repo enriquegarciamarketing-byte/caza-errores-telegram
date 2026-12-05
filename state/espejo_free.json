@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 148,
   "erroresychollospeques": 137,
-  "hotdealsspain": 441
+  "hotdealsspain": 443
  },
  "publicados": [
   {
@@ -963,7 +963,24 @@
    "origen": "https://t.me/hotdealsspain/442",
    "message_id": 1088,
    "t": 1796483657
+  },
+  {
+   "asin": "B07V4MCGRG",
+   "origen": "https://t.me/hotdealsspain/443",
+   "message_id": 1089,
+   "t": 1796483855
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B07V4MCGRG",
+   "segunda": false,
+   "t": 1796483673,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 443,
+    "texto": "Mochila Kipling Supertaboo Mediana por 17,94€ (antes 29,90€ -40%) (Ad)\n\nhttps://amzn.to/3Y9Bao0"
+   }
+  }
+ ]
 }
