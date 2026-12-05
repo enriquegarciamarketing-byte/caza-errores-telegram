@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 148,
   "erroresychollospeques": 136,
-  "hotdealsspain": 439
+  "hotdealsspain": 441
  },
  "publicados": [
   {
@@ -939,7 +939,24 @@
    "origen": "https://t.me/hotdealsspain/440",
    "message_id": 1083,
    "t": 1796476277
+  },
+  {
+   "asin": "B0G5YCDL21",
+   "origen": "https://t.me/hotdealsspain/441",
+   "message_id": 1084,
+   "t": 1796476472
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0G5YCDL21",
+   "segunda": false,
+   "t": 1796476288,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 441,
+    "texto": "Philips Sonicare Serie 2100 por 22,99€ (antes 34,99€ -34%) (Ad)\n\nhttps://amzn.to/4B8SF6a"
+   }
+  }
+ ]
 }
