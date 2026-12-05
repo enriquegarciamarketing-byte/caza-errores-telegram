@@ -867,19 +867,15 @@
    "origen": "https://t.me/hotdealsspain/432",
    "message_id": 1065,
    "t": 1796457956
+  },
+  {
+   "asin": "B0B96L5S3B",
+   "origen": "https://t.me/hotdealsspain/433",
+   "message_id": 1066,
+   "t": 1796458136
   }
  ],
  "cola": [
-  {
-   "asin": "B0GV1G8QRF",
-   "segunda": false,
-   "t": 1796457841,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 432,
-    "texto": "Freidora de aire MOVA Aeroglass AF20 Pro powered by por 79,99€ (antes 139€ -42%) (Ad)\n\nhttps://amzn.to/4tL1h0A"
-   }
-  },
   {
    "asin": "B0B96L5S3B",
    "segunda": false,
