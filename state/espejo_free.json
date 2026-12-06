@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184796,
+  "canalninja": 184797,
   "canaldescuentos": 47619,
   "canaldechollos": 40288,
-  "chollometro": 90436,
+  "chollometro": 90437,
   "Chollos": 20966,
   "erroresychollos": 155,
   "erroresychollospeques": 155,
@@ -1215,18 +1215,13 @@
    "origen": "https://t.me/erroresychollospeques/155",
    "message_id": 1146,
    "t": 1796585336
+  },
+  {
+   "asin": "B0DGHHTQB8",
+   "origen": "https://t.me/hotdealsspain/468",
+   "message_id": 1148,
+   "t": 1796588003
   }
  ],
- "cola": [
-  {
-   "asin": "B09HMT2H32",
-   "segunda": false,
-   "t": 1796585301,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 155,
-    "texto": "🔥 OFERTAZA\n\n📦 Monopoly Juegos de Mesa Naruto\n\n🅰️ Vendido por Amazon\n\nPrecio a las 20:28 del 06/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
