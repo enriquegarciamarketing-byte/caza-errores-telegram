@@ -204,3 +204,19 @@ class Aprendizaje(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CazadoTest(unittest.TestCase):
+    def test_cazado_y_agotado_en_caza_errores(self):
+        import votos
+        state = {"votos": {}}
+        markup = {"inline_keyboard": [[{"text": "🛒 Comprar en Amazon", "url": "https://amazon.es/dp/X"}],
+                                      votos.row_premium()]}
+        msg = {"chat": {"id": -100123}, "message_id": 9, "reply_markup": markup}
+        cbs = [{"id": "1", "data": votos.CAZADO, "from": {"id": 1}, "message": msg},
+               {"id": "2", "data": votos.CAZADO, "from": {"id": 2}, "message": msg},
+               {"id": "3", "data": votos.AGOTADO, "from": {"id": 3}, "message": msg}]
+        self.assertEqual(votos.handle(None, state, cbs, dry=True, log=lambda m: None), 3)
+        self.assertEqual(votos.counts_for(state["votos"], "-100123", 9), (2, 1))
+        fila = votos.with_votes(markup, 2, 1)["inline_keyboard"][-1]
+        self.assertEqual([b["text"] for b in fila], ["🦅 Cazado (2)", "🛑 Agotado (1)"])

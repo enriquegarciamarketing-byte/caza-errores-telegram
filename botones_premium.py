@@ -4,6 +4,7 @@ de Amazon y se queda el de Caza Chollos."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -25,17 +26,29 @@ def _whatsapp() -> dict | None:
     return None
 
 
-def teclado(link: str) -> dict:
+def _fila_votos(message_id: int | None) -> list[dict]:
+    """06/12/2026, Enrique: «🦅 Cazado» y «🛑 Agotado» al final de cada post, con el recuento que haya."""
+    import votos
+    cazados = agotados = 0
+    if message_id:
+        chat = os.environ.get("PREMIUM_CHAT_ID", "").strip() or os.environ.get("TELEGRAM_CHAT_ID", "").strip() \
+            or "-1004494143183"
+        cazados, agotados = votos.counts_for(votos.load_store().get("votos"), chat, message_id)
+    return votos.row_premium(cazados, agotados)
+
+
+def teclado(link: str, message_id: int | None = None) -> dict:
     rows = [[{"text": "🛒 Comprar en Amazon", "url": link, "style": "success"}]]
     wa = _whatsapp()
     if wa:
         rows.append([wa])
+    rows.append(_fila_votos(message_id))
     return {"inline_keyboard": rows}
 
 
-def teclado_terminado() -> dict | None:
+def teclado_terminado(message_id: int | None = None) -> dict | None:
     wa = _whatsapp()
-    return {"inline_keyboard": [[wa]]} if wa else None
+    return {"inline_keyboard": ([[wa]] if wa else []) + [_fila_votos(message_id)]}
 
 
 def sin_amazon(markup: dict | None) -> dict | None:

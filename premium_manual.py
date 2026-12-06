@@ -270,7 +270,7 @@ def sold_out(message_id: int, token: str) -> int:
                          OUT / f"{name}_agotado.jpg", agotado=True,
                          ref_label=post.get("ref_label", "recomendado"))
     import botones_premium
-    edit_media(token, chat, message_id, card, post["caption"], botones_premium.teclado_terminado(), post)
+    edit_media(token, chat, message_id, card, post["caption"], botones_premium.teclado_terminado(message_id), post)
     post["agotado"] = int(time.time())
     save_state(state)
     print(f"Mensaje {message_id} del premium marcado como AGOTADO")
@@ -305,7 +305,8 @@ def editar(spec: dict, token: str) -> int:
     card = crear_tarjeta(photo_for(post, name), reference, current, post["when"], OUT / f"{name}_editado.jpg",
                          ref_label=post.get("ref_label", "recomendado"))
     import botones_premium
-    markup = botones_premium.teclado_terminado() if post.get("agotado") else botones_premium.teclado(post["link"])
+    markup = botones_premium.teclado_terminado(message_id) if post.get("agotado") \
+        else botones_premium.teclado(post["link"], message_id)
     edit_media(token, chat, message_id, card, post["caption"], markup, post)
     post["editado"] = int(time.time())
     save_state(state)

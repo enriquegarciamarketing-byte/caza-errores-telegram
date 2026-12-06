@@ -252,9 +252,11 @@ class BotonesPremiumTest(unittest.TestCase):
     def test_agotado_quita_amazon_y_deja_caza_chollos(self):
         import botones_premium as bp
         t = bp.teclado("https://www.amazon.es/dp/B0AAAAAAAA?tag=cazachollos0c-21")
-        self.assertEqual(len(t["inline_keyboard"]), 2)
+        self.assertEqual(len(t["inline_keyboard"]), 3)  # Amazon, Caza Chollos y 🦅 Cazado · 🛑 Agotado (06/12/2026)
+        self.assertEqual([b["callback_data"] for b in t["inline_keyboard"][2]], ["voto:cazado", "voto:agotado"])
+        self.assertEqual([b["style"] for b in t["inline_keyboard"][2]], ["success", "danger"])
         fin = bp.sin_amazon(t)
-        self.assertEqual(len(fin["inline_keyboard"]), 1)
+        self.assertEqual(len(fin["inline_keyboard"]), 2)
         self.assertEqual(fin["inline_keyboard"][0][0]["url"], "https://t.me/cazachollos_com")
         self.assertEqual(bp.teclado_terminado(), fin)
 

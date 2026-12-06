@@ -31,6 +31,8 @@ from pathlib import Path
 
 PREFIX = "voto:"
 UP, DOWN = PREFIX + "up", PREFIX + "down"
+# 06/12/2026, Enrique: en Caza Errores, «🦅 Cazado» (lo he comprado, en verde) y «🛑 Agotado» (ya no está, en rojo)
+CAZADO, AGOTADO = PREFIX + "cazado", PREFIX + "agotado"
 KEEP_DAYS = 180  # los votos más viejos se borran de la memoria
 ROOT = Path(__file__).resolve().parent
 FREE_STATE = ROOT / "state" / "canal_nube.json"
@@ -62,15 +64,30 @@ def row(up: int = 0, down: int = 0) -> list[dict]:
             {"text": "👎" + (f" {down}" if down else ""), "callback_data": DOWN}]
 
 
+def row_premium(cazados: int = 0, agotados: int = 0) -> list[dict]:
+    """Fila de Caza Errores: «🦅 Cazado (3)» en verde y «🛑 Agotado (1)» en rojo (el número cuando hay alguno)."""
+    return [{"text": "🦅 Cazado" + (f" ({cazados})" if cazados else ""), "callback_data": CAZADO, "style": "success"},
+            {"text": "🛑 Agotado" + (f" ({agotados})" if agotados else ""), "callback_data": AGOTADO,
+             "style": "danger"}]
+
+
+def is_premium_row(buttons: list) -> bool:
+    return any(str((b or {}).get("callback_data") or "") in (CAZADO, AGOTADO) for b in buttons or [])
+
+
 def is_vote_row(buttons: list) -> bool:
     return any(str((b or {}).get("callback_data") or "").startswith(PREFIX) for b in buttons or [])
 
 
-def with_votes(markup: dict | None, up: int, down: int) -> dict:
+def with_votes(markup: dict | None, up: int, down: int, premium: bool | None = None) -> dict:
     """El teclado del post con la fila de votos puesta al día. Desde el 26/11/2026 va siempre al final (Comprar,
-    WhatsApp, 👍 · 👎); los posts viejos con los votos en medio pasan a este orden en cuanto alguien vota."""
-    rows = [r for r in ((markup or {}).get("inline_keyboard") or []) if not is_vote_row(r)]
-    return {"inline_keyboard": rows + [row(up, down)]}
+    WhatsApp, 👍 · 👎); los posts viejos con los votos en medio pasan a este orden en cuanto alguien vota.
+    En Caza Errores la fila es «🦅 Cazado · 🛑 Agotado» (se nota por los botones que ya lleva el post)."""
+    old = (markup or {}).get("inline_keyboard") or []
+    if premium is None:
+        premium = any(is_premium_row(r) for r in old)
+    rows = [r for r in old if not is_vote_row(r)]
+    return {"inline_keyboard": rows + [row_premium(up, down) if premium else row(up, down)]}
 
 
 # ------------------------------------------------------------------ memoria
@@ -129,7 +146,7 @@ def handle(tg, state: dict, callbacks: list[dict], dry: bool = False, now: float
     done = 0
     for cq in callbacks:
         data = str(cq.get("data") or "")
-        if data not in (UP, DOWN):
+        if data not in (UP, DOWN, CAZADO, AGOTADO):
             continue
         msg = cq.get("message") or {}
         chat, mid, user = msg.get("chat") or {}, msg.get("message_id"), (cq.get("from") or {}).get("id")
@@ -142,24 +159,32 @@ def handle(tg, state: dict, callbacks: list[dict], dry: bool = False, now: float
             post = _free_post(chat, mid)
             if post:
                 entry.update({kk: post[kk] for kk in ("title", "brand", "asin") if post.get(kk)})
-        who, value = fingerprint(user), (1 if data == UP else -1)
+        premium = data in (CAZADO, AGOTADO)
+        if premium:
+            entry["tipo"] = "cazado"
+        who, value = fingerprint(user), (1 if data in (UP, CAZADO) else -1)
         if entry["u"].get(who) == value:
             entry["u"].pop(who)
-            note = "Voto quitado"
+            note = "Quitado"
         else:
             entry["u"][who] = value
-            note = "👍 ¡Apuntado! Así sabemos qué chollos os molan" if value > 0 else \
-                "👎 Apuntado, gracias. Lo tendremos en cuenta"
+            if premium:
+                note = "🦅 ¡Cazado! Enhorabuena, a disfrutarlo" if value > 0 else \
+                    "🛑 Apuntado, gracias por avisar a los demás"
+            else:
+                note = "👍 ¡Apuntado! Así sabemos qué chollos os molan" if value > 0 else \
+                    "👎 Apuntado, gracias. Lo tendremos en cuenta"
         entry["last"] = now
         done += 1
         up, down = counts(entry)
-        _answer(tg, cq, f"{note} · 👍 {up} · 👎 {down}", dry, log)
-        touched[k] = (chat.get("id"), mid, msg.get("reply_markup"))
-    for k, (chat_id, mid, markup) in touched.items():
+        resumen = f"🦅 {up} · 🛑 {down}" if premium else f"👍 {up} · 👎 {down}"
+        _answer(tg, cq, f"{note} · {resumen}", dry, log)
+        touched[k] = (chat.get("id"), mid, msg.get("reply_markup"), premium)
+    for k, (chat_id, mid, markup, premium) in touched.items():
         if not (markup or {}).get("inline_keyboard"):
             log(f"  Votos {k}: el mensaje no trae botones, no toco el teclado")
             continue
-        new = with_votes(markup, *counts(votos.get(k)))
+        new = with_votes(markup, *counts(votos.get(k)), premium=premium)
         if new == markup:
             continue
         if dry or tg is None:
@@ -171,7 +196,8 @@ def handle(tg, state: dict, callbacks: list[dict], dry: bool = False, now: float
             if "not modified" not in str(exc):
                 log(f"  Votos {k}: no he podido poner el contador al día ({exc})")
     if done:
-        up, down = sum(counts(e)[0] for e in votos.values()), sum(counts(e)[1] for e in votos.values())
+        libres = [e for e in votos.values() if e.get("tipo") != "cazado"]
+        up, down = sum(counts(e)[0] for e in libres), sum(counts(e)[1] for e in libres)
         log(f"Votos de la comunidad: {done} nuevos en {len(touched)} posts (en total 👍 {up} · 👎 {down})")
     prune(votos, now)
     return done
@@ -312,7 +338,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Votos 👍/👎 del canal free")
     parser.add_argument("--escuchar", action="store_true", help="escuchar los botones sin parar")
     parser.add_argument("--minutos", type=float, default=345)
+    parser.add_argument("--ejemplo-premium", action="store_true",
+                        help="copia el último post de Caza Errores a tu chat con los botones 🦅 Cazado · 🛑 Agotado")
     args = parser.parse_args()
+    if args.ejemplo_premium:
+        import botones_premium
+        token, admin = os.environ["TELEGRAM_BOT_TOKEN"].strip(), os.environ["ADMIN_CHAT_ID"].strip()
+        chat = os.environ.get("PREMIUM_CHAT_ID", "").strip() or "-1004494143183"
+        posts = json.loads((ROOT / "state" / "premium_manual.json").read_text(encoding="utf-8"))["posts"]
+        post = max((p for p in posts if not p.get("agotado")), key=lambda p: p.get("t") or 0)
+        res = _Telegram(token).call("copyMessage", {"chat_id": admin, "from_chat_id": chat,
+                                                    "message_id": post["message_id"],
+                                                    "reply_markup": botones_premium.teclado(post["link"])})
+        print(f"Ejemplo enviado a tu chat (mensaje {res.get('message_id')}, copia del {post['message_id']})")
+        sys.exit(0)
     if args.escuchar:
         sys.exit(listen(args.minutos, log=lambda m: print(m, flush=True)))
     parser.print_help()

@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       destino:
-        description: "telegram (tu chat con el bot) · whatsapp (tu número)"
+        description: "telegram (top animado a tu chat) · whatsapp (tu número) · botones (ejemplo de Caza Errores con Cazado/Agotado)"
         type: choice
-        options: [telegram, whatsapp]
+        options: [telegram, whatsapp, botones]
         default: telegram
 
 permissions:
@@ -31,8 +31,11 @@ jobs:
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
           WHATSAPP_TEST_TO: ${{ secrets.WHATSAPP_TEST_TO }}
+          PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
         run: |
-          if [ "${{ inputs.destino }}" = "whatsapp" ]; then
+          if [ "${{ inputs.destino }}" = "botones" ]; then
+            python -u votos.py --ejemplo-premium
+          elif [ "${{ inputs.destino }}" = "whatsapp" ]; then
             python -u resumen_imagen.py output/top.jpg whatsapp --whatsapp
           else
             python -u resumen_imagen.py output/top.jpg cazachollos --privado
