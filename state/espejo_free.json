@@ -6,7 +6,7 @@
   "chollometro": 90419,
   "Chollos": 20965,
   "erroresychollos": 151,
-  "erroresychollospeques": 152,
+  "erroresychollospeques": 153,
   "hotdealsspain": 455
  },
  "publicados": [
@@ -1119,17 +1119,23 @@
    "origen": "https://t.me/hotdealsspain/455",
    "message_id": 1125,
    "t": 1796559274
+  },
+  {
+   "asin": "B0C4FS92SK",
+   "origen": "https://t.me/erroresychollospeques/153",
+   "message_id": 1126,
+   "t": 1796559454
   }
  ],
  "cola": [
   {
-   "asin": "B0G49TGGV4",
+   "asin": "B0C4FS92SK",
    "segunda": false,
-   "t": 1796559161,
+   "t": 1796559440,
    "post": {
-    "canal": "hotdealsspain",
-    "id": 455,
-    "texto": "Ratón Trust Treva por 17,49€ (antes 24,99€ -30%) (Ad)\n\nhttps://amzn.to/4fmtOmZ"
+    "canal": "erroresychollospeques",
+    "id": 153,
+    "texto": "💥 OFERTÓN\n\n🧸 Smoby Guardería de Juguete Baby Care Muñecos\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 13:16 del 06/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
    }
   }
  ]
