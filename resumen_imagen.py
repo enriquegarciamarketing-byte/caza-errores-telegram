@@ -239,6 +239,18 @@ if __name__ == "__main__":
     import sys
     from zoneinfo import ZoneInfo
     ahora = datetime(2026, 11, 25, 23, 59, tzinfo=ZoneInfo("Europe/Madrid"))
+    if "--privado" in sys.argv:  # prueba: el top de ejemplo animado, con su texto, a tu chat con el bot
+        import os
+        import animacion
+        import canal_nube
+        for e in ejemplo:
+            e["url"] = "https://www.amazon.es/dp/B000000000?tag=cazachollos0c-21"
+        texto = canal_nube.build_summary(ejemplo, ahora, test=True)
+        mp4 = crear_video(ejemplo, ahora, Path("output/prueba_top.mp4"))
+        r = animacion.enviar(os.environ["TELEGRAM_BOT_TOKEN"].strip(), os.environ["ADMIN_CHAT_ID"].strip(), mp4, texto)
+        print(f"Top de prueba enviado a tu chat privado (mensaje {r.get('message_id')}, "
+              f"{canal_nube.visible_len(texto)} caracteres)")
+        raise SystemExit(0)
     canal = sys.argv[2] if len(sys.argv) > 2 else "cazachollos"
     out = Path(sys.argv[1])
     print(crear_resumen(ejemplo, ahora, out, canal))
