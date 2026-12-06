@@ -304,8 +304,17 @@ def _altura_cap(font) -> int:
     return -y0
 
 
-def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) -> tuple[Path, "Lienzo"]:
-    """Tarjeta de 1000×1000 con la marca del canal, dentro de su marco de siempre."""
+def _k(t: float | None, a: float, b: float) -> float:
+    """Avance (0-1) de una animación que va de «a» a «b» segundos. Sin t (imagen fija): 1."""
+    import animacion
+    return 1.0 if t is None else animacion.ease((t - a) / (b - a))
+
+
+def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path | None,
+           t: float | None = None) -> tuple:
+    """Tarjeta de 1000×1000 con la marca del canal, dentro de su marco de siempre. Con «t» (segundos) dibuja ese
+    cuadro de la animación: las cifras cuentan hacia arriba, las barras crecen y la píldora entra al final. Los
+    tamaños de letra salen siempre de las cifras finales, así nada salta ni se sale. Sin «out» devuelve la imagen."""
     W = H = 1000
     pal_canal = mc.PALETAS[mc.CANALES[canal][3]]
     rojo_marca = mc.PALETAS["rojo"]["marco"]
@@ -341,7 +350,7 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
     L.texto("ofertas_label", "ofertas", (tx, y0 + 36), TEXTOS[canal]["tile"], _f(27, b"ExtraBold"), DARK, "lt")
     fo = _texto_ajustado(L.d, num(s["ofertas"]), izq[2] - tx - 24, 124, b"Black", True)
     base = y0 + 36 + 34 + 14 + _altura_cap(fo)
-    L.texto("ofertas_num", "ofertas", (tx - 4, base), num(s["ofertas"]), fo, DARK)
+    L.texto("ofertas_num", "ofertas", (tx - 4, base), num(round(s["ofertas"] * _k(t, 0.3, 1.5))), fo, DARK)
     L.texto("ofertas_sub", "ofertas", (tx, base + 13), "esta semana", _f(22, b"SemiBold"), SOFT, "lt")
 
     der = (izq[2] + 26, y0, W - mx, y1)
@@ -360,7 +369,7 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
     importe = num(s["ahorro"]) + "€"
     fa = _texto_ajustado(L.d, importe, der[2] - rx - 30, 124, b"Black", True)
     base = ly + 34 + 14 + _altura_cap(fo)  # misma línea base que el número de ofertas
-    L.texto("ahorro_num", "ahorro", (rx - 4, base), importe, fa, (255, 255, 255))
+    L.texto("ahorro_num", "ahorro", (rx - 4, base), num(s["ahorro"] * _k(t, 0.4, 1.8)) + "€", fa, (255, 255, 255))
     L.texto("ahorro_sub", "ahorro", (rx, base + 13), "Según el precio al publicar · puede cambiar",
             _f(21, b"SemiBold"), (255, 236, 238) if claro else (190, 190, 196), "lt")
 
@@ -384,13 +393,15 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
         L.texto(f"cat_{i}", "categorias", (cx + r + 18, cy), nombre, _f(28, b"ExtraBold"), DARK, "lm")
         bx0, bx1 = mx + 330, W - mx - 112
         L.d.rounded_rectangle((bx0, cy - 9, bx1, cy + 9), 9, fill=PISTA)
-        largo = max(18, round((bx1 - bx0) * n / maximo))
+        kb = _k(t, 1.0 + 0.14 * i, 1.8 + 0.14 * i)
+        largo = max(18, round((bx1 - bx0) * n / maximo * kb))
         barra = mc._degradado(largo, 18, *rojo_marca)
         mk = Image.new("L", (largo * 4, 72), 0)
         ImageDraw.Draw(mk).rounded_rectangle((0, 0, largo * 4 - 1, 71), 36, fill=255)
         L.im.paste(barra, (bx0, round(cy - 9)), mk.resize((largo, 18), Image.LANCZOS))
         L.marca(f"barra_{i}", "categorias", (bx0, cy - 9, bx1, cy + 9))
-        L.texto(f"cat_n_{i}", "categorias", (W - mx - 30, cy), num(n), _f(38, b"Black", True), DARK, "rm")
+        L.texto(f"cat_n_{i}", "categorias", (W - mx - 30, cy), num(round(n * kb)), _f(38, b"Black", True), DARK,
+                "rm")
     if not top:
         L.texto("vacio", "categorias", (W / 2, (cy0 + cy1) / 2), "Semana tranquila", _f(30, b"Bold"), GREY, "mm")
 
@@ -407,7 +418,8 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
     total = sum(n for n in gente.values() if n is not None)
     ft = _f(92, b"Black", True)
     base = my0 + 28 + 36 + 16 + _altura_cap(ft)
-    L.texto("com_total", "comunidad", (mx + 26, base), num(total) if total else "—", ft, acento)
+    L.texto("com_total", "comunidad", (mx + 26, base), num(round(total * _k(t, 1.6, 2.6))) if total else "—", ft,
+            acento)
     detalle = " · ".join(f"{n} {num(v)}" for n, v in (("Caza Errores", gente.get("caza_errores")),
                                                     ("Caza Chollos", gente.get("cazachollos")),
                                                     ("WhatsApp", gente.get("whatsapp"))) if v is not None)
@@ -418,9 +430,17 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
     pw = L.d.textlength(pill, font=fp) + 60
     pc = base - _altura_cap(ft) / 2
     pbox = (W - mx - 30 - pw, pc - 34, W - mx - 30, pc + 34)
-    _degradado_redondo(L.im, pbox, 34, rojo_marca, (150, 20, 40))
     L.marca("pildora", "comunidad", pbox)
-    L.d.text(((pbox[0] + pbox[2]) / 2, (pbox[1] + pbox[3]) / 2 + 1), pill, font=fp, fill="white", anchor="mm")
+    import animacion
+    kp = 1.0 if t is None else animacion.back((t - 2.5) / 0.45)
+    if t is None or t >= 2.5:
+        cxp, cyp = (pbox[0] + pbox[2]) / 2, (pbox[1] + pbox[3]) / 2
+        hw, hh = (pbox[2] - pbox[0]) / 2 * kp, 34 * kp
+        if hw > 40:
+            _degradado_redondo(L.im, (cxp - hw, cyp - hh, cxp + hw, cyp + hh), max(2, round(34 * kp)), rojo_marca,
+                               (150, 20, 40))
+            L.d.text((cxp, cyp + 1), pill, font=_f(max(8, round(36 * kp)), b"Black", True), fill="white",
+                     anchor="mm")
 
     # ---- Pie: el otro canal, con su color
     fy0, fy1 = 928, 984
@@ -438,7 +458,19 @@ def imagen(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) 
             (255, 255, 255) if TEXTOS[canal]["pie_paleta"] == "rojo" else mc.ROJO_IZQ, "rm")
 
     final = mc.enmarcar_canal(L.im, canal)
+    if out is None:
+        return final, L
     return mc.guardar(final, out, quality=95), L
+
+
+ANIM_FPS, ANIM_DUR, ANIM_PAUSA = 20, 3.2, 2.8
+
+
+def video(canal: str, datos: dict, gente: dict, nuevos: int | None, out: Path) -> Path:
+    """La tarjeta animada en MP4 (se ve como GIF en Telegram): cuenta, barras, píldora y luego se queda quieta."""
+    import animacion
+    cuadros = (imagen(canal, datos, gente, nuevos, None, i / ANIM_FPS)[0] for i in range(int(ANIM_DUR * ANIM_FPS) + 1))
+    return animacion.mp4(cuadros, out, ANIM_FPS, pausa=ANIM_PAUSA)
 
 
 def revisar(L: "Lienzo") -> list[str]:
@@ -597,12 +629,21 @@ def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = No
                 if privado:
                     hora = "00:05" if RETRASO[canal] else "23:59"
                     texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]} a las {hora}</b>\n\n" + texto
-                import imagen_publica  # imagen dentro del texto, como Chollometro
                 destino = admin if privado else CHATS[canal]
                 botones = BOTONES.get(canal)
                 extra = {"reply_markup": {"inline_keyboard": botones}} if botones else {}
-                msg = imagen_publica.enviar(tg, destino, foto, texto, extra.get("reply_markup"), f"semana-{canal}") \
-                    or tg.send_photo(destino, foto, texto, extra)
+                msg = None
+                try:  # 06/12/2026, Enrique: la tarjeta animada (se ve como GIF); si falla, la imagen fija
+                    import animacion
+                    mp4 = video(canal, datos, gente, nuevos, OUT / f"resumen_{canal}.mp4")
+                    msg = animacion.enviar(os.environ["TELEGRAM_BOT_TOKEN"].strip(), destino, mp4, texto,
+                                           extra.get("reply_markup"))
+                except Exception as exc:
+                    print(f"{NOMBRES[canal]}: sin animación ({exc}); va la imagen fija", file=sys.stderr)
+                if msg is None:
+                    import imagen_publica  # imagen dentro del texto, como Chollometro
+                    msg = imagen_publica.enviar(tg, destino, foto, texto, extra.get("reply_markup"),
+                                                f"semana-{canal}") or tg.send_photo(destino, foto, texto, extra)
                 print(f"{NOMBRES[canal]}: enviado {'a tu chat privado' if privado else 'al canal'} "
                       f"(mensaje {msg.get('message_id')})")
             if not privado and not solo:
