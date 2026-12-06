@@ -239,6 +239,24 @@ if __name__ == "__main__":
     import sys
     from zoneinfo import ZoneInfo
     ahora = datetime(2026, 11, 25, 23, 59, tzinfo=ZoneInfo("Europe/Madrid"))
+    if "--whatsapp" in sys.argv:  # prueba: el top animado a tu número de WhatsApp (nunca al canal)
+        import os
+        import whatsapp as wa
+        token = os.environ["WHAPI_TOKEN"].strip()
+        to = (os.environ.get("WHATSAPP_TEST_TO") or "").strip()
+        if not to:
+            raise SystemExit("Falta el secreto WHATSAPP_TEST_TO (tu número), no mando nada")
+        for e in ejemplo:
+            e["url"] = "https://www.amazon.es/dp/B000000000"
+        texto = "🧪 PRUEBA · top animado\n\n" + wa.build_text(ejemplo, ahora)
+        mp4 = crear_video(ejemplo, ahora, Path("output/prueba_top_wa.mp4"), "whatsapp")
+        for gif in (True, False):
+            try:
+                r = wa.send_video(token, to, mp4, texto if gif else "🧪 La misma prueba como vídeo normal", gif=gif)
+                print(f"WhatsApp ({'gif' if gif else 'vídeo'}): enviado ({str(r)[:160]})")
+            except Exception as exc:
+                print(f"WhatsApp ({'gif' if gif else 'vídeo'}): no ha salido ({exc})")
+        raise SystemExit(0)
     if "--privado" in sys.argv:  # prueba: el top de ejemplo animado, con su texto, a tu chat con el bot
         import os
         import animacion

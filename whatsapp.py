@@ -184,6 +184,21 @@ def send_image(token: str, to: str, image: Path, caption: str = "") -> dict:
     return _request("POST", "/messages/image", token, b"".join(parts), f"multipart/form-data; boundary={boundary}")
 
 
+def send_video(token: str, to: str, video: Path, caption: str = "", gif: bool = True) -> dict:
+    """MP4 corto. gif=True: se reproduce solo y en bucle, como un GIF (endpoint /messages/gif de Whapi);
+    gif=False: vídeo normal (/messages/video)."""
+    boundary = uuid.uuid4().hex
+    parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"to\"\r\n\r\n{to}\r\n".encode()]
+    if caption:
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n".encode()
+                     + caption.encode() + b"\r\n")
+    parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"media\"; filename=\"{video.name}\"\r\n"
+                 f"Content-Type: video/mp4\r\n\r\n".encode() + video.read_bytes() + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    return _request("POST", "/messages/gif" if gif else "/messages/video", token, b"".join(parts),
+                    f"multipart/form-data; boundary={boundary}", timeout=90)
+
+
 def send_image_url(token: str, to: str, url: str, caption: str = "") -> dict:
     return _json("POST", "/messages/image", token, {"to": to, "media": url, "caption": caption})
 

@@ -1,8 +1,15 @@
 name: Prueba de animaciones
 
-# Solo a mano: manda a tu chat con el bot el top 5 de ejemplo animado con su texto (nunca al canal).
+# Solo a mano: el top 5 de ejemplo animado con su texto a tu chat con el bot de Telegram o a tu número de
+# WhatsApp (secreto WHATSAPP_TEST_TO). Nunca a los canales.
 on:
   workflow_dispatch:
+    inputs:
+      destino:
+        description: "telegram (tu chat con el bot) · whatsapp (tu número)"
+        type: choice
+        options: [telegram, whatsapp]
+        default: telegram
 
 permissions:
   contents: read
@@ -18,8 +25,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Top 5 de ejemplo a tu chat
+      - name: Top 5 de ejemplo
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
-        run: python -u resumen_imagen.py output/top.jpg cazachollos --privado
+          WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
+          WHATSAPP_TEST_TO: ${{ secrets.WHATSAPP_TEST_TO }}
+        run: |
+          if [ "${{ inputs.destino }}" = "whatsapp" ]; then
+            python -u resumen_imagen.py output/top.jpg whatsapp --whatsapp
+          else
+            python -u resumen_imagen.py output/top.jpg cazachollos --privado
+          fi
