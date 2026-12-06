@@ -1,11 +1,11 @@
 {
  "ultimo": {
-  "canalninja": 184793,
+  "canalninja": 184794,
   "canaldescuentos": 47618,
   "canaldechollos": 40288,
-  "chollometro": 90434,
+  "chollometro": 90435,
   "Chollos": 20966,
-  "erroresychollos": 151,
+  "erroresychollos": 153,
   "erroresychollospeques": 154,
   "hotdealsspain": 466
  },
@@ -1199,16 +1199,5 @@
    "t": 1796580673
   }
  ],
- "cola": [
-  {
-   "asin": "B0798NZYGP",
-   "segunda": false,
-   "t": 1796580538,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 466,
-    "texto": "Remington Plancha de Pelo My Stylist por 11,99€ (antes 23,99€ -50%) (Ad)\n\nhttps://amzn.to/4jtQGSQ"
-   }
-  }
- ]
+ "cola": []
 }
