@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796530006.771438,
-   "avisado": 1796535444.64221,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
+   "avisado": 1796537258.019085,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796535567.120699,
- "revisado": "2026-12-06T05:39:27.120699+00:00",
+ "ultima_revision": 1796537258.019085,
+ "revisado": "2026-12-06T06:07:38.019085+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -57,7 +57,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47550685555"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47585339703"
   },
   {
    "nombre": "Posts de X",
@@ -77,7 +77,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47596194344"
   },
   {
