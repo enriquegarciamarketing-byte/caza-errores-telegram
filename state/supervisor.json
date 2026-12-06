@@ -1,14 +1,7 @@
 {
- "problemas": {
-  "AZ News": {
-   "desde": 1796559770.029654,
-   "avisado": 1796571602.674283,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 5.4 h (máximo 2 h)",
-   "estado": "aviso"
-  }
- },
- "ultima_revision": 1796571602.674283,
- "revisado": "2026-12-06T15:40:02.674283+00:00",
+ "problemas": {},
+ "ultima_revision": 1796573258.780499,
+ "revisado": "2026-12-06T16:07:38.780499+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +22,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47659781229"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47665324767"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -76,9 +69,9 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 5.4 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47637511143"
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47670124780"
   },
   {
    "nombre": "AZ Pisos",
