@@ -39,7 +39,6 @@ CHECKS = [
     dict(repo="caza-errores-telegram", wf="resumen-noche.yml", nombre="Resumen de la noche", max_h=26),
     dict(repo="caza-errores-telegram", wf="votos.yml", nombre="Votos del canal free", max_h=26),
     dict(repo="caza-errores-telegram", wf="marca-personal.yml", nombre="Posts de X", max_h=26),
-    dict(repo="caza-errores-telegram", wf="domingo.yml", nombre="Post del domingo", max_h=24 * 8),
     dict(repo="caza-errores-telegram", wf="resumen-semanal.yml", nombre="Resumen de la semana", max_h=24 * 8),
     dict(repo="caza-errores-telegram", wf="promo-canales.yml", nombre="Banners entre canales", max_h=3,
          horario=(11, 22)),

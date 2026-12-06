@@ -4,18 +4,17 @@ canal al que se invita.
 
 Piezas:
 - Caza Errores: «sígueme en X» (@Huntzenn), «únete a Caza Chollos» (Telegram) y «únete a Caza Chollos en WhatsApp».
-- Caza Chollos: «sígueme en X» (@Huntzenn) y «únete a Caza Errores».
+- Caza Chollos: «sígueme en X» (@Huntzenn), «únete a Caza Errores» y «únete a WhatsApp» (06/12/2026).
 Cada una sale sola, con su copy corto y un botón que lleva al sitio.
 
-    python promo_canales.py --privado            # las cinco a tu chat con el bot
+    python promo_canales.py --privado            # todas las piezas a tu chat con el bot
     python promo_canales.py --pieza x --canal caza_errores   # publica esa pieza en ese canal
     python promo_canales.py --videos out/        # solo genera los vídeos
     python promo_canales.py --programado         # cron: el banner del día de cada canal, a su hora
 
 Calendario (06/12/2026, Enrique: «que vayan saliendo durante la semana, esporádicos entre los errores y los
-chollos, a modo banner publicitario»): de lunes a sábado, un banner al día en cada canal, a una hora al azar entre
-las 11:00 y las 21:59 (distinta cada día y en cada canal), rotando las piezas de ese canal. El domingo no salen
-(ya están el repaso de las 20:40 y el resumen de la semana).
+chollos, a modo banner publicitario»): todos los días (también el domingo, 06/12/2026), un banner al día en cada canal, a una hora al azar entre
+las 11:00 y las 21:59 (distinta cada día y en cada canal), rotando las piezas de ese canal.
 """
 from __future__ import annotations
 
@@ -81,9 +80,9 @@ PIEZAS = {
         "copy": ("📲 <b>También estamos en WhatsApp</b>\n\n"
                  "Lo mejor del día sin llenaros el móvil de mensajes. Perfecto para pasárselo a la familia o a quien "
                  "no use Telegram 🎁\n\n"
-                 f"👉 {WHATSAPP.removeprefix('https://')}"),
+                 f'👉 <a href="{WHATSAPP}">Únete al canal de WhatsApp</a>'),
         "boton": ("📲 Únete a WhatsApp", WHATSAPP),
-        "canales": ["caza_errores"],
+        "canales": ["caza_errores", "cazachollos"],
     },
     "errores": {
         "kicker": "CANAL GRATIS DE TELEGRAM", "titulo": "Caza Errores", "handle": "t.me/caza_errores",
@@ -98,7 +97,7 @@ PIEZAS = {
     },
 }
 ORDEN = [("caza_errores", "x"), ("caza_errores", "chollos"), ("caza_errores", "whatsapp"),
-         ("cazachollos", "x"), ("cazachollos", "errores")]
+         ("cazachollos", "x"), ("cazachollos", "errores"), ("cazachollos", "whatsapp")]
 
 
 # ---------------------------------------------------------------- dibujo
@@ -415,9 +414,6 @@ def programado() -> int:
     """Cada hora: si el banner de algún canal toca dentro de esta hora, espera a su minuto y lo publica; si una
     ejecución se saltó y la hora ya pasó, lo publica ahora (hasta las 22:30)."""
     ahora = _madrid()
-    if ahora.weekday() == 6:
-        print("Domingo: sin banners.")
-        return 0
     dia = ahora.date().isoformat()
     turnos = sorted((hora_del_dia(c, ahora), c) for c in CHATS)
     estado = 0

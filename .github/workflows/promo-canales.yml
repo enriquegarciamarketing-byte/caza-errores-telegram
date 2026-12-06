@@ -2,21 +2,25 @@ name: Banners entre canales
 
 # Banners animados (06/12/2026, Enrique) que salen de vez en cuando entre los errores y los chollos:
 # - Caza Errores: sígueme en X (@Huntzenn), únete a Caza Chollos y únete a Caza Chollos en WhatsApp.
-# - Caza Chollos: sígueme en X (@Huntzenn) y únete a Caza Errores.
-# De lunes a sábado, uno al día en cada canal a una hora al azar entre las 11:00 y las 21:59, rotando las piezas.
+# - Caza Chollos: sígueme en X (@Huntzenn), únete a Caza Errores y únete a WhatsApp.
+# Todos los días (domingo incluido), uno al día en cada canal a una hora al azar entre las 11:00 y las 21:59, rotando las piezas.
 # Cada hora entra una ejecución: si el banner de un canal toca en esa hora, espera a su minuto y lo publica.
-# A mano: «privado» manda las cinco piezas a tu chat con el bot (nunca al canal).
+# A mano: «privado» manda las piezas a tu chat con el bot (nunca al canal).
 on:
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       modo:
-        description: "privado (las cinco a tu chat) · programado (lo mismo que el cron)"
+        description: "privado (las piezas a tu chat) · programado (lo mismo que el cron)"
         required: true
         type: choice
         options: [privado, programado]
         default: privado
+      pieza:
+        description: "Solo esta pieza en la prueba (vacío = todas): x, chollos, whatsapp, errores"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -34,7 +38,7 @@ jobs:
         id: hoy
         run: |
           H=$(TZ=Europe/Madrid date +%-H); DOW=$(TZ=Europe/Madrid date +%u)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$DOW" = "7" ] || [ "$H" -lt 10 ] || [ "$H" -gt 22 ]; }; then
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 10 ] || [ "$H" -gt 22 ]; }; then
             echo "Fuera de horario ($DOW $H h)"; echo "sigue=no" >> "$GITHUB_OUTPUT"
           else
             echo "sigue=si" >> "$GITHUB_OUTPUT"
@@ -58,7 +62,7 @@ jobs:
           PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.modo }}" = "privado" ]; then
-            python -u promo_canales.py --privado
+            P="${{ inputs.pieza }}"; python -u promo_canales.py --privado ${P:+--pieza "$P"}
           else
             python -u promo_canales.py --programado
           fi
