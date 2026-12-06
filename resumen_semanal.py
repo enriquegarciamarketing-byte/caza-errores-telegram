@@ -504,7 +504,43 @@ BOTONES = {
 }
 
 
-def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = None) -> int:
+# 06/12/2026, Enrique: Caza Errores a las 23:59; Caza Chollos y WhatsApp unos minutos después, para no pisarse con
+# el resumen de la noche del free (que sale a las 23:59). Minutos desde las 23:59 del domingo.
+RETRASO = {"caza_errores": 0, "cazachollos": 6, "whatsapp": 6}
+CANALES = ("caza_errores", "cazachollos", "whatsapp")
+
+
+def _marca() -> dict:
+    return _estado("resumen_semanal.json") or {}
+
+
+def _guardar_marca(m: dict) -> None:
+    """Guarda la marca en el repo en cuanto sale cada canal: si la ejecución se corta, la reserva no repite lo
+    que ya salió. Fuera de GitHub Actions solo se escribe el archivo."""
+    MARCA.parent.mkdir(parents=True, exist_ok=True)
+    texto = json.dumps(m, ensure_ascii=False) + "\n"
+    MARCA.write_text(texto, encoding="utf-8")
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=90)
+    git("config", "user.name", "github-actions[bot]")
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    for i in range(5):
+        git("fetch", "-q", "origin", "main")
+        git("reset", "-q", "--mixed", "origin/main")
+        MARCA.write_text(texto, encoding="utf-8")
+        git("add", "state/resumen_semanal.json")
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            return
+        git("commit", "-qm", "Resumen de la semana publicado [skip ci]")
+        if git("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return
+        time.sleep(2 ** (i + 1))
+    print("No he podido guardar la marca en el repo (lo hará el paso final del workflow)", file=sys.stderr)
+
+
+def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = None,
+             canales: tuple | list | None = None) -> int:
     from scanner import Telegram
     tg = Telegram(os.environ["TELEGRAM_BOT_TOKEN"].strip())
     admin = (os.environ.get("ADMIN_CHAT_ID") or "").strip()
@@ -512,19 +548,29 @@ def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = No
         print("Falta ADMIN_CHAT_ID", file=sys.stderr)
         return 2
     ahora = ahora or _madrid()
+    dia = ahora.date().isoformat()
     datos = datos_semana(ahora)
-    gente = miembros(tg)
-    anterior = _anterior()
-    # Si un canal no se puede leer hoy, se usa la última cifra guardada para que el total no baje de golpe
-    for c, n in gente.items():
-        if n is None and (anterior.get("miembros") or {}).get(c) is not None:
-            gente[c] = int(anterior["miembros"][c])
-    nuevos = crecimiento(gente, anterior)
+    marca = {} if privado else _marca()
+    if not privado and marca.get("semana") == dia and marca.get("miembros"):
+        # Segunda tanda de la misma semana: las mismas cifras de miembros que salieron a las 23:59
+        gente, nuevos = dict(marca["miembros"]), marca.get("nuevos")
+    else:
+        gente = miembros(tg)
+        anterior = marca if not privado else _marca()
+        # Si un canal no se puede leer hoy, se usa la última cifra guardada para que el total no baje de golpe
+        for c, n in gente.items():
+            if n is None and (anterior.get("miembros") or {}).get(c) is not None:
+                gente[c] = int(anterior["miembros"][c])
+        nuevos = crecimiento(gente, anterior)
+        if not privado and not solo:
+            marca = {"semana": dia, "miembros": gente, "nuevos": nuevos, "canales": {},
+                     "ultimo": marca.get("ultimo"), "t": int(time.time())}
+            _guardar_marca(marca)
     total = sum(n for n in gente.values() if n is not None)
     print(f"Semana: Errores {datos['caza_errores']} · Chollos {datos['cazachollos']}")
     print(f"Miembros: {gente} · total {total} · nuevos {nuevos}")
     estado = 0
-    for canal in ("caza_errores", "cazachollos", "whatsapp"):
+    for canal in canales or CANALES:
         if solo and canal != solo:
             continue
         foto, lienzo = imagen(canal, datos, gente, nuevos, OUT / f"resumen_{canal}.jpg")
@@ -545,31 +591,36 @@ def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = No
                 to = wa.target(token, None, datetime.now(), wa.DEFAULT_INVITE, False)
                 wa.send_image(token, to, foto, texto)
                 print("WhatsApp: resumen de la semana publicado")
-                continue
-            if canal == "whatsapp":  # vista previa en Telegram del post de WhatsApp
-                texto = re.sub(r"\*(.+?)\*", r"<b>\1</b>", texto)
-            if privado:
-                texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]} a las 23:59</b>\n\n" + texto
-            import imagen_publica  # imagen dentro del texto, como Chollometro
-            destino = admin if privado else CHATS[canal]
-            botones = BOTONES.get(canal)
-            extra = {"reply_markup": {"inline_keyboard": botones}} if botones else {}
-            msg = imagen_publica.enviar(tg, destino, foto, texto, extra.get("reply_markup"), f"semana-{canal}") \
-                or tg.send_photo(destino, foto, texto, extra)
-            print(f"{NOMBRES[canal]}: enviado {'a tu chat privado' if privado else 'al canal'} "
-                  f"(mensaje {msg.get('message_id')})")
-        except Exception as exc:  # un canal que falla no tumba a los demás
+            else:
+                if canal == "whatsapp":  # vista previa en Telegram del post de WhatsApp
+                    texto = re.sub(r"\*(.+?)\*", r"<b>\1</b>", texto)
+                if privado:
+                    hora = "00:05" if RETRASO[canal] else "23:59"
+                    texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]} a las {hora}</b>\n\n" + texto
+                import imagen_publica  # imagen dentro del texto, como Chollometro
+                destino = admin if privado else CHATS[canal]
+                botones = BOTONES.get(canal)
+                extra = {"reply_markup": {"inline_keyboard": botones}} if botones else {}
+                msg = imagen_publica.enviar(tg, destino, foto, texto, extra.get("reply_markup"), f"semana-{canal}") \
+                    or tg.send_photo(destino, foto, texto, extra)
+                print(f"{NOMBRES[canal]}: enviado {'a tu chat privado' if privado else 'al canal'} "
+                      f"(mensaje {msg.get('message_id')})")
+            if not privado and not solo:
+                marca.setdefault("canales", {})[canal] = dia
+                if all(marca["canales"].get(c) == dia for c in CANALES):
+                    marca["ultimo"] = dia
+                _guardar_marca(marca)
+        except Exception as exc:  # un canal que falla no tumba a los demás (y lo reintenta la reserva)
             print(f"{NOMBRES[canal]}: no he podido publicar ({exc})", file=sys.stderr)
             estado = 1
-    if not privado and not solo:
-        MARCA.parent.mkdir(parents=True, exist_ok=True)
-        MARCA.write_text(json.dumps({"ultimo": ahora.date().isoformat(), "miembros": gente,
-                                     "t": int(time.time())}, ensure_ascii=False) + "\n", encoding="utf-8")
     return estado
 
 
-def ya_publicado(dia: str) -> bool:
-    return (_estado("resumen_semanal.json") or {}).get("ultimo") == dia
+def pendientes(marca: dict, dia: str) -> list[str]:
+    if marca.get("semana") != dia:
+        return list(CANALES)
+    hechos = marca.get("canales") or {}
+    return [c for c in CANALES if hechos.get(c) != dia]
 
 
 def domingo_de_hoy(ahora: datetime) -> datetime | None:
@@ -582,32 +633,36 @@ def domingo_de_hoy(ahora: datetime) -> datetime | None:
 
 
 def programado() -> int:
-    """Varios crons por si GitHub se salta alguno. El primero espera a las 23:59 del domingo y publica; el resto ve
-    la marca y no repite. Si todos llegan tarde, el que entre publica en cuanto arranca (hasta el lunes a las 03:00),
-    siempre con los datos de la semana cerrados a las 23:59 del domingo."""
+    """Varios crons por si GitHub se salta alguno. El primero espera a las 23:59 del domingo y publica Caza Errores;
+    a las 00:05 publica Caza Chollos y WhatsApp. El resto ve la marca (por canal) y no repite. Si todos llegan tarde,
+    el que entre publica lo que falte en cuanto toque (hasta el lunes a las 03:00), siempre con los datos de la
+    semana cerrados a las 23:59 del domingo."""
     ahora = _madrid()
     dom = domingo_de_hoy(ahora)
     if dom is None:
         print(f"Hoy no toca ({ahora:%A %H:%M}); nada que hacer.")
         return 0
     dia = dom.date().isoformat()
-    if ya_publicado(dia):
-        print("El resumen de esta semana ya ha salido.")
+    if not pendientes(_marca(), dia):
+        print("El resumen de esta semana ya ha salido en todos los canales.")
         return 0
     if ahora.weekday() == 6 and ahora.hour < 19:
         print(f"Demasiado pronto ({ahora:%H:%M}); lo publicará un cron posterior.")
         return 0
     objetivo = dom.replace(hour=HORA[0], minute=HORA[1], second=0, microsecond=0)
-    espera = (objetivo - ahora).total_seconds()
-    if espera > 0:
-        print(f"Espero {espera / 60:.0f} min hasta las {HORA[0]}:{HORA[1]:02d}")
-        time.sleep(espera)
-        ahora = _madrid()
-    if ya_publicado(dia):
-        print("Mientras esperaba ya lo publicó otra ejecución.")
-        return 0
-    corte = min(ahora, objetivo + timedelta(seconds=59))  # la semana se cierra el domingo a las 23:59
-    return publicar(False, ahora=corte)
+    corte = objetivo + timedelta(seconds=59)  # la semana se cierra el domingo a las 23:59
+    estado = 0
+    for retraso in sorted(set(RETRASO.values())):
+        hora = objetivo + timedelta(minutes=retraso)
+        espera = (hora - _madrid()).total_seconds()
+        if espera > 0:
+            print(f"Espero {espera / 60:.0f} min hasta las {hora:%H:%M}")
+            time.sleep(espera)
+        tanda = [c for c in pendientes(_marca(), dia) if RETRASO[c] == retraso]
+        if not tanda:
+            continue
+        estado |= publicar(False, ahora=min(_madrid(), corte), canales=tanda)
+    return estado
 
 
 if __name__ == "__main__":

@@ -50,3 +50,38 @@ if __name__ == "__main__":
     test_semana_cuenta_cada_producto_una_vez()
     test_crecimiento_solo_canales_leidos_dos_veces()
     print("OK")
+
+
+def test_programado_errores_a_las_2359_y_chollos_despues(monkeypatch=None):
+    """23:59 Caza Errores; 00:05 Caza Chollos y WhatsApp; nunca repite lo que ya salió; tarde, publica lo que falte."""
+    import resumen_semanal as m
+    reloj = {"t": datetime(2026, 12, 6, 21, 0, tzinfo=ZoneInfo("Europe/Madrid"))}
+    marca = {}
+    llamadas = []
+
+    def publicar(privado, ahora=None, canales=None, **_):
+        llamadas.append((reloj["t"].strftime("%H:%M"), ahora.strftime("%d %H:%M"), tuple(canales)))
+        marca.update({"semana": ahora.date().isoformat(),
+                      "canales": {**marca.get("canales", {}), **{c: ahora.date().isoformat() for c in canales}}})
+        return 0
+
+    orig = (m._madrid, m.time.sleep, m._marca, m.publicar)
+    m._madrid = lambda: reloj["t"]
+    m.time.sleep = lambda s: reloj.__setitem__("t", reloj["t"] + timedelta(seconds=s))
+    m._marca = lambda: dict(marca)
+    m.publicar = publicar
+    try:
+        m.programado()
+        assert llamadas == [("23:59", "06 23:59", ("caza_errores",)),
+                            ("00:05", "06 23:59", ("cazachollos", "whatsapp"))], llamadas
+        llamadas.clear()
+        m.programado()  # otra ejecución (reserva): no repite nada
+        assert llamadas == []
+        # Lunes 00:30 y solo salió Caza Errores: publica al momento lo que falta, con la semana cerrada el domingo
+        marca.clear()
+        marca.update({"semana": "2026-12-06", "canales": {"caza_errores": "2026-12-06"}})
+        reloj["t"] = datetime(2026, 12, 7, 0, 30, tzinfo=ZoneInfo("Europe/Madrid"))
+        m.programado()
+        assert llamadas == [("00:30", "06 23:59", ("cazachollos", "whatsapp"))], llamadas
+    finally:
+        m._madrid, m.time.sleep, m._marca, m.publicar = orig
