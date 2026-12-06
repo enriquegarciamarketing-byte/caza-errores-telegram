@@ -1687,6 +1687,12 @@
    "origen": "https://t.me/erroresychollosropa/205",
    "message_id": 776,
    "t": 1796562714
+  },
+  {
+   "asin": "B0FDL89XDH",
+   "origen": "https://t.me/erroresychollosropa/206",
+   "message_id": 778,
+   "t": 1796564194
   }
  ],
  "sin_vista": [],
@@ -2102,17 +2108,6 @@
     "t": 1796562827
    }
   ],
-  "cola": [
-   {
-    "asin": "B0GFGH5ZFC",
-    "segunda": false,
-    "t": 1796562722,
-    "post": {
-     "canal": "erroresychollosropa",
-     "id": 205,
-     "texto": "🎯 PRECIAZO\n\n👕 Tommy Jeans TJM Reg ESS Polo LS Dm0dm23630 Pack de 1\n\n📏 Talla XL\n🅰️ Vendido por Amazon\n\nPrecio a las 14:11 del 06/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-    }
-   }
-  ]
+  "cola": []
  }
 }
