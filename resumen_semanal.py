@@ -621,8 +621,14 @@ def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = No
                     print("WhatsApp: sin WHAPI_TOKEN, no publico")
                     continue
                 to = wa.target(token, None, datetime.now(), wa.DEFAULT_INVITE, False)
-                wa.send_image(token, to, foto, texto)
-                print("WhatsApp: resumen de la semana publicado")
+                try:  # 06/12/2026, Enrique: también animado en WhatsApp (GIF); si falla, la imagen fija
+                    wa.send_video(token, to, video(canal, datos, gente, nuevos, OUT / f"resumen_{canal}.mp4"), texto,
+                                  gif=True)
+                    print("WhatsApp: resumen de la semana publicado (GIF)")
+                except Exception as exc:
+                    print(f"WhatsApp: el GIF no ha salido ({exc}); va la imagen fija", file=sys.stderr)
+                    wa.send_image(token, to, foto, texto)
+                    print("WhatsApp: resumen de la semana publicado (imagen)")
             else:
                 if canal == "whatsapp":  # vista previa en Telegram del post de WhatsApp
                     texto = re.sub(r"\*(.+?)\*", r"<b>\1</b>", texto)

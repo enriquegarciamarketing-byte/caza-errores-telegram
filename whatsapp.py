@@ -386,7 +386,7 @@ def publish_text(text_html: str, state: dict | None, now: datetime, rules: dict,
 
 def publish_summary(items: list[dict], collage: Path | None, now: datetime, test: bool = False,
                     tag: str = DEFAULT_TAG, invite: str = DEFAULT_INVITE, log=print, state: dict | None = None,
-                    budget: int = 950) -> bool:
+                    budget: int = 950, video: Path | None = None) -> bool:
     """Manda la imagen de cierre y el top del día al canal (o a WHATSAPP_TEST_TO en pruebas).
 
     Nunca lanza excepciones: devuelve True si ha salido y False si no (y lo apunta en el log)."""
@@ -402,7 +402,19 @@ def publish_summary(items: list[dict], collage: Path | None, now: datetime, test
             return False
         to = target(token, state, now, invite, test, log)
         texto = build_text(items, now, tag, test=test)
-        if collage and Path(collage).exists() and len(texto) <= 1024:
+        enviado = False
+        if video and Path(video).exists() and len(texto) <= 1024:
+            # 06/12/2026, Enrique: el top animado como GIF (MP4 por /messages/gif); si falla, la imagen fija
+            try:
+                note_requests(state, now, 1)
+                send_video(token, to, Path(video), texto, gif=True)
+                enviado = True
+                log("  WhatsApp: top animado (GIF)")
+            except Exception as exc:
+                log(f"  WhatsApp: el GIF no ha salido ({exc}); va la imagen fija")
+        if enviado:
+            pass
+        elif collage and Path(collage).exists() and len(texto) <= 1024:
             # 26/11/2026: imagen y texto en el mismo mensaje (una sola petición a Whapi)
             note_requests(state, now, 1)
             send_image(token, to, Path(collage), texto)

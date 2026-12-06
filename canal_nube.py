@@ -2790,7 +2790,15 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
             wa_collage = make_summary_collage(wa_items, now=now, canal="whatsapp") or collage
         except Exception:
             wa_collage = collage
-        whatsapp.publish_summary(wa_items, wa_collage, now,
+        wa_video = None
+        if rules.get("resumen_animado", True):
+            try:
+                import resumen_imagen
+                wa_video = resumen_imagen.crear_video(wa_items, now.astimezone(MADRID),
+                                                      OUTPUT / "resumen_whatsapp.mp4", "whatsapp", len(wa_items))
+            except Exception as exc:
+                log(f"Resumen: sin animación para WhatsApp ({exc})")
+        whatsapp.publish_summary(wa_items, wa_collage, now, video=wa_video,
                                  test=bool(args.test_private), tag=whatsapp.DEFAULT_TAG,  # 02/12/2026: su ID propio
                                  invite=rules.get("whatsapp_invite") or whatsapp.DEFAULT_INVITE, log=log,
                                  state=state, budget=int(rules.get("whatsapp_monthly_budget") or 950))
