@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 151,
   "erroresychollospeques": 153,
-  "hotdealsspain": 455
+  "hotdealsspain": 457
  },
  "publicados": [
   {
@@ -1137,7 +1137,24 @@
    "origen": "https://t.me/hotdealsspain/456",
    "message_id": 1128,
    "t": 1796562647
+  },
+  {
+   "asin": "B0FKT6CZPN",
+   "origen": "https://t.me/hotdealsspain/457",
+   "message_id": 1130,
+   "t": 1796563022
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0FKT6CZPN",
+   "segunda": false,
+   "t": 1796562657,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 457,
+    "texto": "Ufesa TotalChef RK10 Robot Cocina Multifunción por 529,99€ (antes 899,99€ -41%) (Ad)\n\nhttps://amzn.to/49CGFhv"
+   }
+  }
+ ]
 }
