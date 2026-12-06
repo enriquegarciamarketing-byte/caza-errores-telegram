@@ -1,0 +1,76 @@
+name: Resumen de la semana
+
+# Cada domingo a las 23:30 de Madrid (06/12/2026, Enrique), en Caza Errores, Caza Chollos y WhatsApp:
+# imagen con la marca de cada canal + copy con las ofertas de la semana, el ahorro estimado y cuántos somos.
+# - Seis crons repartidos entre las 20:35 y las 23:10 de Madrid en invierno (21:35-00:10 en verano: el último solo
+#   cuenta en invierno), por si GitHub se salta alguno. El primero que entra espera a las 23:30 en punto y publica;
+#   el resto ve la marca (state/resumen_semanal.json) y no repite. Si todos llegan tarde, el que entre antes de las
+#   23:59 publica en cuanto arranca (a las 23:59 sale el resumen de la noche del free).
+# A mano: «privado» manda las tres versiones a tu chat con el bot (nunca al canal); «programado» hace lo mismo que
+# el cron (espera a las 23:30 del domingo); «canal» publica ya.
+on:
+  schedule:
+    - cron: "35 19 * * 0"
+    - cron: "10 20 * * 0"
+    - cron: "45 20 * * 0"
+    - cron: "15 21 * * 0"
+    - cron: "50 21 * * 0"
+    - cron: "10 22 * * 0"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "privado (prueba a tu chat) · programado (espera a las 23:30 del domingo) · canal (publica ya)"
+        required: true
+        type: choice
+        options: [privado, programado, canal]
+        default: privado
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resumen-semanal-${{ github.event_name == 'workflow_dispatch' && inputs.modo == 'privado' && 'prueba' || 'canal' }}
+  cancel-in-progress: false
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Publicar el resumen
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
+          WHAPI_TOKEN: ${{ secrets.WHAPI_TOKEN }}
+          WHATSAPP_CHANNEL_ID: ${{ secrets.WHATSAPP_CHANNEL_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python -u resumen_semanal.py --programado; exit; fi
+          case "${{ inputs.modo }}" in
+            privado) python -u resumen_semanal.py --privado ;;
+            programado) python -u resumen_semanal.py --programado ;;
+            *) python -u resumen_semanal.py ;;
+          esac
+      - name: Guardar la marca y los miembros de la semana
+        if: always()
+        run: |
+          [ -f state/resumen_semanal.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --mixed origin/main
+            git add state/resumen_semanal.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Resumen de la semana publicado [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((2 ** i))
+          done
