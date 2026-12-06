@@ -2,20 +2,20 @@
  "problemas": {
   "AZ News": {
    "desde": 1796590346.818953,
-   "avisado": 1796590346.818953,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.1 h (máximo 2 h)",
+   "avisado": 1796591442.925424,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796590541.664173,
- "revisado": "2026-12-06T20:55:41.664173+00:00",
+ "ultima_revision": 1796591442.925424,
+ "revisado": "2026-12-06T21:10:42.925424+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47652990021"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47687881168"
   },
   {
    "nombre": "Vigía de Caza Chollos",
@@ -36,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47698861304"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47700573329"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -74,10 +74,17 @@
    "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47693552540"
   },
   {
+   "nombre": "Resumen de la semana",
+   "repo": "caza-errores-telegram",
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47701761228"
+  },
+  {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.1 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47687416881"
   },
   {
