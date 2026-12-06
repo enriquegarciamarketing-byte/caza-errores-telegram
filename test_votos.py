@@ -219,4 +219,4 @@ class CazadoTest(unittest.TestCase):
         self.assertEqual(votos.handle(None, state, cbs, dry=True, log=lambda m: None), 3)
         self.assertEqual(votos.counts_for(state["votos"], "-100123", 9), (2, 1))
         fila = votos.with_votes(markup, 2, 1)["inline_keyboard"][-1]
-        self.assertEqual([b["text"] for b in fila], ["🦅 Cazado (2)", "🛑 Agotado (1)"])
+        self.assertEqual([b["text"] for b in fila], ["🦅 Cazado (2)", "⛔️ Agotado (1)"])

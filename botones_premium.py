@@ -27,7 +27,7 @@ def _whatsapp() -> dict | None:
 
 
 def _fila_votos(message_id: int | None) -> list[dict]:
-    """06/12/2026, Enrique: «🦅 Cazado» y «🛑 Agotado» al final de cada post, con el recuento que haya."""
+    """06/12/2026, Enrique: «🦅 Cazado» y «⛔️ Agotado» al final de cada post, con el recuento que haya."""
     import votos
     cazados = agotados = 0
     if message_id:

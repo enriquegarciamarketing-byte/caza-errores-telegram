@@ -31,7 +31,7 @@ from pathlib import Path
 
 PREFIX = "voto:"
 UP, DOWN = PREFIX + "up", PREFIX + "down"
-# 06/12/2026, Enrique: en Caza Errores, «🦅 Cazado» (lo he comprado, en verde) y «🛑 Agotado» (ya no está, en rojo)
+# 06/12/2026, Enrique: en Caza Errores, «🦅 Cazado» (lo he comprado, en verde) y «⛔️ Agotado» (ya no está, en rojo)
 CAZADO, AGOTADO = PREFIX + "cazado", PREFIX + "agotado"
 KEEP_DAYS = 180  # los votos más viejos se borran de la memoria
 ROOT = Path(__file__).resolve().parent
@@ -65,9 +65,9 @@ def row(up: int = 0, down: int = 0) -> list[dict]:
 
 
 def row_premium(cazados: int = 0, agotados: int = 0) -> list[dict]:
-    """Fila de Caza Errores: «🦅 Cazado (3)» en verde y «🛑 Agotado (1)» en rojo (el número cuando hay alguno)."""
+    """Fila de Caza Errores: «🦅 Cazado (3)» en verde y «⛔️ Agotado (1)» en rojo (el número cuando hay alguno)."""
     return [{"text": "🦅 Cazado" + (f" ({cazados})" if cazados else ""), "callback_data": CAZADO, "style": "success"},
-            {"text": "🛑 Agotado" + (f" ({agotados})" if agotados else ""), "callback_data": AGOTADO,
+            {"text": "⛔️ Agotado" + (f" ({agotados})" if agotados else ""), "callback_data": AGOTADO,
              "style": "danger"}]
 
 
@@ -82,7 +82,7 @@ def is_vote_row(buttons: list) -> bool:
 def with_votes(markup: dict | None, up: int, down: int, premium: bool | None = None) -> dict:
     """El teclado del post con la fila de votos puesta al día. Desde el 26/11/2026 va siempre al final (Comprar,
     WhatsApp, 👍 · 👎); los posts viejos con los votos en medio pasan a este orden en cuanto alguien vota.
-    En Caza Errores la fila es «🦅 Cazado · 🛑 Agotado» (se nota por los botones que ya lleva el post)."""
+    En Caza Errores la fila es «🦅 Cazado · ⛔️ Agotado» (se nota por los botones que ya lleva el post)."""
     old = (markup or {}).get("inline_keyboard") or []
     if premium is None:
         premium = any(is_premium_row(r) for r in old)
@@ -170,14 +170,14 @@ def handle(tg, state: dict, callbacks: list[dict], dry: bool = False, now: float
             entry["u"][who] = value
             if premium:
                 note = "🦅 ¡Cazado! Enhorabuena, a disfrutarlo" if value > 0 else \
-                    "🛑 Apuntado, gracias por avisar a los demás"
+                    "⛔️ Apuntado, gracias por avisar a los demás"
             else:
                 note = "👍 ¡Apuntado! Así sabemos qué chollos os molan" if value > 0 else \
                     "👎 Apuntado, gracias. Lo tendremos en cuenta"
         entry["last"] = now
         done += 1
         up, down = counts(entry)
-        resumen = f"🦅 {up} · 🛑 {down}" if premium else f"👍 {up} · 👎 {down}"
+        resumen = f"🦅 {up} · ⛔️ {down}" if premium else f"👍 {up} · 👎 {down}"
         _answer(tg, cq, f"{note} · {resumen}", dry, log)
         touched[k] = (chat.get("id"), mid, msg.get("reply_markup"), premium)
     for k, (chat_id, mid, markup, premium) in touched.items():
@@ -339,7 +339,7 @@ if __name__ == "__main__":
     parser.add_argument("--escuchar", action="store_true", help="escuchar los botones sin parar")
     parser.add_argument("--minutos", type=float, default=345)
     parser.add_argument("--ejemplo-premium", action="store_true",
-                        help="copia el último post de Caza Errores a tu chat con los botones 🦅 Cazado · 🛑 Agotado")
+                        help="copia el último post de Caza Errores a tu chat con los botones 🦅 Cazado · ⛔️ Agotado")
     args = parser.parse_args()
     if args.ejemplo_premium:
         import botones_premium
