@@ -13,16 +13,7 @@
    9
   ],
   "ahorro": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9
+   0
   ],
   "dia": [
    0,
@@ -289,6 +280,11 @@
    "t": 1796516958,
    "slot": "manana",
    "topic": "El bot por dentro"
+  },
+  {
+   "t": 1796577960,
+   "slot": "tarde",
+   "topic": "Ahorro y promos"
   }
  ]
 }
