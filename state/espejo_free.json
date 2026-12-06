@@ -7,7 +7,7 @@
   "Chollos": 20966,
   "erroresychollos": 151,
   "erroresychollospeques": 153,
-  "hotdealsspain": 460
+  "hotdealsspain": 462
  },
  "publicados": [
   {
@@ -1161,7 +1161,24 @@
    "origen": "https://t.me/hotdealsspain/461",
    "message_id": 1136,
    "t": 1796573330
+  },
+  {
+   "asin": "B0CYT1133B",
+   "origen": "https://t.me/hotdealsspain/462",
+   "message_id": 1137,
+   "t": 1796573527
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0CYT1133B",
+   "segunda": false,
+   "t": 1796573392,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 462,
+    "texto": "Jollein Bolso Cambiador de Musgo por 27,47€ (antes 49,99€ -45%) (Ad)\n\nhttps://amzn.to/3YbQsbO"
+   }
+  }
+ ]
 }
