@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184797,
+  "canalninja": 184799,
   "canaldescuentos": 47619,
   "canaldechollos": 40288,
-  "chollometro": 90437,
+  "chollometro": 90439,
   "Chollos": 20966,
   "erroresychollos": 155,
   "erroresychollospeques": 155,
@@ -1229,16 +1229,5 @@
    "t": 1796588202
   }
  ],
- "cola": [
-  {
-   "asin": "B0DXQ6MF9H",
-   "segunda": false,
-   "t": 1796588020,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 469,
-    "texto": "Maleta Joumma Disney Minnie Party Cabina Infantil por 40,03€ (antes 79,99€ -50%) (Ad)\n\nhttps://amzn.to/4js8a3a"
-   }
-  }
- ]
+ "cola": []
 }
