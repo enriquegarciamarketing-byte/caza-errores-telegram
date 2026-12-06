@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796530006.771438,
-   "avisado": 1796537258.019085,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
+   "avisado": 1796539057.458144,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.6 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796537359.243674,
- "revisado": "2026-12-06T06:09:19.243674+00:00",
+ "ultima_revision": 1796539057.458144,
+ "revisado": "2026-12-06T06:37:37.458144+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -77,7 +77,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.1 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.6 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47596194344"
   },
   {
@@ -85,7 +85,7 @@
    "repo": "azp-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47558755599"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47589743534"
   }
  ]
 }
