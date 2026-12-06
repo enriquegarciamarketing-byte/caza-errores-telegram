@@ -1,7 +1,7 @@
 {
  "ultimo": {
   "erroresychollos": 155,
-  "erroresycholloswarehouse": 72,
+  "erroresycholloswarehouse": 73,
   "ErroresRutaYChollos": 366,
   "erroresychollosropa": 208,
   "erroresychollosbasicos": 210,
@@ -1711,6 +1711,12 @@
    "origen": "https://t.me/erroresychollosropa/208",
    "message_id": 781,
    "t": 1796582655
+  },
+  {
+   "asin": "B0DK4BNBW6",
+   "origen": "https://t.me/erroresychollosropa/209",
+   "message_id": 786,
+   "t": 1796599192
   }
  ],
  "sin_vista": [],
