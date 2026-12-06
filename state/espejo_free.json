@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184781,
+  "canalninja": 184783,
   "canaldescuentos": 47615,
   "canaldechollos": 40288,
-  "chollometro": 90419,
+  "chollometro": 90421,
   "Chollos": 20965,
   "erroresychollos": 151,
   "erroresychollospeques": 153,
@@ -1125,18 +1125,13 @@
    "origen": "https://t.me/erroresychollospeques/153",
    "message_id": 1126,
    "t": 1796559454
+  },
+  {
+   "asin": "B0F2G9Y32H",
+   "origen": "https://t.me/canaldescuentos/47616",
+   "message_id": 1127,
+   "t": 1796561777
   }
  ],
- "cola": [
-  {
-   "asin": "B0C4FS92SK",
-   "segunda": false,
-   "t": 1796559440,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 153,
-    "texto": "💥 OFERTÓN\n\n🧸 Smoby Guardería de Juguete Baby Care Muñecos\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 13:16 del 06/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
