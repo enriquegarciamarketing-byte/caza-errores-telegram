@@ -41,6 +41,8 @@ CHECKS = [
     dict(repo="caza-errores-telegram", wf="marca-personal.yml", nombre="Posts de X", max_h=26),
     dict(repo="caza-errores-telegram", wf="domingo.yml", nombre="Post del domingo", max_h=24 * 8),
     dict(repo="caza-errores-telegram", wf="resumen-semanal.yml", nombre="Resumen de la semana", max_h=24 * 8),
+    dict(repo="caza-errores-telegram", wf="promo-canales.yml", nombre="Banners entre canales", max_h=3,
+         horario=(11, 22)),
     # Otros bots: si el token no llega a ese repo, se dice una vez y se sigue.
     dict(repo="az-alertas-bot", wf=None, nombre="AZ News", max_h=2),
     dict(repo="azp-bot", wf=None, nombre="AZ Pisos", max_h=2),

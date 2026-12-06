@@ -1,0 +1,64 @@
+name: Banners entre canales
+
+# Banners animados (06/12/2026, Enrique) que salen de vez en cuando entre los errores y los chollos:
+# - Caza Errores: sígueme en X (@Huntzenn), únete a Caza Chollos y únete a Caza Chollos en WhatsApp.
+# - Caza Chollos: sígueme en X (@Huntzenn) y únete a Caza Errores.
+# De lunes a sábado, uno al día en cada canal a una hora al azar entre las 11:00 y las 21:59, rotando las piezas.
+# Cada hora entra una ejecución: si el banner de un canal toca en esa hora, espera a su minuto y lo publica.
+# A mano: «privado» manda las cinco piezas a tu chat con el bot (nunca al canal).
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "privado (las cinco a tu chat) · programado (lo mismo que el cron)"
+        required: true
+        type: choice
+        options: [privado, programado]
+        default: privado
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promo-canales-${{ github.event_name == 'workflow_dispatch' && inputs.modo == 'privado' && 'prueba' || 'canal' }}
+  cancel-in-progress: false
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: ¿Toca hoy?
+        id: hoy
+        run: |
+          H=$(TZ=Europe/Madrid date +%-H); DOW=$(TZ=Europe/Madrid date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$DOW" = "7" ] || [ "$H" -lt 10 ] || [ "$H" -gt 22 ]; }; then
+            echo "Fuera de horario ($DOW $H h)"; echo "sigue=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "sigue=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.hoy.outputs.sigue == 'si'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.hoy.outputs.sigue == 'si'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.hoy.outputs.sigue == 'si'
+        run: python -m pip install -r requirements.txt
+      - name: Banner
+        if: steps.hoy.outputs.sigue == 'si'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.modo }}" = "privado" ]; then
+            python -u promo_canales.py --privado
+          else
+            python -u promo_canales.py --programado
+          fi
