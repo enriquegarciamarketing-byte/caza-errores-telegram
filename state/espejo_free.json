@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184785,
-  "canaldescuentos": 47616,
+  "canalninja": 184789,
+  "canaldescuentos": 47617,
   "canaldechollos": 40288,
-  "chollometro": 90425,
+  "chollometro": 90430,
   "Chollos": 20966,
   "erroresychollos": 151,
   "erroresychollospeques": 153,
-  "hotdealsspain": 459
+  "hotdealsspain": 460
  },
  "publicados": [
   {
@@ -1155,18 +1155,13 @@
    "origen": "https://t.me/hotdealsspain/459",
    "message_id": 1133,
    "t": 1796566382
+  },
+  {
+   "asin": "B0GQVPSS9X",
+   "origen": "https://t.me/hotdealsspain/461",
+   "message_id": 1136,
+   "t": 1796573330
   }
  ],
- "cola": [
-  {
-   "asin": "B08CX82ZRG",
-   "segunda": false,
-   "t": 1796566248,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 459,
-    "texto": "Kipling Creativity Monedero por 23,94€ (antes 39,90€ -40%) (Ad)\n\nhttps://amzn.to/4zRewxZ"
-   }
-  }
- ]
+ "cola": []
 }
