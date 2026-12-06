@@ -2740,12 +2740,32 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
         collage = make_summary_collage(items, now=now)
     except Exception as exc:
         log(f"Resumen: no he podido hacer la imagen ({exc})")
+    message = None
+    # 06/12/2026, Enrique: el top animado (se ve como GIF) con el texto en el mismo post. Si el texto no cabe en el
+    # pie (1024) o algo falla, sale como antes con la imagen fija.
+    if collage and rules.get("resumen_animado", True) and visible_len(text) <= 1024:
+        try:
+            import animacion
+            import resumen_imagen
+            mp4 = resumen_imagen.crear_video(items, now.astimezone(MADRID), OUTPUT / "resumen.mp4", "cazachollos",
+                                             int(rules.get("summary_size") or 5))
+            if mp4:
+                token = tg.base.split("/bot", 1)[1].rstrip("/")
+                message = animacion.enviar(token, target, mp4, text)
+                log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
+                    "animado y con el texto en el mismo post.")
+        except Exception as exc:
+            log(f"Resumen: sin animación ({exc}); va la imagen fija")
+            message = None
     import imagen_publica  # 30/11/2026: la imagen dentro del texto, como Chollometro (y sin el límite de 1024)
-    message = imagen_publica.enviar(tg, target, collage, text, None, f"resumen-{day.isoformat()}", log) \
-        if collage and rules.get("imagen_en_texto") else None
+    if message is None:
+        message = imagen_publica.enviar(tg, target, collage, text, None, f"resumen-{day.isoformat()}", log) \
+            if collage and rules.get("imagen_en_texto") else None
+        if message:
+            log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
+                "con la imagen dentro del texto.")
     if message:
-        log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
-            "con la imagen dentro del texto.")
+        pass
     elif collage and visible_len(text) <= 1024:
         message = tg.send_photo(target, collage, text)
         log(f"Resumen enviado a {target} (mensaje {message.get('message_id')}) con {len(items)} chollos, "
