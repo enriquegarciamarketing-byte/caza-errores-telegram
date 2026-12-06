@@ -7,7 +7,7 @@
   "Chollos": 20965,
   "erroresychollos": 151,
   "erroresychollospeques": 152,
-  "hotdealsspain": 453
+  "hotdealsspain": 455
  },
  "publicados": [
   {
@@ -1113,7 +1113,24 @@
    "origen": "https://t.me/hotdealsspain/454",
    "message_id": 1124,
    "t": 1796559092
+  },
+  {
+   "asin": "B0G49TGGV4",
+   "origen": "https://t.me/hotdealsspain/455",
+   "message_id": 1125,
+   "t": 1796559274
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0G49TGGV4",
+   "segunda": false,
+   "t": 1796559161,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 455,
+    "texto": "Ratón Trust Treva por 17,49€ (antes 24,99€ -30%) (Ad)\n\nhttps://amzn.to/4fmtOmZ"
+   }
+  }
+ ]
 }
