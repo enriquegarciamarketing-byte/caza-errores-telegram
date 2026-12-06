@@ -282,6 +282,15 @@ def frames(pieza: str) -> list[Image.Image]:
     return out
 
 
+def _ffmpeg() -> str:
+    """El ffmpeg del sistema o, si no hay (los runners de GitHub no lo traen), el de imageio-ffmpeg (pip)."""
+    ruta = shutil.which("ffmpeg")
+    if ruta:
+        return ruta
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def video(canal: str, pieza: str, out: Path) -> Path:
     """MP4 sin sonido y en bucle (Telegram lo muestra como GIF, sin la compresión que mete a los .gif)."""
     import aviso_x
@@ -292,7 +301,7 @@ def video(canal: str, pieza: str, out: Path) -> Path:
         for i, fr in enumerate(cuadros):
             fr.save(tmp / f"{i:04d}.png")
         cuadros[-1].save(out.with_suffix(".png"))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "%04d.png"),
+        subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "%04d.png"),
                         "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast",
                         "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(out)], check=True)
     finally:
