@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output" / "resumen_semanal"
 MARCA = ROOT / "state" / "resumen_semanal.json"
 EMOJI = ROOT / "assets" / "emoji"
-HORA = (23, 30)  # 06/12/2026, Enrique: cada domingo a las 23:30 (hora de Madrid)
+HORA = (23, 59)  # 06/12/2026, Enrique: cada domingo a las 23:59 (hora de Madrid), sí o sí
+TARDE_MAX = 3   # si todos los crons llegan tarde, aún se publica el lunes hasta las 03:00 (con los datos hasta el domingo 23:59)
 WHATSAPP = "https://whatsapp.com/channel/0029VbE063mEwEk5M7m9Xe17"
 CHATS = {"caza_errores": os.environ.get("PREMIUM_CHAT_ID", "").strip() or "-1004494143183",
          "cazachollos": "@cazachollos_com"}
@@ -503,14 +504,14 @@ BOTONES = {
 }
 
 
-def publicar(privado: bool, solo: str | None = None) -> int:
+def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = None) -> int:
     from scanner import Telegram
     tg = Telegram(os.environ["TELEGRAM_BOT_TOKEN"].strip())
     admin = (os.environ.get("ADMIN_CHAT_ID") or "").strip()
     if privado and not admin:
         print("Falta ADMIN_CHAT_ID", file=sys.stderr)
         return 2
-    ahora = _madrid()
+    ahora = ahora or _madrid()
     datos = datos_semana(ahora)
     gente = miembros(tg)
     anterior = _anterior()
@@ -548,7 +549,7 @@ def publicar(privado: bool, solo: str | None = None) -> int:
             if canal == "whatsapp":  # vista previa en Telegram del post de WhatsApp
                 texto = re.sub(r"\*(.+?)\*", r"<b>\1</b>", texto)
             if privado:
-                texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]} a las 23:30</b>\n\n" + texto
+                texto = f"🧪 <b>PRUEBA · así saldría en {NOMBRES[canal]} a las 23:59</b>\n\n" + texto
             import imagen_publica  # imagen dentro del texto, como Chollometro
             destino = admin if privado else CHATS[canal]
             botones = BOTONES.get(canal)
@@ -571,30 +572,42 @@ def ya_publicado(dia: str) -> bool:
     return (_estado("resumen_semanal.json") or {}).get("ultimo") == dia
 
 
+def domingo_de_hoy(ahora: datetime) -> datetime | None:
+    """El domingo al que toca el resumen: hoy si es domingo; el de ayer si es lunes de madrugada y llegamos tarde."""
+    if ahora.weekday() == 6:
+        return ahora
+    if ahora.weekday() == 0 and ahora.hour < TARDE_MAX:
+        return ahora - timedelta(days=1)
+    return None
+
+
 def programado() -> int:
-    """Varios crons por si GitHub se salta alguno: el primero espera a las 23:30 y publica; el resto ve la marca.
-    Si todos llegan tarde, publica en cuanto arranca, pero nunca después de las 23:58 (a las 23:59 sale el
-    resumen de la noche del free) ni fuera del domingo."""
+    """Varios crons por si GitHub se salta alguno. El primero espera a las 23:59 del domingo y publica; el resto ve
+    la marca y no repite. Si todos llegan tarde, el que entre publica en cuanto arranca (hasta el lunes a las 03:00),
+    siempre con los datos de la semana cerrados a las 23:59 del domingo."""
     ahora = _madrid()
-    dia = ahora.date().isoformat()
-    if ahora.weekday() != 6:
-        print(f"Hoy no es domingo en Madrid ({ahora:%A %H:%M}); nada que hacer.")
+    dom = domingo_de_hoy(ahora)
+    if dom is None:
+        print(f"Hoy no toca ({ahora:%A %H:%M}); nada que hacer.")
         return 0
+    dia = dom.date().isoformat()
     if ya_publicado(dia):
         print("El resumen de esta semana ya ha salido.")
         return 0
-    if (ahora.hour, ahora.minute) > (23, 58) or ahora.hour < 20:
-        print(f"Fuera de hora ({ahora:%H:%M}); no publico.")
+    if ahora.weekday() == 6 and ahora.hour < 19:
+        print(f"Demasiado pronto ({ahora:%H:%M}); lo publicará un cron posterior.")
         return 0
-    objetivo = ahora.replace(hour=HORA[0], minute=HORA[1], second=0, microsecond=0)
+    objetivo = dom.replace(hour=HORA[0], minute=HORA[1], second=0, microsecond=0)
     espera = (objetivo - ahora).total_seconds()
     if espera > 0:
         print(f"Espero {espera / 60:.0f} min hasta las {HORA[0]}:{HORA[1]:02d}")
         time.sleep(espera)
+        ahora = _madrid()
     if ya_publicado(dia):
         print("Mientras esperaba ya lo publicó otra ejecución.")
         return 0
-    return publicar(False)
+    corte = min(ahora, objetivo + timedelta(seconds=59))  # la semana se cierra el domingo a las 23:59
+    return publicar(False, ahora=corte)
 
 
 if __name__ == "__main__":

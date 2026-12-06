@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # reserva del resumen de la semana (lanza resumen-semanal.yml)
 
 concurrency:
   # Grupo propio: así una ejecución larga del canal (o una en cola) nunca retrasa ni cancela el resumen.
@@ -60,3 +61,18 @@ jobs:
       - name: Guardar memoria
         if: always() && (github.event_name != 'workflow_dispatch' || inputs.test_private != true)
         run: tools/guardar_memoria.sh "Resumen de la noche" state/canal_nube.json
+      - name: Reserva del resumen de la semana
+        # Lunes de madrugada: si el resumen semanal del domingo (23:59) no ha salido, lo lanza (publica al momento
+        # con los datos cerrados el domingo a las 23:59). Nunca tumba el resumen de la noche.
+        if: always() && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DOW=$(TZ=Europe/Madrid date +%u); HORA=$(TZ=Europe/Madrid date +%-H); AYER=$(TZ=Europe/Madrid date -d yesterday +%F)
+          [ "$DOW" = "1" ] && [ "$HORA" -lt 3 ] || exit 0
+          git fetch -q origin main
+          ULTIMO=$(git show origin/main:state/resumen_semanal.json 2>/dev/null | python -c "import json,sys; print(json.load(sys.stdin).get('ultimo',''))" 2>/dev/null)
+          [ "$ULTIMO" = "$AYER" ] && { echo "El resumen de la semana ya salió."; exit 0; }
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/resumen-semanal.yml/dispatches" -f ref=main \
+            -f 'inputs[modo]=programado' && echo "Resumen de la semana sin publicar: lanzo la reserva."

@@ -1,25 +1,30 @@
 name: Resumen de la semana
 
-# Cada domingo a las 23:30 de Madrid (06/12/2026, Enrique), en Caza Errores, Caza Chollos y WhatsApp:
+# Cada domingo a las 23:59 de Madrid, sí o sí (06/12/2026, Enrique), en Caza Errores, Caza Chollos y WhatsApp:
 # imagen con la marca de cada canal + copy con las ofertas de la semana, el ahorro estimado y cuántos somos.
-# - Seis crons repartidos entre las 20:35 y las 23:10 de Madrid en invierno (21:35-00:10 en verano: el último solo
-#   cuenta en invierno), por si GitHub se salta alguno. El primero que entra espera a las 23:30 en punto y publica;
-#   el resto ve la marca (state/resumen_semanal.json) y no repite. Si todos llegan tarde, el que entre antes de las
-#   23:59 publica en cuanto arranca (a las 23:59 sale el resumen de la noche del free).
+# - Siete crons el domingo entre las 20:35 y las 23:45 de Madrid (invierno; en verano una hora más). El primero
+#   que entra espera a las 23:59 en punto y publica; el resto ve la marca (state/resumen_semanal.json) y no repite.
+# - Tres crons más el lunes de madrugada por si GitHub se saltara todos los del domingo, y además el resumen de la
+#   noche lo relanza si a las 00:10/00:25/00:40 aún no ha salido. Hasta el lunes a las 03:00 publica al momento,
+#   siempre con los datos cerrados el domingo a las 23:59.
 # A mano: «privado» manda las tres versiones a tu chat con el bot (nunca al canal); «programado» hace lo mismo que
-# el cron (espera a las 23:30 del domingo); «canal» publica ya.
+# el cron; «canal» publica ya.
 on:
   schedule:
     - cron: "35 19 * * 0"
     - cron: "10 20 * * 0"
     - cron: "45 20 * * 0"
     - cron: "15 21 * * 0"
-    - cron: "50 21 * * 0"
-    - cron: "10 22 * * 0"
+    - cron: "45 21 * * 0"
+    - cron: "15 22 * * 0"
+    - cron: "45 22 * * 0"
+    - cron: "5 23 * * 0"
+    - cron: "35 23 * * 0"
+    - cron: "20 0 * * 1"
   workflow_dispatch:
     inputs:
       modo:
-        description: "privado (prueba a tu chat) · programado (espera a las 23:30 del domingo) · canal (publica ya)"
+        description: "privado (prueba a tu chat) · programado (espera a las 23:59 del domingo) · canal (publica ya)"
         required: true
         type: choice
         options: [privado, programado, canal]
