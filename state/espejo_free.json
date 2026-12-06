@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184791,
+  "canalninja": 184792,
   "canaldescuentos": 47618,
   "canaldechollos": 40288,
-  "chollometro": 90432,
+  "chollometro": 90433,
   "Chollos": 20966,
   "erroresychollos": 151,
   "erroresychollospeques": 154,
@@ -1179,18 +1179,13 @@
    "origen": "https://t.me/hotdealsspain/464",
    "message_id": 1139,
    "t": 1796577470
+  },
+  {
+   "asin": "B007TS6A7I",
+   "origen": "https://t.me/canalninja/184793",
+   "message_id": 1140,
+   "t": 1796579751
   }
  ],
- "cola": [
-  {
-   "asin": "B072271WPB",
-   "segunda": false,
-   "t": 1796577355,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 464,
-    "texto": "KitchenAid Mini Procesador de Alimentos por 59,40€ (antes 99€ -40%) (Ad)\n\nhttps://amzn.to/48M3Sh4"
-   }
-  }
- ]
+ "cola": []
 }
