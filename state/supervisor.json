@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796582439.0535,
- "revisado": "2026-12-06T18:40:39.053500+00:00",
+ "ultima_revision": 1796583125.493787,
+ "revisado": "2026-12-06T18:52:05.493787+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -15,14 +15,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47622206780"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47652791090"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47676543917"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47682145286"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -71,7 +71,7 @@
    "repo": "az-alertas-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47677937304"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47687416881"
   },
   {
    "nombre": "AZ Pisos",
