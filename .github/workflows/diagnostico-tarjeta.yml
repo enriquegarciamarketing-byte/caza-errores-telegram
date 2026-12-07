@@ -1,0 +1,28 @@
+name: Diagnóstico tarjeta de Kevin
+# 07/12/2026: lee con OCR la tarjeta de uno o varios posts de Kevin y dice en qué paso falla. No publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: "Posts separados por espacios, p. ej. erroresycholloswarehouse/73 erroresychollos/152"
+        required: true
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null
+      - name: Diagnóstico
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python -u tools/diagnostico_tarjeta.py ${{ inputs.posts }}
