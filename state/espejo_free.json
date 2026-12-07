@@ -7,7 +7,7 @@
   "Chollos": 20973,
   "erroresychollos": 166,
   "erroresychollospeques": 159,
-  "hotdealsspain": 482
+  "hotdealsspain": 484
  },
  "publicados": [
   {
@@ -1323,7 +1323,24 @@
    "origen": "https://t.me/hotdealsspain/483",
    "message_id": 1189,
    "t": 1796656168
+  },
+  {
+   "asin": "B07BCSHLF4",
+   "origen": "https://t.me/hotdealsspain/484",
+   "message_id": 1190,
+   "t": 1796656348
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B07BCSHLF4",
+   "segunda": false,
+   "t": 1796656186,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 484,
+    "texto": "Tefal Ice Force por 14,99€ (antes 24,99€ -40%) (Ad)\n\nhttps://amzn.to/4tIJLtL"
+   }
+  }
+ ]
 }
