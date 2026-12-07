@@ -548,8 +548,8 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
         log(f"  {asin}: precios de Kevin {kevin['current']} / {kevin['reference']} (-{kevin['pct']}%)"
             f" · API {live['price']} / {live['reference']}")
         live["price"], live["reference"] = kevin["current"], kevin["reference"]
-        if tipo != "warehouse":
-            live["ref_label"] = "normal"
+        # warehouse: el tachado de su tarjeta es el precio nuevo (07/12/2026: la API daba el mismo de nuevo y usado)
+        live["ref_label"] = "nuevo" if tipo == "warehouse" else "normal"
     elif post["canal"] not in PRECIOS_EN_TEXTO | HABITUAL_EN_TEXTO:
         log(f"  {asin}: no leo los precios de la tarjeta de Kevin, uso los de la API")
 

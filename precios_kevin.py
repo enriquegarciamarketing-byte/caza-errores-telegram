@@ -107,7 +107,7 @@ def _rapid():
 
 
 def _precio_ocr(txt: str) -> float | None:
-    t = txt.replace("€", "").replace(" ", "").strip()
+    t = re.sub(r"[€eE]$", "", txt.replace(" ", "").strip())  # el € a veces sale como «e»
     m = NUM_OCR.match(t)
     if not m:
         return None
