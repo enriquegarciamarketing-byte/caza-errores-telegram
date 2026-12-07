@@ -271,6 +271,24 @@ def main() -> int:
         _privado(f"📅 Tweet programado en X para el {hora}\n\n{texto.strip()}\n\n"
                  "Si no te gusta, bórralo en Buffer → Huntzenn → Queue antes de esa hora.")
         return 0
+    if accion == "con-resumen":
+        # 07/12/2026: tweet (p. ej. el fijado) con la tarjeta animada del resumen de la semana pasada de Caza Errores
+        from datetime import timedelta
+        import resumen_semanal as rs
+        texto = os.environ.get("TEXTO", "").strip()
+        if not texto:
+            print("Falta TEXTO")
+            return 2
+        ahora = rs._madrid()
+        domingo = (ahora - timedelta(days=ahora.weekday() + 1)).replace(hour=23, minute=59, second=0, microsecond=0)
+        datos = rs.datos_semana(domingo)
+        marca = rs._marca()
+        gente = {k: int(v) for k, v in (marca.get("miembros") or {}).items() if v is not None}
+        mp4 = rs.video("caza_errores", datos, gente, marca.get("nuevos"), rs.OUT / "fijado_x.mp4")
+        print(f"Semana pasada: {datos['caza_errores']['ofertas']} · {round(datos['caza_errores']['ahorro'])}€ · {gente}")
+        print(f"Publicado en X vía Buffer: {publicar_media(texto, Path(mp4))}")
+        _privado(f"✅ Publicado en X (con el resumen de la semana)\n\n{texto}")
+        return 0
     print(f"Acción desconocida: {accion}")
     return 2
 
