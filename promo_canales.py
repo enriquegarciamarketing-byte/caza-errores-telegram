@@ -104,9 +104,10 @@ ORDEN = [("caza_errores", "x"), ("caza_errores", "chollos"), ("caza_errores", "w
 
 
 # 07/12/2026 (Enrique): los banners también en X (@Huntzenn) vía Buffer, uno al día a su hora al azar, rotando.
-# En X no tiene sentido «sígueme en X»: van los de unirse a los canales. Marco del canal que mejor lo explica.
+# En X no tiene sentido «sígueme en X»: van los de unirse a los canales. Siempre con el marco de Caza Errores, que es
+# la marca del perfil (con el de Caza Chollos, la pestaña decía otro canal que el del copy y confundía).
 X_PIEZAS = ["errores", "chollos", "whatsapp"]
-X_MARCO = {"errores": "cazachollos", "chollos": "caza_errores", "whatsapp": "caza_errores"}
+X_MARCO = {"errores": "caza_errores", "chollos": "caza_errores", "whatsapp": "caza_errores"}
 X_COPY = {
     "errores": ("⚡ Los errores de precio duran minutos\n\n"
                 "Por eso los mando al momento a mi canal de Telegram, gratis. Entrad y activad las notificaciones 🔔"
