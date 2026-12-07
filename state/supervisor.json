@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796675001.39604,
- "revisado": "2026-12-07T20:23:21.396040+00:00",
+ "ultima_revision": 1796675247.630168,
+ "revisado": "2026-12-07T20:27:27.630168+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47904744142"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47910774385"
   },
   {
    "nombre": "Resumen de la noche",
@@ -71,7 +71,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47910643993"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47911393613"
   },
   {
    "nombre": "AZ News",
