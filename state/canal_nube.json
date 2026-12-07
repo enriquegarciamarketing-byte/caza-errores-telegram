@@ -17687,6 +17687,26 @@
    "brand": "mattel",
    "espejo": "chollometro",
    "origen": "https://t.me/chollometro/90462"
+  },
+  {
+   "asin": "B0B12MD4YR",
+   "jl_id": "",
+   "price": 11.43,
+   "reference": 19.56,
+   "t": 1796658918,
+   "url": "https://www.amazon.es/dp/B0B12MD4YR?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1194,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-42%)</b>\n\n<b>Juego Pelusas</b>\n\n💶 PRECIO: <b>11,43€</b>\n❌ (Antes: <s>19,56€</s>)\n🔥 ¡Te ahorras <b>8,13€</b>! (42 % dto.)\n\n🕒 Precio a las 16:55 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0B12MD4YR?tag=cazachollos0c-21\">amazon.es/dp/B0B12MD4YR</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Juego Pelusas",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0B12MD4YR-001b31db81.jpg",
+   "brand": "",
+   "espejo": "canalninja",
+   "origen": "https://t.me/canalninja/184829"
   }
  ],
  "seen": {
@@ -17884,11 +17904,6 @@
    "t": 1794303575,
    "why": "modo listado: solo -44% frente a su PVP (39,39 €)",
    "price": 21.99
-  },
-  "R3Nw8Kl": {
-   "t": 1794066203,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (11,00 €)",
-   "price": 22.5
   },
   "RXxprVX": {
    "t": 1794327700,
@@ -298913,7 +298928,7 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 11
+   "2026-12-07": 12
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -298937,8 +298952,8 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 11
+   "2026-12-07": 12
   },
-  "last_deal": 1796656168
+  "last_deal": 1796658918
  }
 }
