@@ -1,17 +1,21 @@
-"""Top 5 del día en formato «bento» (07/12/2026, Enrique): fondo oscuro con un brillo rojo, el número 1 en una
-tarjeta grande arriba y los otros cuatro en una rejilla de 2×2, cada uno con la foto del producto recortada, el
-precio de hoy en rojo grande, el de antes tachado y el descuento en una píldora. Al pie, la marca y el canal.
+"""Top 5 del día en formato «bento» (07/12/2026, Enrique): el número 1 en una tarjeta grande arriba y los otros
+cuatro en una rejilla de 2×2, cada uno con la foto del producto, el precio en la píldora roja de la marca, el
+descuento y el precio de antes tachado. Distribución sacada de un ejemplo que le gustó, pero con su marca:
 
-Se usa para el resumen de la noche de Caza Chollos (Telegram y WhatsApp) y para X. Mismo criterio que las tarjetas
-de los errores: la foto del producto tal cual, solo se le quita el fondo blanco para que flote sobre la tarjeta.
+- Guía de marca de Caza Chollos (30/11/2026): rojo #FF2540, degradado #FF4A5E → #FF2540 → #D4122E, rojo de texto
+  #D90F2C para letra pequeña sobre blanco, negro #1D1F20 y blanco. Figtree (ExtraBold/Black en titulares).
+  Caza Chollos va en rojo y blanco. El logo es el de los archivos (assets/logos/logo-caza-chollos.png, sacado del
+  logo.svg del pack de marca), nunca reescrito con una fuente.
+- Como todas las imágenes de los canales, dentro del marco del canal con su pestaña (marco_canal).
+- La foto del producto va tal cual, sin retocar (fondo blanco sobre tarjeta blanca).
 
-    python top5_bento.py out.jpg            # imagen de ejemplo
-    python top5_bento.py out.jpg --video    # y la versión animada (mp4)
+Se usa para el resumen de la noche de Caza Chollos (Telegram y WhatsApp) y para X.
+
+    python top5_bento.py out.jpg [--fotos carpeta] [--video]
 """
 from __future__ import annotations
 
 import io
-import re
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -22,17 +26,20 @@ import marco_canal as mc
 
 ROOT = Path(__file__).resolve().parent
 S = 2                       # se dibuja a 2x y se reduce: texto y curvas finos
-W = H = 1080
-FONDO = (13, 13, 15)
-TARJETA = (28, 28, 31)
-BORDE = (54, 54, 59)
+W = H = 1000                # la tarjeta de siempre; el marco del canal va por fuera
+FONDO = (247, 246, 242)
 BLANCO = (255, 255, 255)
-GRIS = (150, 150, 158)
-GRIS_TACHADO = (128, 128, 136)
-ROJO = mc.ROJO
-CANAL = {"cazachollos": ("Caza Chollos", "t.me/cazachollos_com"),
-         "whatsapp": ("Caza Chollos", "Canal de WhatsApp"),
-         "caza_errores": ("Caza Errores", "t.me/caza_errores")}
+NEGRO = (29, 31, 32)        # #1D1F20
+GRIS = (120, 122, 126)
+GRIS_TACHADO = (138, 140, 144)
+BORDE = (232, 230, 226)
+ROJO = mc.ROJO              # #FF2540
+ROJO_TEXTO = (217, 15, 44)  # #D90F2C
+DEGRADADO = mc.PALETAS["rojo"]["marco"]
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+PIE = {"cazachollos": "Únete gratis en t.me/cazachollos_com",
+       "whatsapp": "Lo mejor del día, en el canal de WhatsApp",
+       "caza_errores": "Únete gratis en t.me/cazachollos_com"}
 
 
 def _f(size: float, peso: bytes = b"Bold", italic: bool = False):
@@ -56,6 +63,11 @@ def _lineas(d, texto: str, font, ancho: float, maximo: int) -> list[str]:
     return resumen_imagen._lineas(d, texto, font, ancho, maximo)
 
 
+def _degradado(im: Image.Image, caja, radio: float, colores=DEGRADADO) -> None:
+    import resumen_semanal
+    resumen_semanal._degradado_redondo(im, tuple(round(v) for v in caja), round(radio), colores, None)
+
+
 # ---------------------------------------------------------------- fotos
 
 def _descargar(url: str) -> Image.Image | None:
@@ -72,31 +84,16 @@ def _descargar(url: str) -> Image.Image | None:
         return None
 
 
-def recortar(foto: Image.Image) -> Image.Image:
-    """Quita el fondo blanco que toca los bordes (fotos de Amazon) y deja el producto en RGBA, ajustado a su caja.
-    Si el recorte se come casi todo o casi nada, va la foto entera con las esquinas redondeadas."""
+def ajustar(foto: Image.Image) -> Image.Image:
+    """Solo recorta el margen blanco sobrante alrededor del producto (la foto no se retoca)."""
     foto = foto.convert("RGB")
-    foto.thumbnail((900, 900), Image.LANCZOS)
-    w, h = foto.size
-    claro = Image.eval(foto.convert("L"), lambda v: 255 if v >= 243 else 0)
-    # fondo = lo claro conectado con el borde (relleno desde muchos puntos del contorno)
-    marca = claro.copy()
-    puntos = [(x, 0) for x in range(0, w, 8)] + [(x, h - 1) for x in range(0, w, 8)] + \
-             [(0, y) for y in range(0, h, 8)] + [(w - 1, y) for y in range(0, h, 8)]
-    for p in puntos:
-        if marca.getpixel(p) == 255:
-            ImageDraw.floodfill(marca, p, 128)
-    fondo = Image.eval(marca, lambda v: 255 if v == 128 else 0)
-    quitado = sum(fondo.histogram()[255:]) / (w * h)
-    if not 0.08 <= quitado <= 0.92:
-        alfa = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(alfa).rounded_rectangle((0, 0, w - 1, h - 1), round(min(w, h) * 0.08), fill=255)
-    else:
-        alfa = ImageChops.invert(fondo).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
-    rgba = foto.convert("RGBA")
-    rgba.putalpha(alfa)
-    caja = alfa.point(lambda v: 255 if v > 20 else 0).getbbox()
-    return rgba.crop(caja) if caja else rgba
+    dif = ImageChops.difference(foto, Image.new("RGB", foto.size, BLANCO)).convert("L")
+    caja = dif.point(lambda v: 255 if v > 18 else 0).getbbox()
+    if not caja:
+        return foto
+    m = round(max(foto.size) * 0.02)
+    return foto.crop((max(0, caja[0] - m), max(0, caja[1] - m), min(foto.width, caja[2] + m),
+                      min(foto.height, caja[3] + m)))
 
 
 def _encajar(im: Image.Image, caja: tuple) -> tuple[Image.Image, tuple[int, int]]:
@@ -111,181 +108,188 @@ def _encajar(im: Image.Image, caja: tuple) -> tuple[Image.Image, tuple[int, int]
 class Lienzo:
     """Lleva la cuenta de cada texto y su caja para revisar que nada se sale ni se pisa."""
 
-    def __init__(self, im: Image.Image):
+    def __init__(self, im: Image.Image, caja: tuple):
         self.im, self.d = im, ImageDraw.Draw(im)
-        self.textos: list[tuple[str, str, tuple]] = []
-        self.cajas: dict[str, tuple] = {"lienzo": (0, 0, W * S, H * S)}
+        self.textos: list[tuple[str, tuple]] = []
+        self.caja = caja
 
-    def texto(self, nombre, padre, xy, txt, font, fill, anchor="ls"):
+    def texto(self, nombre, xy, txt, font, fill, anchor="ls"):
         self.d.text(xy, txt, font=font, fill=fill, anchor=anchor)
-        self.textos.append((nombre, padre, self.d.textbbox(xy, txt, font=font, anchor=anchor)))
+        self.textos.append((nombre, self.d.textbbox(xy, txt, font=font, anchor=anchor)))
 
 
-def _fondo() -> Image.Image:
-    im = Image.new("RGB", (W * S, H * S), FONDO)
-    brillo = Image.new("L", (W * S, H * S), 0)
-    ImageDraw.Draw(brillo).ellipse((W * S * 0.38, -H * S * 0.42, W * S * 1.32, H * S * 0.42), fill=150)
-    brillo = brillo.filter(ImageFilter.GaussianBlur(170 * S))
-    im.paste(Image.new("RGB", im.size, (150, 18, 36)), (0, 0), brillo)
-    return im
+def _tachado(L: Lienzo, nombre, xy, valor: float, size: float, anchor="ls"):
+    font = _f(size, b"Bold")
+    txt = _eur(valor)
+    L.texto(nombre, xy, txt, font, GRIS_TACHADO, anchor)
+    x0, y0, x1, y1 = L.d.textbbox(xy, txt, font=font, anchor=anchor)
+    yc = (y0 + y1) / 2 + 1 * S
+    L.d.line((x0 - 2 * S, yc, x1 + 2 * S, yc), fill=GRIS_TACHADO, width=round(2 * S))
 
 
-def _pildora(L: Lienzo, nombre, padre, x, y, texto: str, size: float, anchor="l"):
-    """Píldora roja con el descuento; (x, y) es el borde izquierdo (o derecho con anchor='r') y el centro."""
+def _badge(L: Lienzo, nombre, x, yc, pct: int, size: float):
+    """Descuento en rojo sólido con el texto en blanco."""
     font = _f(size, b"ExtraBold")
-    pw = L.d.textlength(texto, font=font) + 26 * S
-    ph = size * 1.5 * S
-    x0 = x if anchor == "l" else x - pw
-    caja = (x0, y - ph / 2, x0 + pw, y + ph / 2)
-    L.d.rounded_rectangle(caja, ph / 2, fill=ROJO)
-    L.texto(nombre, padre, ((caja[0] + caja[2]) / 2, y + 1 * S), texto, font, BLANCO, "mm")
+    txt = f"-{pct}%"
+    bw = L.d.textlength(txt, font=font) + 22 * S
+    bh = size * 1.45 * S
+    caja = (x, yc - bh / 2, x + bw, yc + bh / 2)
+    L.d.rounded_rectangle(caja, bh / 2, fill=ROJO)
+    L.texto(nombre, ((caja[0] + caja[2]) / 2, yc + 1 * S), txt, font, BLANCO, "mm")
     return caja
 
 
-def _tachado(L: Lienzo, nombre, padre, xy, valor: float, size: float):
-    font = _f(size, b"SemiBold")
-    txt = _eur(valor)
-    L.texto(nombre, padre, xy, txt, font, GRIS_TACHADO, "ls")
-    x0, y0, x1, y1 = L.d.textbbox(xy, txt, font=font, anchor="ls")
-    yc = (y0 + y1) / 2 + 1 * S
-    L.d.line((x0 - 2 * S, yc, x1 + 2 * S, yc), fill=GRIS_TACHADO, width=round(2.2 * S))
-
-
-def _precio_font(L: Lienzo, txt: str, size: float, ancho: float):
-    while size > 20 and L.d.textlength(txt, font=_f(size, b"Black", True)) > ancho:
+def _pildora_precio(L: Lienzo, nombre, x, yc, precio: float, size: float, ancho_max: float):
+    """La píldora de precio de la marca: degradado rojo y el precio en blanco (como en las tarjetas)."""
+    txt = _eur(precio)
+    while size > 18 and L.d.textlength(txt, font=_f(size, b"Black", True)) + 40 * S > ancho_max:
         size -= 2
-    return _f(size, b"Black", True)
+    font = _f(size, b"Black", True)
+    pw = L.d.textlength(txt, font=font) + 40 * S
+    ph = size * 1.42 * S
+    caja = (x, yc - ph / 2, x + pw, yc + ph / 2)
+    _degradado(L.im, caja, ph / 2)
+    L.texto(nombre, ((caja[0] + caja[2]) / 2, yc + 1.5 * S), txt, font, BLANCO, "mm")
+    return caja
+
+
+def _puesto(L: Lienzo, i: int, x, yc, r: float):
+    if i == 0:
+        _degradado(L.im, (x, yc - r, x + 2 * r, yc + r), r)
+    else:
+        L.d.ellipse((x, yc - r, x + 2 * r, yc + r), fill=NEGRO)
+    L.texto(f"puesto_{i}", (x + r, yc + 1 * S), str(i + 1), _f(r / S * 1.05, b"Black"), BLANCO, "mm")
+    return x + 2 * r
 
 
 def _tarjeta(item: dict, i: int, caja_px: tuple, grande: bool, foto: Image.Image | None):
-    """Capa RGBA de una tarjeta (tamaño de su caja) y su lienzo para revisar textos."""
+    """Capa RGBA de una tarjeta (con su sombra) y su lienzo para revisar textos."""
     x0, y0, x1, y1 = (round(v * S) for v in caja_px)
     w, h = x1 - x0, y1 - y0
-    capa = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    L = Lienzo(capa)
-    L.cajas = {"tarjeta": (0, 0, w, h)}
-    L.d.rounded_rectangle((0, 0, w - 1, h - 1), 26 * S, fill=TARJETA + (255,), outline=BORDE + (255,), width=2 * S)
-    pad = 30 * S if grande else 24 * S
-    # foto a la derecha
-    ancho_foto = w * (0.40 if grande else 0.38)
-    caja_foto = (w - pad - ancho_foto, pad + (8 * S if grande else 26 * S), w - pad, h - pad)
+    m = 16 * S                                      # margen para la sombra
+    capa = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
+    sombra = Image.new("L", capa.size, 0)
+    ImageDraw.Draw(sombra).rounded_rectangle((m, m + 6 * S, m + w, m + h + 6 * S), 24 * S, fill=34)
+    capa.paste((70, 70, 70, 255), (0, 0), sombra.filter(ImageFilter.GaussianBlur(9 * S)))
+    tarjeta = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    L = Lienzo(tarjeta, (0, 0, w, h))
+    L.d.rounded_rectangle((0, 0, w - 1, h - 1), 24 * S, fill=BLANCO + (255,), outline=BORDE + (255,), width=2 * S)
+    pad = (28 if grande else 22) * S
+    ancho_foto = w * (0.40 if grande else 0.36)
+    caja_foto = (w - pad - ancho_foto, pad, w - pad, h - pad)
     if foto is not None:
-        f, pos = _encajar(foto, tuple(round(v) for v in caja_foto))
-        sombra = Image.new("RGBA", f.size, (0, 0, 0, 0))
-        sombra.putalpha(f.getchannel("A").point(lambda v: round(v * 0.45)))
-        sombra = sombra.filter(ImageFilter.GaussianBlur(10 * S))
-        capa.alpha_composite(sombra, (pos[0] + 6 * S, pos[1] + 10 * S))
-        capa.alpha_composite(f, pos)
-    ancho_txt = caja_foto[0] - pad - 14 * S
+        f, pos = _encajar(ajustar(foto), tuple(round(v) for v in caja_foto))
+        tarjeta.paste(f, pos)
+    ancho_txt = caja_foto[0] - pad - 12 * S
     # puesto y tienda
-    fy = pad + (26 if grande else 22) * S
-    L.texto(f"puesto_{i}", "tarjeta", (pad, fy), str(i + 1), _f(30 if grande else 24, b"Black"), ROJO)
-    xs = pad + L.d.textlength(str(i + 1), font=_f(30 if grande else 24, b"Black")) + 12 * S
-    L.texto(f"tienda_{i}", "tarjeta", (xs, fy), "Amazon", _f(24 if grande else 20, b"SemiBold"), GRIS)
+    r = (21 if grande else 16) * S
+    cy = pad + r
+    xt = _puesto(L, i, pad, cy, r) + 10 * S
+    L.texto(f"tienda_{i}", (xt, cy + 1 * S), "Amazon", _f(21 if grande else 18, b"SemiBold"), GRIS, "lm")
     # nombre
-    ft = _f(38 if grande else 27, b"ExtraBold")
-    paso = (45 if grande else 33) * S
+    ft = _f(36 if grande else 24, b"ExtraBold")
+    paso = (43 if grande else 28) * S
     lineas = _lineas(L.d, _titulo(item.get("title") or ""), ft, ancho_txt, 2)
-    ty = fy + (48 if grande else 40) * S
+    ty = cy + r + (48 if grande else 32) * S
     for j, linea in enumerate(lineas):
-        L.texto(f"nombre_{i}_{j}", "tarjeta", (pad, ty + j * paso), linea, ft, BLANCO)
-    # precios
+        L.texto(f"nombre_{i}_{j}", (pad, ty + j * paso), linea, ft, NEGRO)
+    # precios: píldora abajo; encima, el descuento y el precio de antes tachado
     precio = float(item["price"])
     ref = float(item["reference"]) if item.get("reference") else None
     pct = round(float(item.get("discount") or (100 * (1 - precio / ref) if ref else 0)))
+    tam = 54 if grande else 34
+    ph = tam * 1.42 * S
+    yc_p = h - pad - ph / 2
     if grande:
-        base = h - pad - 6 * S
-        fp = _precio_font(L, _eur(precio), 92, ancho_txt * 0.62)
-        L.texto(f"precio_{i}", "tarjeta", (pad, base), _eur(precio), fp, ROJO)
-        xp = L.d.textbbox((pad, base), _eur(precio), font=fp, anchor="ls")[2] + 22 * S
+        # el 1: píldora grande y, a su derecha, el descuento encima del precio de antes (como en el ejemplo)
+        caja_p = _pildora_precio(L, f"precio_{i}", pad, yc_p, precio, tam, ancho_txt * 0.66)
+        xd = caja_p[2] + 16 * S
         if pct > 0:
-            _pildora(L, f"dto_{i}", "tarjeta", xp, base - 54 * S, f"-{pct}%", 24)
-        if ref:
-            _tachado(L, f"antes_{i}", "tarjeta", (xp + 4 * S, base - 6 * S), ref, 24)
+            _badge(L, f"dto_{i}", xd, yc_p - 17 * S, pct, 20)
+        if ref and ref > precio:
+            _tachado(L, f"antes_{i}", (xd + 2 * S, yc_p + 22 * S), ref, 21, "lm")
     else:
-        # abajo, en una fila, la píldora del descuento y el precio de antes tachado; encima, el precio de hoy
-        yc = h - pad - 16 * S
+        _pildora_precio(L, f"precio_{i}", pad, yc_p, precio, tam, ancho_txt)
+        yc_b = yc_p - ph / 2 - 17 * S
         xa = pad
         if pct > 0:
-            caja_p = _pildora(L, f"dto_{i}", "tarjeta", pad, yc, f"-{pct}%", 20)
-            xa = caja_p[2] + 14 * S
-        if ref:
-            _tachado(L, f"antes_{i}", "tarjeta", (xa, yc + 8 * S), ref, 21)
-        fp = _precio_font(L, _eur(precio), 54, ancho_txt)
-        L.texto(f"precio_{i}", "tarjeta", (pad, yc - 30 * S), _eur(precio), fp, ROJO)
-    return capa, L, (x0, y0)
+            xa = _badge(L, f"dto_{i}", pad, yc_b, pct, 16)[2] + 12 * S
+        if ref and ref > precio:
+            _tachado(L, f"antes_{i}", (xa, yc_b + 1 * S), ref, 17, "lm")
+    capa.alpha_composite(tarjeta, (m, m))
+    return capa, L, (x0 - m, y0 - m)
 
 
 def revisar(lienzos: list[Lienzo]) -> list[str]:
     fallos = []
     for L in lienzos:
-        for n, padre, (x0, y0, x1, y1) in L.textos:
-            px0, py0, px1, py1 = L.cajas[padre]
-            m = 0 if padre == "lienzo" else 8 * S
-            if x0 < px0 + m or y0 < py0 + m or x1 > px1 - m or y1 > py1 - m:
-                fallos.append(f"{n} se sale de {padre}")
-        for k, (a, _, ba) in enumerate(L.textos):
-            for b, _, bb in L.textos[k + 1:]:
+        px0, py0, px1, py1 = L.caja
+        for n, (x0, y0, x1, y1) in L.textos:
+            if x0 < px0 or y0 < py0 or x1 > px1 or y1 > py1:
+                fallos.append(f"{n} se sale")
+        for k, (a, ba) in enumerate(L.textos):
+            for b, bb in L.textos[k + 1:]:
                 if ba[0] < bb[2] and bb[0] < ba[2] and ba[1] < bb[3] and bb[1] < ba[3]:
                     fallos.append(f"{a} pisa {b}")
     return fallos
 
 
-CAJAS = [(40, 180, 1040, 452),
-         (40, 466, 532, 722), (548, 466, 1040, 722),
-         (40, 736, 532, 992), (548, 736, 1040, 992)]
+CAJAS = [(36, 132, 964, 412),
+         (36, 428, 492, 660), (508, 428, 964, 660),
+         (36, 676, 492, 908), (508, 676, 964, 908)]
 
 
 def piezas(items: list[dict], now: datetime, canal: str = "cazachollos", titulo: str | None = None,
            fotos: list | None = None):
     """Base (fondo, cabecera y pie) y la capa de cada tarjeta. Devuelve (base, [(capa, pos)], lienzos)."""
     elegidos = [i for i in items if i.get("price") is not None][:5]
-    base = _fondo()
-    L = Lienzo(base)
+    base = Image.new("RGB", (W * S, H * S), FONDO)
+    L = Lienzo(base, (0, 0, W * S, H * S))
     n = len(elegidos)
-    L.texto("titulo", "lienzo", (48 * S, 112 * S), titulo or f"TOP {n} chollos de hoy", _f(68, b"Black"), BLANCO)
-    nombre, handle = CANAL.get(canal, CANAL["cazachollos"])
-    L.texto("sub", "lienzo", (50 * S, 160 * S), f"Los más bestias del día en {nombre} · precios a las {now:%H:%M}",
-            _f(26, b"SemiBold"), (205, 205, 212))
-    # pie: águila + marca a la izquierda, canal a la derecha
-    yp = 1040 * S
-    L.d.line((40 * S, 1008 * S, 1040 * S, 1008 * S), fill=(48, 48, 53), width=2 * S)
-    aguila = Image.open(ROOT / "assets" / "logos" / "aguila.png").convert("RGBA")
-    aguila = aguila.resize((round(aguila.width * 44 * S / aguila.height), 44 * S), Image.LANCZOS)
-    rojo = Image.new("RGBA", aguila.size, ROJO + (255,))
-    rojo.putalpha(aguila.getchannel("A"))  # el águila en el rojo de la marca, que en negro no se ve sobre el fondo
-    aguila = rojo
-    base.paste(aguila, (40 * S, yp - 22 * S - 4 * S), aguila)
-    L.texto("marca", "lienzo", (40 * S + aguila.width + 12 * S, yp + 10 * S), nombre, _f(32, b"Black"), BLANCO)
-    L.texto("canal", "lienzo", (1040 * S, yp + 8 * S), f"Únete gratis · {handle}", _f(25, b"Bold"), BLANCO, "rs")
+    L.texto("titulo", (36 * S, 76 * S), titulo or f"Top {n} chollos de hoy", _f(50, b"Black"), NEGRO)
+    L.texto("sub", (37 * S, 112 * S), f"Los más bestias del día · precios a las {now:%H:%M}", _f(22, b"SemiBold"),
+            GRIS)
+    fecha = f"{now.day} {MESES[now.month - 1].upper()}"
+    fk = _f(19, b"ExtraBold")
+    kw = L.d.textlength(fecha, font=fk) + 32 * S
+    kick = (964 * S - kw, 40 * S, 964 * S, 78 * S)
+    L.d.rounded_rectangle(kick, 19 * S, outline=ROJO, width=3 * S)
+    L.texto("fecha", ((kick[0] + kick[2]) / 2, 60 * S), fecha, fk, ROJO_TEXTO, "mm")
+    # pie: logo de los archivos de marca a la izquierda y el canal a la derecha
+    logo = Image.open(ROOT / "assets" / "logos" / "logo-caza-chollos.png").convert("RGBA")
+    logo = logo.resize((round(logo.width * 50 * S / logo.height), 50 * S), Image.LANCZOS)
+    base.paste(logo, (38 * S, 930 * S), logo)
+    L.textos.append(("logo", (38 * S, 930 * S, 38 * S + logo.width, 930 * S + logo.height)))
+    L.texto("pie", (964 * S, 956 * S), PIE.get(canal, PIE["cazachollos"]), _f(22, b"Bold"), NEGRO, "rm")
     capas, lienzos = [], [L]
     if fotos is None:
         fotos = [_descargar(it.get("image") or "") for it in elegidos]
     for i, it in enumerate(elegidos):
-        foto = recortar(fotos[i]) if fotos[i] is not None else None
-        capa, LT, pos = _tarjeta(it, i, CAJAS[i] if n >= 3 or i == 0 else CAJAS[i], i == 0, foto)
+        capa, LT, pos = _tarjeta(it, i, CAJAS[i], i == 0, fotos[i])
         capas.append((capa, pos))
         lienzos.append(LT)
     return base, capas, lienzos
 
 
-def componer(base: Image.Image, capas: list, t: float | None = None) -> Image.Image:
-    """Imagen final (1080×1080). Con «t» (segundos), el cuadro de la animación: las tarjetas suben y aparecen
-    una tras otra."""
+def componer(base: Image.Image, capas: list, canal: str = "cazachollos", t: float | None = None) -> Image.Image:
+    """Imagen final dentro del marco del canal. Con «t» (segundos), el cuadro de la animación: las tarjetas
+    suben y aparecen una tras otra."""
     import animacion
     im = base.convert("RGBA")
     for i, (capa, (x, y)) in enumerate(capas):
-        a = 1.0 if t is None else animacion.ease((t - (0.15 + 0.22 * i)) / 0.5)
+        a = 1.0 if t is None else animacion.ease((t - (0.15 + 0.2 * i)) / 0.45)
         if a <= 0:
             continue
-        c = capa if a >= 1 else capa.copy()
+        c = capa
         if a < 1:
+            c = capa.copy()
             c.putalpha(c.getchannel("A").point(lambda v: round(v * a)))
-        im.alpha_composite(c, (x, y + round((1 - a) * 40 * S)))
-    return im.convert("RGB").resize((W, H), Image.LANCZOS)
+        im.alpha_composite(c, (x, y + round((1 - a) * 36 * S)))
+    return mc.enmarcar_canal(im.convert("RGB").resize((W, H), Image.LANCZOS), canal)
 
 
-def crear(items: list[dict], now: datetime, out: Path, canal: str = "cazachollos", titulo: str | None = None) -> Path | None:
+def crear(items: list[dict], now: datetime, out: Path, canal: str = "cazachollos",
+          titulo: str | None = None) -> Path | None:
     """Imagen fija. None con menos de 2 productos o si algo se sale o se pisa."""
     if len([i for i in items if i.get("price") is not None]) < 2:
         return None
@@ -294,10 +298,10 @@ def crear(items: list[dict], now: datetime, out: Path, canal: str = "cazachollos
     if fallos:
         print(f"Top 5: la imagen no pasa la revisión ({'; '.join(fallos)})")
         return None
-    return mc.guardar(componer(base, capas), out, quality=95)
+    return mc.guardar(componer(base, capas, canal), out, quality=95)
 
 
-FPS, DUR, PAUSA = 25, 1.9, 3.0
+FPS, DUR, PAUSA = 25, 1.7, 3.0
 
 
 def crear_video(items: list[dict], now: datetime, out: Path, canal: str = "cazachollos",
@@ -308,20 +312,26 @@ def crear_video(items: list[dict], now: datetime, out: Path, canal: str = "cazac
     base, capas, lienzos = piezas(items, now, canal, titulo)
     if revisar(lienzos):
         return None
-    mc.guardar(componer(base, capas), out.with_suffix(".jpg"), quality=95)
-    cuadros = (componer(base, capas, i / FPS) for i in range(int(DUR * FPS) + 1))
+    mc.guardar(componer(base, capas, canal), out.with_suffix(".jpg"), quality=95)
+    cuadros = (componer(base, capas, canal, i / FPS) for i in range(int(DUR * FPS) + 1))
     return animacion.mp4(cuadros, out, FPS, pausa=PAUSA)
 
 
 if __name__ == "__main__":
-    import json
     import sys
     from zoneinfo import ZoneInfo
-    estado = json.loads((ROOT / "state" / "canal_nube.json").read_text(encoding="utf-8"))
-    posts = sorted((p for p in estado["posts"] if p.get("reference") and p.get("image")),
-                   key=lambda p: -(1 - float(p["price"]) / float(p["reference"])))[:5]
-    ejemplo = [{"title": p["title"], "price": float(p["price"]), "reference": float(p["reference"]),
-                "image": p["image"]} for p in posts]
+    ejemplo = [
+        {"title": "Antec Caja PC Constellation C8 ATX, cristal templado", "price": 89.99, "reference": 179.90},
+        {"title": "Monster Energy Ultra Zero Azúcar, pack de 24 latas de 500 ml", "price": 21.59, "reference": 35.76},
+        {"title": "Bosch Professional Bolsa de herramientas mediana", "price": 24.90, "reference": 54.99},
+        {"title": "Mars Gaming MC-3T Caja PC ATX blanca con ventilador ARGB", "price": 49.99, "reference": 99.99},
+        {"title": "Beats Studio Buds + Auriculares inalámbricos con cancelación de ruido", "price": 99.95,
+         "reference": 199.95},
+    ]
+    carpeta = sys.argv[sys.argv.index("--fotos") + 1] if "--fotos" in sys.argv else ""
+    for k, e in enumerate(ejemplo):
+        e["discount"] = round(100 * (1 - e["price"] / e["reference"]))
+        e["image"] = f"{carpeta}/{k}.jpg" if carpeta else ""
     ahora = datetime.now(ZoneInfo("Europe/Madrid")).replace(hour=23, minute=59)
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/top5_bento.jpg")
     print(crear(ejemplo, ahora, out))
