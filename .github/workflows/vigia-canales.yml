@@ -50,6 +50,7 @@ jobs:
       - name: Vigilar los canales
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}  # 07/12/2026: tweets de Caza Errores solos en X vía Buffer
           # Imagen dentro del texto como Chollometro (imagen_publica.py): se sube a la rama «imagenes».
           GITHUB_TOKEN: ${{ github.token }}
           AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}

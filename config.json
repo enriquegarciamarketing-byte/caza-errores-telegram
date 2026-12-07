@@ -1771,5 +1771,14 @@
       "asins": []
     }
   ],
-  "alerts_detail_every_passes": 4
+  "alerts_detail_every_passes": 4,
+  "_nota_buffer_x": "07/12/2026 (Enrique): lo que sale en estos canales se publica solo en X (@Huntzenn) con Buffer, plan gratis, con «Visto en t.me/... #Ad #Afiliado» al final. gif: adjuntar el GIF de la etiqueta de precio. max_dia: tope de tweets al día. organization_id / channel_id: vacío = los busca en tu cuenta de Buffer.",
+  "buffer_x": {
+      "activo": true,
+      "canales": ["caza_errores"],
+      "gif": true,
+      "max_dia": 20,
+      "organization_id": "",
+      "channel_id": ""
+  }
 }

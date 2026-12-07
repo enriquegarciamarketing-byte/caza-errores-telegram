@@ -183,6 +183,18 @@ def enviar(token: str, chat, animacion: Path, texto: str) -> dict:
     return result["result"]
 
 
+def _aviso_texto(token: str, chat, texto: str) -> None:
+    """Aviso corto a tu privado (sin vista previa del enlace, para que no ocupe)."""
+    try:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                     data=json.dumps({"chat_id": chat, "text": texto,
+                                                      "link_preview_options": {"is_disabled": True}}).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=30).read()
+    except Exception as exc:  # noqa: BLE001
+        print(f"Aviso al privado: no ha salido ({exc})")
+
+
 def avisar(token: str, titulo: str, current: float, reference: float | None, link: str,
            ref_label: str = "recomendado", seccion: str | None = None, nombre: str = "", when: str = "",
            canal: str = "caza_errores", chat=None) -> bool:
@@ -206,7 +218,22 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
             from datetime import datetime
             from zoneinfo import ZoneInfo
             when = f"{datetime.now(ZoneInfo('Europe/Madrid')):%d/%m · %H:%M}"
-        res = enviar(token, chat, gif(current, reference, when, nombre, canal), texto)
+        animacion = gif(current, reference, when, nombre, canal)
+        # 07/12/2026 (Enrique): con BUFFER_API_KEY el tweet sale solo en tu X (Buffer, plan gratis) y al privado
+        # solo te llega el aviso; si Buffer falla, te llega el GIF + copy como siempre para subirlo a mano.
+        import buffer_x
+        if buffer_x.activo(canal):
+            tweet = buffer_x.texto_x(texto, canal)
+            try:
+                post_id = buffer_x.publicar(tweet, animacion)
+                print(f"Tweet X ({canal}) publicado en tu X vía Buffer ({post_id})")
+                print(tweet)
+                _aviso_texto(token, chat, f"✅ Publicado en X\n\n{tweet}")
+                return True
+            except Exception as exc:  # noqa: BLE001
+                print(f"Tweet X: Buffer no lo ha publicado ({exc}); te lo mando al privado")
+                texto = f"⚠️ No ha salido solo en X ({exc}). Súbelo tú:\n\n{tweet}"
+        res = enviar(token, chat, animacion, texto)
         tipo = "animación (Telegram lo pasó a MP4)" if "animation" in res else "archivo original"
         info = res.get("document") or {}
         print(f"Tweet X ({canal}) enviado a tu privado como {tipo} · {info.get('file_name')} {info.get('mime_type')} "

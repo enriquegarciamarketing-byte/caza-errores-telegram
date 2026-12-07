@@ -1,0 +1,37 @@
+name: X vía Buffer (pruebas)
+
+# 07/12/2026 (Enrique): los tweets de Caza Errores salen solos en X (@Huntzenn) a través de Buffer (plan gratis).
+# Este workflow es solo para la puesta en marcha: ver tus cuentas de Buffer y lanzar un tweet de prueba.
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "cuentas = ver tus ids de Buffer · prueba = tweet de prueba con GIF · prueba-sin-gif"
+        required: true
+        type: choice
+        options: [cuentas, prueba, prueba-sin-gif]
+        default: cuentas
+
+permissions:
+  contents: read
+
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          case "${{ inputs.accion }}" in
+            cuentas) python -u buffer_x.py cuentas ;;
+            prueba) python -u buffer_x.py prueba ;;
+            prueba-sin-gif) python -u buffer_x.py prueba --sin-gif ;;
+          esac
