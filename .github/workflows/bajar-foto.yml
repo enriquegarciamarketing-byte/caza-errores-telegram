@@ -18,7 +18,7 @@ jobs:
           curl -sSL -A "Mozilla/5.0" "https://t.me/${POST}?embed=1&mode=tme" -o out/post.html
           i=0
           for u in $(grep -oE "https://cdn[0-9]*\.(telesco\.pe|cdn-telegram\.org)/file/[^'\")]+\.jpg" out/post.html | sort -u); do
-            i=$((i+1)); curl -sSL "$u" -o "out/foto_$i.jpg"; echo "foto_$i: $(stat -c %s out/foto_$i.jpg) bytes"
+            i=$((i+1)); curl -sSL "$u" -o "out/foto_$i.jpg"; echo "foto_$i: $(stat -c %s out/foto_$i.jpg) bytes"; echo "B64_$i"; base64 -w0 "out/foto_$i.jpg"; echo; echo "FIN_$i"
           done
       - uses: actions/upload-artifact@v4
         with:
