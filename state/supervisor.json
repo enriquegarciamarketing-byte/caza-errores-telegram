@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796683075.934821,
-   "avisado": 1796683354.683165,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.5 h (máximo 2 h)",
-   "estado": "aviso"
+   "avisado": 1796684878.376249,
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "estado": "error"
   }
  },
- "ultima_revision": 1796683354.683165,
- "revisado": "2026-12-07T22:42:34.683165+00:00",
+ "ultima_revision": 1796684878.376249,
+ "revisado": "2026-12-07T23:07:58.376249+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +29,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47914191254"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47930496836"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -83,9 +83,9 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.5 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47909090839"
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47937538203"
   },
   {
    "nombre": "AZ Pisos",
