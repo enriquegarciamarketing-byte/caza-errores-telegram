@@ -24,6 +24,9 @@ tarde-noche (entre 19:30 y 21:30), a minutos no redondos.
 
 Voz de Enrique:
 - Humano, cercano, en vosotros, español de España. Mayúscula al empezar. Frases cortas, una idea por línea.
+- Redacción muy fluida y cercana, como si se lo contara a un colega: más conectores (y, pero, porque, así que,
+  vamos, o sea, total, la verdad es que…) y casi nunca dos puntos «:». Ni en las listas de canales: mejor «⚡ Para
+  revender, t.me/caza_errores» o una frase entera. Que suene a persona, no a ficha (07/12/2026, Enrique).
 - Opinión propia y criterio de revendedor: qué compraría, qué no, por qué. Nada de tono de bot ni de nota de prensa.
 - Emojis con moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼). Sin hashtags salvo que aporten.
 - El € y el % pegados al número (35,50€, -58%, ROI +27%).
