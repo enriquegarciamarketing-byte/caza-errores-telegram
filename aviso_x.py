@@ -228,7 +228,9 @@ def avisar(token: str, titulo: str, current: float, reference: float | None, lin
                 post_id = buffer_x.publicar(tweet, animacion)
                 print(f"Tweet X ({canal}) publicado en tu X vía Buffer ({post_id})")
                 print(tweet)
-                _aviso_texto(token, chat, f"✅ Publicado en X\n\n{tweet}")
+                variante = post_id.split(" · ", 1)[1] if " · " in post_id else ""
+                _aviso_texto(token, chat, f"✅ Publicado en X ({variante})\n\n{tweet}" if variante
+                             else f"✅ Publicado en X\n\n{tweet}")
                 return True
             except Exception as exc:  # noqa: BLE001
                 print(f"Tweet X: Buffer no lo ha publicado ({exc}); te lo mando al privado")

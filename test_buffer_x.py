@@ -65,6 +65,24 @@ class BufferX(unittest.TestCase):
         self.assertEqual(capt["h"]["Upload-Length"], "6")
         self.assertIn("organizationId b3JnMQ==", capt["h"]["Upload-Metadata"])
 
+    def test_ab_alterna(self):
+        with mock.patch.object(buffer_x, "config", return_value={**buffer_x.config(), "gif": "alternar"}):
+            self.assertEqual([buffer_x.usar_gif(n) for n in range(4)], [True, False, True, False])
+        with mock.patch.object(buffer_x, "config", return_value={**buffer_x.config(), "gif": False}):
+            self.assertFalse(buffer_x.usar_gif(0))
+
+    def test_ab_publica_sin_gif_en_impar(self):
+        subidas = []
+        with mock.patch.dict(os.environ, {"BUFFER_API_KEY": "k"}), \
+                mock.patch.object(buffer_x, "config", return_value={**buffer_x.config(), "gif": "alternar"}), \
+                mock.patch.object(buffer_x, "ids", return_value=("o", "c")), \
+                mock.patch.object(buffer_x, "enviados_hoy", return_value=(3, None)), \
+                mock.patch.object(buffer_x, "subir", side_effect=lambda g, o: subidas.append(g) or "a"), \
+                mock.patch.object(buffer_x, "gql", return_value={"createPost": {"__typename": "PostActionSuccess",
+                                                                               "post": {"id": "p9"}}}):
+            self.assertEqual(buffer_x.publicar("hola", Path("x.gif")), "p9 · B sin GIF")
+        self.assertEqual(subidas, [])
+
 
 if __name__ == "__main__":
     unittest.main()

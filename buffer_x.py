@@ -8,6 +8,7 @@ Copy en X: el de siempre + «Visto en t.me/caza_errores #Ad #Afiliado» al final
 
 API de Buffer (developers.buffer.com): GraphQL en https://api.buffer.com con «Authorization: Bearer <clave>».
 - El GIF se sube primero a uploads.buffer.com (tus en una sola petición) y se adjunta con su id.
+- Test A/B: con "gif": "alternar" en config.json va un tweet con GIF y el siguiente sin él (ver usar_gif).
 - createPost con mode shareNow y schedulingType automatic: sale al momento, no se queda en la cola.
 - Límites del plan gratis: 600 peticiones al día y 1.000 al mes por canal. Cada post gasta 2 (tope del día +
   createPost; la subida del GIF cuenta aparte), así que unos 15-20 errores al día caben de sobra.
@@ -144,13 +145,24 @@ def publicar(texto: str, gif: Path | None = None) -> str:
     tope = min(int(cfg["max_dia"]), limite) if limite else int(cfg["max_dia"])
     if hechos >= tope:
         raise RuntimeError(f"tope del día alcanzado ({hechos}/{tope} posts en X hoy)")
-    assets = [{"image": {"id": subir(gif, org)}}] if gif and cfg["gif"] else []
+    con_gif = usar_gif(hechos)
+    assets = [{"image": {"id": subir(gif, org)}}] if gif and con_gif else []
     entrada = {"text": texto, "channelId": canal, "schedulingType": "automatic", "mode": "shareNow",
                "assets": assets}
     res = gql(CREAR, {"input": entrada})["createPost"]
     if res.get("__typename") != "PostActionSuccess":
         raise RuntimeError(f"Buffer no lo publica: {res.get('message') or res}")
-    return res["post"]["id"]
+    return res["post"]["id"] + (" · A con GIF" if assets else " · B sin GIF")
+
+
+def usar_gif(hechos_hoy: int) -> bool:
+    """Test A/B (07/12/2026, Enrique): con "gif": "alternar" va un tweet con GIF (A) y el siguiente sin GIF (B),
+    para comparar impresiones y clics en X. El orden sale del contador del día de Buffer (par = A, impar = B),
+    así no hace falta guardar nada entre ejecuciones. true / false = siempre con / sin GIF."""
+    modo = config()["gif"]
+    if modo == "alternar":
+        return hechos_hoy % 2 == 0
+    return bool(modo)
 
 
 def main() -> int:
@@ -181,7 +193,7 @@ def main() -> int:
         gif = aviso_x.gif(float(post["current"]), post.get("reference"), post.get("when") or "", post["asin"]) \
             if con_gif else None
         print(texto)
-        print(f"Publicado en X vía Buffer: {publicar(texto, gif)} ({'con' if con_gif else 'sin'} GIF)")
+        print(f"Publicado en X vía Buffer: {publicar(texto, gif)}")
         return 0
     print(f"Acción desconocida: {accion}")
     return 2
