@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184817,
+  "canalninja": 184818,
   "canaldescuentos": 47623,
   "canaldechollos": 40291,
   "chollometro": 90455,
   "Chollos": 20973,
   "erroresychollos": 158,
   "erroresychollospeques": 159,
-  "hotdealsspain": 476
+  "hotdealsspain": 478
  },
  "publicados": [
   {
@@ -1287,7 +1287,24 @@
    "origen": "https://t.me/hotdealsspain/477",
    "message_id": 1176,
    "t": 1796645650
+  },
+  {
+   "asin": "B07NNRKFM4",
+   "origen": "https://t.me/canalninja/184818",
+   "message_id": 1177,
+   "t": 1796645842
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B07NNRKFM4",
+   "segunda": false,
+   "t": 1796645724,
+   "post": {
+    "canal": "canalninja",
+    "id": 184818,
+    "texto": "OFERTA FLASH❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Gofrera Princess 1200W solo 14€ ❗️⚔️️ (PVP: 30€)\n\n✨ Muy buen precio para esta gofrera Princess de 1200 W con placas en forma de corazón, ideal para preparar gofres originales en casa y sorprender en desayunos o meriendas. Cuenta con revestimiento antiadherente para facilitar la extracción de los gofres y simplificar la limpieza.\n\n🛡 https://michollo.to/CyPMv\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
+   }
+  }
+ ]
 }
