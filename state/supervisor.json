@@ -2,13 +2,25 @@
  "problemas": {
   "AZ News": {
    "desde": 1796667778.162926,
-   "avisado": 1796669582.882934,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
+   "avisado": 1796673202.443295,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.9 h (máximo 2 h)",
    "estado": "aviso"
+  },
+  "Agotados de Caza Chollos": {
+   "desde": 1796673202.443295,
+   "avisado": 1796673202.443295,
+   "detalle": "Su última ejecución ha fallado (startup_failure)",
+   "estado": "error"
+  },
+  "Banners entre canales": {
+   "desde": 1796673202.443295,
+   "avisado": 1796673202.443295,
+   "detalle": "Su última ejecución ha fallado (startup_failure)",
+   "estado": "error"
   }
  },
- "ultima_revision": 1796669798.434773,
- "revisado": "2026-12-07T18:56:38.434773+00:00",
+ "ultima_revision": 1796673202.443295,
+ "revisado": "2026-12-07T19:53:22.443295+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +41,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47884657812"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47895505707"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -41,9 +53,9 @@
   {
    "nombre": "Agotados de Caza Chollos",
    "repo": "caza-errores-telegram",
-   "estado": "ok",
-   "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47895814030"
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (startup_failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47900284109"
   },
   {
    "nombre": "Resumen de la noche",
@@ -76,15 +88,15 @@
   {
    "nombre": "Banners entre canales",
    "repo": "caza-errores-telegram",
-   "estado": "ok",
-   "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47890595056"
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (startup_failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47900236105"
   },
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.9 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47860756895"
   },
   {
