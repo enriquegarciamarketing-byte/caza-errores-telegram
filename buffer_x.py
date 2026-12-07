@@ -288,9 +288,10 @@ def main() -> int:
         datos = rs.datos_semana(domingo)
         marca = rs._marca()
         gente = {k: int(v) for k, v in (marca.get("miembros") or {}).items() if v is not None}
-        mp4 = rs.video("caza_errores", datos, gente, marca.get("nuevos"), rs.OUT / "fijado_x.mp4")
+        # la imagen fija (con las cifras finales), que el vídeo empieza contando desde 0 y en X se ve ese 0 de portada
+        foto = rs.imagen("caza_errores", datos, gente, marca.get("nuevos"), rs.OUT / "fijado_x.jpg")[0]
         print(f"Semana pasada: {datos['caza_errores']['ofertas']} · {round(datos['caza_errores']['ahorro'])}€ · {gente}")
-        print(f"Publicado en X vía Buffer: {publicar_media(texto, Path(mp4))}")
+        print(f"Publicado en X vía Buffer: {publicar_media(texto, Path(foto))}")
         _privado(f"✅ Publicado en X (con el resumen de la semana)\n\n{texto}")
         return 0
     print(f"Acción desconocida: {accion}")
