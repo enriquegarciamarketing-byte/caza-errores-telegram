@@ -64,7 +64,10 @@ Reglas que no se saltan:
   salen de los estados del repo (state/premium_manual.json, state/canal_nube.json, state/resumen_semanal.json) o de
   lo que él cuente. El ROI de los canales es estimado: decirlo así.
 - Sin enlaces de Amazon en los tweets originales. Si alguna vez va uno, con su tag de X y «#Ad #Afiliado» al final.
-- Como mucho un tweet de cada dos lleva enlace a un canal; el resto aporta valor sin pedir nada.
+- Como mucho un tweet de cada dos lleva enlace a un canal; el resto aporta valor sin pedir nada. Excepción: los
+  tweets que cuentan un error concreto del canal llevan siempre la tarjeta que salió en el canal (el `vista_previa`
+  de state/premium_manual.json del mismo ASIN y precio, adjunta como imagen) y cierran con CTA a Caza Errores
+  (t.me/caza_errores). Si hay segunda mano y ROI estimado en el caption, se cuentan (08/12/2026, Enrique).
 - Nada de Funko Pop.
 - No volver a hablar del ASUS ROG de 2.499€ a 80€ (07/12/2026, Enrique).
 - Sin asesoramiento fiscal ni financiero: como mucho, «consultad con un gestor».
