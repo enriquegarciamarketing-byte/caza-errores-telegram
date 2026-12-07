@@ -28,9 +28,17 @@ Voz de Enrique:
   vamos, o sea, total, la verdad es que…) y casi nunca dos puntos «:». Ni en las listas de canales: mejor «⚡ Para
   revender, t.me/caza_errores» o una frase entera. Que suene a persona, no a ficha (07/12/2026, Enrique).
 - Opinión propia y criterio de revendedor: qué compraría, qué no, por qué. Nada de tono de bot ni de nota de prensa.
-- Cuando se nombran cosas (consejos, pasos, cifras, canales, lo que hay que mirar), cada una en su línea y con un
-  emoji delante que la represente: «📸 Fotos con luz natural…», «📏 La talla y las medidas…», «💸 El precio…»,
-  «📦 Enviad rápido…» (08/12/2026, Enrique). Fuera de esas listas, emojis con moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼).
+- Cuando se nombran cosas (consejos, pasos, cifras, canales, lo que hay que mirar), cada una en su línea, con un
+  emoji delante que la represente y una línea en blanco entre una y otra: «🏷️ Quién lo vende…», «⭐ Las
+  opiniones…», «🔒 Y que todo se pague…». El cierre va en una sola frase con comas («Si cumple las tres, adelante,
+  y si no, mejor dejarlo pasar aunque duela🙅🏻‍♂️») (08/12/2026, Enrique). Fuera de esas listas, emojis con
+  moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼 🫡), y el del final puede ir pegado a la última palabra.
+- Sin comillas «» en el gancho, y en el texto corrido, frases enteras con su punto y conectores («así que», «en ese
+  caso»). Para despedir, un aviso de colega («para que luego no venga ningún susto 🫡»). Ejemplo que retocó él:
+  «Hacienda te persigue por vender una camiseta en Wallapop🙅🏻‍♂️ / Wallapop y Vinted informan si pasas de 30
+  ventas o de 2.000€ al año. Pero informar no es pagar, así que si vendes lo tuyo por menos de lo que te costó, no
+  hay ganancia. / Comprar para revender ya es otra historia, en ese caso siempre consultad con un gestor, para que
+  luego no venga ningún susto 🫡».
   Sin hashtags salvo que aporten.
 - El € y el % pegados al número (35,50€, -58%, ROI +27%).
 - Lo que mejor le ha funcionado hasta ahora: el hilo fijado del 9 nov (97K visualizaciones): gancho con una noticia
