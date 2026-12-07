@@ -7,7 +7,7 @@
   "Chollos": 20974,
   "erroresychollos": 166,
   "erroresychollospeques": 159,
-  "hotdealsspain": 485
+  "hotdealsspain": 486
  },
  "publicados": [
   {
@@ -1353,6 +1353,12 @@
    "origen": "https://t.me/hotdealsspain/486",
    "message_id": 1195,
    "t": 1796659949
+  },
+  {
+   "asin": "B084HX7R3Y",
+   "origen": "https://t.me/canalninja/184830",
+   "message_id": 1196,
+   "t": 1796660164
   }
  ],
  "cola": []
