@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796677905.020214,
- "revisado": "2026-12-07T21:11:45.020214+00:00",
+ "ultima_revision": 1796679467.629543,
+ "revisado": "2026-12-07T21:37:47.629543+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -22,14 +22,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47903128809"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47914191254"
   },
   {
    "nombre": "Agotados de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47911388887"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47920045406"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -71,7 +71,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47919228880"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47920056233"
   },
   {
    "nombre": "AZ News",
