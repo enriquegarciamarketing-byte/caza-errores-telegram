@@ -17,6 +17,22 @@ reventa (Wallapop, Vinted), y que la gente entienda por qué le compensa estar e
 - Un banner animado al día para unirse a un canal (Caza Errores, Caza Chollos o WhatsApp).
 - El resumen de la semana el domingo por la noche.
 
+## Público y posicionamiento (08/12/2026, Enrique)
+
+El público es la gente que quiere comprar chollos y errores de precio (para ella o para revender). La reventa es un
+ángulo más, no el centro. Todo el perfil tiene que decir a la primera «aquí te enteras de los errores de precio y
+chollos de Amazon antes de que vuelen».
+
+- Palabras clave donde X busca (nombre, bio y primera línea de los tweets): «errores de precio», «error de precio»,
+  «chollos», «Amazon». Al buscar «errores de precio» en Personas, @Huntzenn no salía ni entre las 16 primeras cuentas.
+  Las que salen llevan esas palabras en el nombre.
+- Peso de los pilares para este público: ~40% errores reales que han saltado (con su tarjeta y CTA), ~25% cómo pillar
+  errores y chollos (notificaciones, cancelaciones, vendedor externo, devoluciones, cuándo desconfiar), ~15% chollos
+  de temporada para uso propio (regalos de Navidad, rebajas de enero) con Caza Chollos, ~10% reventa y ~10% preguntas
+  a la comunidad.
+- Respuestas a conversaciones de compradores (gente a la que le han cancelado un error, que pregunta si un precio es
+  error, que busca regalo barato o se queja de un precio), además de las del sector.
+
 ## Tweets originales: 2 al día
 
 Por Buffer (workflow `buffer-x.yml`, acción `programar`), uno por la mañana (entre 9:00 y 10:30) y otro por la
