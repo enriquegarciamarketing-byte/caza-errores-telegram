@@ -8,10 +8,11 @@ from PIL import Image
 lector = ec.LectorCuenta.from_env()
 for arg in sys.argv[1:]:
     canal, pid = arg.split("/")
-    posts = ec.leer_canal(canal) or []
-    post = next((p for p in posts if str(p["id"]) == pid), None)
-    if not post and lector:
+    post = None
+    if lector:  # foto a tamaño completo
         post = next((p for p in lector.leer(canal, 40) if str(p["id"]) == pid), None)
+    if not post:
+        post = next((p for p in (ec.leer_canal(canal) or []) if str(p["id"]) == pid), None)
     print(f"\n===== {arg}: {'web' if post and post.get('foto') else 'cuenta' if post else 'NO ENCONTRADO'}")
     if not post:
         continue
