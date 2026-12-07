@@ -1,19 +1,33 @@
-name: X vía Buffer (pruebas)
+name: X vía Buffer
 
 # 07/12/2026 (Enrique): los tweets de Caza Errores salen solos en X (@Huntzenn) a través de Buffer (plan gratis).
-# Este workflow es solo para la puesta en marcha: ver tus cuentas de Buffer y lanzar un tweet de prueba.
+# cuentas / prueba: puesta en marcha. programar: tweets originales del perfil (experto en reventa) a una hora
+# concreta; los lanza Claude cada día y a ti te llega el aviso al privado del bot.
 on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "cuentas = ver tus ids de Buffer · prueba = tweet de prueba con GIF · prueba-sin-gif"
+        description: "cuentas · prueba (con GIF) · prueba-sin-gif · programar (tweet original a una hora)"
         required: true
         type: choice
-        options: [cuentas, prueba, prueba-sin-gif]
+        options: [cuentas, prueba, prueba-sin-gif, programar]
         default: cuentas
+      texto:
+        description: "programar: texto del tweet"
+        required: false
+        type: string
+        default: ""
+      cuando:
+        description: "programar: fecha y hora ISO con zona, p. ej. 2026-12-08T09:41:00+01:00"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
+
+env:
+  ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
 
 jobs:
   buffer:
@@ -29,9 +43,14 @@ jobs:
       - name: Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ACCION: ${{ inputs.accion }}
+          TEXTO: ${{ inputs.texto }}
+          CUANDO: ${{ inputs.cuando }}
         run: |
-          case "${{ inputs.accion }}" in
+          case "$ACCION" in
             cuentas) python -u buffer_x.py cuentas ;;
             prueba) python -u buffer_x.py prueba ;;
             prueba-sin-gif) python -u buffer_x.py prueba --sin-gif ;;
+            programar) python -u buffer_x.py programar ;;
           esac

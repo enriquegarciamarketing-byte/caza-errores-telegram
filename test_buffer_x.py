@@ -84,5 +84,18 @@ class BufferX(unittest.TestCase):
         self.assertEqual(subidas, [])
 
 
+    def test_programar_a_hora(self):
+        entradas = []
+        with mock.patch.dict(os.environ, {"BUFFER_API_KEY": "k"}), \
+                mock.patch.object(buffer_x, "ids", return_value=("o", "c")), \
+                mock.patch.object(buffer_x, "gql", side_effect=lambda q, v: entradas.append(v["input"]) or
+                                  {"createPost": {"__typename": "PostActionSuccess", "post": {"id": "p1"}}}):
+            self.assertEqual(buffer_x.programar("Hola", "2099-01-02T09:41:00+01:00"), "p1")
+            with self.assertRaises(RuntimeError):
+                buffer_x.programar("Hola", "2020-01-02T09:41:00+01:00")
+        self.assertEqual(entradas[0]["mode"], "customScheduled")
+        self.assertEqual(entradas[0]["dueAt"], "2099-01-02T08:41:00Z")
+
+
 if __name__ == "__main__":
     unittest.main()

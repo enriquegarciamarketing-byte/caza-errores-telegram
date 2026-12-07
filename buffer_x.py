@@ -155,6 +155,35 @@ def publicar(texto: str, gif: Path | None = None) -> str:
     return res["post"]["id"] + (" · A con GIF" if assets else " · B sin GIF")
 
 
+def programar(texto: str, cuando: str) -> str:
+    """Tweet original (07/12/2026, Enrique: el perfil como experto en reventa) a una hora concreta.
+    cuando: fecha y hora ISO 8601 con zona, p. ej. 2026-12-08T09:41:00+01:00. Va a la cola de Buffer
+    (customScheduled), así que sale aunque tu PC esté apagado; si no te gusta, lo borras en Buffer antes."""
+    from datetime import datetime, timezone
+    due = datetime.fromisoformat(cuando)
+    if due.tzinfo is None:
+        from zoneinfo import ZoneInfo
+        due = due.replace(tzinfo=ZoneInfo("Europe/Madrid"))
+    if due <= datetime.now(timezone.utc):
+        raise RuntimeError(f"la hora {cuando} ya ha pasado")
+    _, canal = ids()
+    entrada = {"text": texto.strip(), "channelId": canal, "schedulingType": "automatic", "mode": "customScheduled",
+               "dueAt": due.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), "assets": []}
+    res = gql(CREAR, {"input": entrada})["createPost"]
+    if res.get("__typename") != "PostActionSuccess":
+        raise RuntimeError(f"Buffer no lo programa: {res.get('message') or res}")
+    return res["post"]["id"]
+
+
+def _privado(texto: str) -> None:
+    import privado
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = privado.admin_id()
+    if token and chat:
+        import aviso_x
+        aviso_x._aviso_texto(token, chat, texto)
+
+
 def usar_gif(hechos_hoy: int) -> bool:
     """Test A/B (07/12/2026, Enrique): con "gif": "alternar" va un tweet con GIF (A) y el siguiente sin GIF (B),
     para comparar impresiones y clics en X. El orden sale del contador del día de Buffer (par = A, impar = B),
@@ -166,7 +195,8 @@ def usar_gif(hechos_hoy: int) -> bool:
 
 
 def main() -> int:
-    """Uso desde el workflow buffer-x.yml: python buffer_x.py cuentas | prueba [--sin-gif]."""
+    """Uso desde el workflow buffer-x.yml: python buffer_x.py cuentas | prueba [--sin-gif] | programar
+    (programar lee TEXTO y CUANDO del entorno)."""
     import sys
     if not clave():
         print("Falta el secreto BUFFER_API_KEY")
@@ -194,6 +224,21 @@ def main() -> int:
             if con_gif else None
         print(texto)
         print(f"Publicado en X vía Buffer: {publicar(texto, gif)}")
+        return 0
+    if accion == "programar":
+        from datetime import datetime
+        texto, cuando = os.environ.get("TEXTO", ""), os.environ.get("CUANDO", "")
+        if not texto.strip() or not cuando.strip():
+            print("Faltan TEXTO o CUANDO")
+            return 2
+        if len(texto) > 4000:
+            print("Texto demasiado largo")
+            return 2
+        post_id = programar(texto, cuando)
+        hora = datetime.fromisoformat(cuando).strftime("%d/%m a las %H:%M")
+        print(f"Programado en X para el {hora} ({post_id})\n{texto}")
+        _privado(f"📅 Tweet programado en X para el {hora}\n\n{texto.strip()}\n\n"
+                 "Si no te gusta, bórralo en Buffer → Huntzenn → Queue antes de esa hora.")
         return 0
     print(f"Acción desconocida: {accion}")
     return 2
