@@ -1,13 +1,15 @@
 """GIF para tweets de X (08/12/2026, Enrique): errores en columnas (la distribución del primer fijado) con la línea
 gráfica del resumen semanal: marco de Caza Errores con su pestaña, tarjetas blancas, % en rojo, precio de antes
 tachado, píldora roja con el precio contando hacia abajo y pie rojo con Telegram. Sin fotos de Amazon (las normas de
-afiliados no dejan collages). Cambia ITEMS (3 o 4), TITULO y SUB y ejecuta:
-    python tarjeta_x.py carpeta_salida
+afiliados no dejan collages; 08/12/2026, Enrique: «las tarjetas con foto del producto sí o sí», así que cada columna
+lleva la foto recortada de la tarjeta del canal, la de vista_previa en state/premium_manual.json). Cambia ITEMS
+(3 o 4), TITULO y SUB y ejecuta:
+    python tarjeta_x.py carpeta_salida carpeta_con_las_tarjetas_jpg
 Saca tarjeta_x.jpg (fija) y tarjeta_x.gif (animada, para subir a X como GIF, no como vídeo)."""
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import animacion
@@ -23,13 +25,30 @@ TITULO = "Errores de un solo día"
 SUB = "Lo que saltó en Caza Errores el lunes 7 dic · precio al publicar"
 KICK = "AL MOMENTO"
 PIE, PIE_LINK = "Avisos gratis al momento", "t.me/caza_errores"
-# (nombre corto, icono de assets/emoji, precio de antes, precio de hoy, % de descuento)
+# (nombre corto, tarjeta del canal en JPG (vista_previa) o icono de assets/emoji, precio de antes, de hoy, % dto)
 ITEMS = [
-    ("Cortabordes Kärcher LTR 36-33", "bricolaje", 149.95, 16.33, 89),
-    ("Casco de esquí Black Crevice", "deporte", 120.54, 10.65, 91),
-    ("Placa base MSI B850 Gaming WiFi", "tecnologia", 233.40, 28.00, 88),
-    ("Estación Fellowes Lotus LT", "otros", 319.19, 51.15, 84),
+    ("Kärcher LTR 36-33", "B084KCMBRF-85e1be6c1c.jpg", 149.95, 16.33, 89),
+    ("Casco Black Crevice", "B07XLRNJ5W-6793ed6465.jpg", 120.54, 10.65, 91),
+    ("Placa MSI B850 WiFi", "B0DQBT2DZ8-8adc2f5fda.jpg", 233.40, 28.00, 88),
+    ("Fellowes Lotus LT", "B0866858RM-8b0f9b3a8f.jpg", 319.19, 51.15, 84),
 ]
+FOTOS = Path(".")  # carpeta donde están las tarjetas JPG (se cambia por argumento)
+_cache = {}
+
+
+def foto(ruta: Path, ancho: int, alto: int) -> Image.Image:
+    """La foto del producto recortada de la tarjeta del canal (zona entre la pestaña y la gráfica, sin el blanco)."""
+    k = (str(ruta), ancho, alto)
+    if k not in _cache:
+        im = Image.open(ruta).convert("RGB")
+        u = im.width / 1060
+        reg = im.crop((round(60 * u), round(118 * u), round(1000 * u), round(555 * u)))
+        dif = ImageChops.difference(reg, Image.new("RGB", reg.size, "white")).convert("L").point(
+            lambda v: 255 if v > 40 else 0)
+        reg = reg.crop(dif.getbbox() or (0, 0, reg.width, reg.height))
+        e = min(ancho / reg.width, alto / reg.height)
+        _cache[k] = reg.resize((max(1, round(reg.width * e)), max(1, round(reg.height * e))), Image.LANCZOS)
+    return _cache[k]
 
 
 def lienzo(t=None):
@@ -46,8 +65,8 @@ def lienzo(t=None):
     L.d.polygon([(rx + 19, ly), (rx, ly + 26), (rx + 13, ly + 26), (rx + 7, ly + 45), (rx + 28, ly + 16),
                  (rx + 15, ly + 16)], fill=mc.ROJO)
     L.marca("rayo", "lienzo", (rx, ly, rx + 28, ly + 45))
-    L.texto("titulo", "lienzo", (mx + 42, 48), TITULO, _f(44, b"Black"), DARK)
-    L.texto("sub", "lienzo", (mx, 82), SUB, _f(21, b"SemiBold"), GREY)
+    L.texto("titulo", "lienzo", (mx + 42, 46), TITULO, _f(42, b"Black"), DARK)
+    L.texto("sub", "lienzo", (mx, 78), SUB, _f(20, b"SemiBold"), GREY)
     fk = _f(16, b"ExtraBold")
     kw = L.d.textlength(KICK, font=fk) + 30
     kick = (W - mx - kw, 14, W - mx, 48)
@@ -58,7 +77,7 @@ def lienzo(t=None):
     # ---- Columnas
     n, gap = len(ITEMS), 18
     cw = (W - 2 * mx - (n - 1) * gap) / n
-    y0, y1 = 104, 384
+    y0, y1 = 94, 388
     fn = _f(21, b"ExtraBold")
     for i, (nombre, icono, ref, final, dto) in enumerate(ITEMS):
         a = k(0.15 + 0.2 * i, 0.5)
@@ -74,19 +93,33 @@ def lienzo(t=None):
         nc = f"col_{i}"
         L.contenedores[nc] = caja
         cx = (caja[0] + caja[2]) / 2
-        # icono de la categoría
-        r, cyi = 30, caja[1] + 22 + 30
-        L.d.ellipse((cx - r, cyi - r, cx + r, cyi + r), fill=PISTA)
-        ic = _icono(icono, 32)
-        L.im.paste(ic, (round(cx - ic.width / 2), round(cyi - ic.height / 2)), ic)
-        L.marca(f"icono_{i}", nc, (cx - r, cyi - r, cx + r, cyi + r))
-        # nombre (2 líneas, centrado)
-        lineas = ri._lineas(L.d, nombre, fn, cw - 32, 2)
-        ty = cyi + r + 12
+        # foto del producto (o icono si no hay tarjeta)
+        if icono.endswith(".jpg"):
+            fh, fw = 124, cw - 28
+            ph_ = foto(FOTOS / icono, round(fw), fh)
+            L.im.paste(ph_, (round(cx - ph_.width / 2), round(caja[1] + 12 + (fh - ph_.height) / 2)))
+            L.marca(f"foto_{i}", nc, (cx - fw / 2, caja[1] + 12, cx + fw / 2, caja[1] + 12 + fh))
+            ty = caja[1] + 12 + fh + 12
+            maxl = 1
+        else:
+            r, cyi = 30, caja[1] + 22 + 30
+            L.d.ellipse((cx - r, cyi - r, cx + r, cyi + r), fill=PISTA)
+            ic = _icono(icono, 32)
+            L.im.paste(ic, (round(cx - ic.width / 2), round(cyi - ic.height / 2)), ic)
+            L.marca(f"icono_{i}", nc, (cx - r, cyi - r, cx + r, cyi + r))
+            ty = cyi + r + 12
+            maxl = 2
+        fni = fn
+        if maxl == 1:  # una sola línea: se encoge la letra antes que cortar el nombre
+            sz = 21
+            while L.d.textlength(nombre, font=_f(sz, b"ExtraBold")) > cw - 24 and sz > 16:
+                sz -= 1
+            fni = _f(sz, b"ExtraBold")
+        lineas = ri._lineas(L.d, nombre, fni, cw - 24, maxl)
         for j, lin in enumerate(lineas):
-            L.texto(f"nombre_{i}_{j}", nc, (cx, ty + j * 27), lin, fn, DARK, "mt")
+            L.texto(f"nombre_{i}_{j}", nc, (cx, ty + j * 27), lin, fni, DARK, "mt")
         # % y antes tachado
-        ym = caja[1] + 160
+        ym = caja[1] + (186 if maxl == 1 else 160)
         pct = f"-{dto}%"
         fd = _f(19, b"ExtraBold")
         bw = L.d.textlength(pct, font=fd) + 22
@@ -107,9 +140,9 @@ def lienzo(t=None):
         L.texto(f"antes_{i}", nc, (xa, ym + 14), antes, fa, (120, 120, 120), "lm")
         L.d.line((xa - 2, ym + 15, xa + aw + 2, ym + 15), fill=(90, 90, 90), width=2)
         # píldora con el precio de hoy, que baja contando
-        ph = 56
+        ph = 54
         p0, p1 = caja[0] + 16, caja[2] - 16
-        pcy = caja[3] - 18 - ph / 2
+        pcy = caja[3] - 14 - ph / 2
         _degradado_redondo(L.im, (p0, pcy - ph / 2, p1, pcy + ph / 2), ph / 2, rojo, (150, 20, 40))
         L.marca(f"pildora_{i}", nc, (p0, pcy - ph / 2, p1, pcy + ph / 2))
         q = k(0.5 + 0.2 * i, 1.0)
@@ -120,7 +153,7 @@ def lienzo(t=None):
         L.d.text(((p0 + p1) / 2, pcy + 2), _eur(val), font=_f(size, b"Black", True), fill="white", anchor="mm")
 
     # ---- Pie rojo con Telegram
-    fy0, fy1 = 404, 456
+    fy0, fy1 = 408, 458
     _degradado_redondo(L.im, (mx, fy0, W - mx, fy1), 27, rojo)
     L.contenedores["pie"] = (mx, fy0, W - mx, fy1)
     r = 18
@@ -152,4 +185,6 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        FOTOS = Path(sys.argv[2])
     main(Path(sys.argv[1] if len(sys.argv) > 1 else "output"))

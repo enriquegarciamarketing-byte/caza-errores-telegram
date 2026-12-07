@@ -53,7 +53,8 @@ Voz de Enrique:
   revender, t.me/caza_errores» o una frase entera. Que suene a persona, no a ficha (07/12/2026, Enrique).
 - Opinión propia y criterio de revendedor: qué compraría, qué no, por qué. Nada de tono de bot ni de nota de prensa.
 - Cuando se nombran cosas (consejos, pasos, cifras, canales, lo que hay que mirar), cada una en su línea, con un
-  emoji delante que la represente y una línea en blanco entre una y otra: «🏷️ Quién lo vende…», «⭐ Las
+  emoji delante que la represente. En listas cortas de productos con precio, todas seguidas sin línea en blanco
+  (así lo dejó Enrique en el fijado del 08/12); en consejos o pasos más largos, una línea en blanco entre una y otra: «🏷️ Quién lo vende…», «⭐ Las
   opiniones…», «🔒 Y que todo se pague…». El cierre va en una sola frase con comas («Si cumple las tres, adelante,
   y si no, mejor dejarlo pasar aunque duela🙅🏻‍♂️») (08/12/2026, Enrique). Fuera de esas listas, emojis con
   moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼 🫡), y el del final puede ir pegado a la última palabra.
@@ -88,7 +89,9 @@ Reglas que no se saltan:
   (t.me/caza_errores). Si hay segunda mano y ROI estimado en el caption, se cuentan (08/12/2026, Enrique).
 - Las piezas propias para X (fijado, listas de errores) van con la línea gráfica del resumen semanal de Caza Errores
   (marco con pestaña, tarjetas blancas, píldora roja, pie rojo con Telegram), en 16:9 (1280×720, nunca cuadradas)
-  con los productos en columnas, y sin fotos de Amazon: se hacen con `tarjeta_x.py` (08/12/2026, Enrique). Los .gif se suben a la rama imagenes (img/x/) para tener URL pública.
+  con los productos en columnas y la foto de cada producto (recortada de su tarjeta del canal; Enrique la quiere
+  «sí o sí» aunque las normas de afiliados de Amazon desaconsejan los collages): se hacen con `tarjeta_x.py`
+  (08/12/2026, Enrique). Los .gif se suben a la rama imagenes (img/x/) para tener URL pública.
 - Todo tweet original con CTA a un canal lleva imagen o GIF (08/12/2026, Enrique): la tarjeta del error si va de un
   error concreto y, si no, el banner animado de Caza Errores, ya subido y público en
   https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/x/banner-caza-errores.mp4

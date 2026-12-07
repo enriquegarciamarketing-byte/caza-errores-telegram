@@ -23,11 +23,11 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 ## 08/12/2026 (madrugada) · perfil
 
-- Nuevo tweet fijado (00:49, https://x.com/Huntzenn/status/2130087317993894396): los 4 errores del lunes 07/12
-  (Kärcher, casco, placa MSI, Fellowes) con un GIF 16:9 hecho con tarjeta_x.py (columnas, línea del resumen
-  semanal) y CTA. Antes se borraron dos versiones: la de las 00:37 (vídeo y collage de tarjetas) y la de las 00:44
-  (GIF cuadrado en lista). Enrique quiere 16:9, en columnas y con el branding del resumen. Sustituye al banner
-  fijado del 07/12 (255 impresiones, 6 clics). Medirlo frente a ese.
+- Nuevo tweet fijado (00:53, https://x.com/Huntzenn/status/2130088388795527613): los 4 errores del lunes 07/12
+  (Kärcher, casco, placa MSI, Fellowes) con un GIF 16:9 hecho con tarjeta_x.py (columnas con la foto de cada
+  producto, línea del resumen semanal) y el copy de Enrique (lista sin líneas en blanco). Antes se borraron tres
+  versiones (vídeo con collage, GIF cuadrado en lista y GIF 16:9 sin fotos). Medirlo frente al banner fijado del
+  07/12 (255 impresiones, 6 clics).
 - Categoría del perfil cambiada de «Social Media Influencer» a «Shopping & Retail». Nombre y bio los lleva Enrique
   (no tocarlos).
 
