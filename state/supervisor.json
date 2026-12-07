@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796667778.162926,
-   "avisado": 1796667778.162926,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
+   "avisado": 1796669582.882934,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796667979.396671,
- "revisado": "2026-12-07T18:26:19.396671+00:00",
+ "ultima_revision": 1796669582.882934,
+ "revisado": "2026-12-07T18:53:02.882934+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,14 +29,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47873491800"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47884657812"
   },
   {
    "nombre": "Agotados de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47878662483"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47890588238"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -78,13 +78,13 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47889792709"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47890595056"
   },
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47860756895"
   },
   {
