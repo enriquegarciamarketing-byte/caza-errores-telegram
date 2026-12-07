@@ -17748,6 +17748,26 @@
    "brand": "bosch",
    "espejo": "canalninja",
    "origen": "https://t.me/canalninja/184830"
+  },
+  {
+   "asin": "B0GTMK47X2",
+   "jl_id": "",
+   "price": 23.9,
+   "reference": 34.99,
+   "t": 1796661304,
+   "url": "https://www.amazon.es/dp/B0GTMK47X2?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1197,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-32%)</b>\n\n<b>Ufesa Sunrise Joie Tostadora 900W</b>\n\n💶 PRECIO: <b>23,90€</b>\n❌ (Antes: <s>34,99€</s>)\n🔥 ¡Te ahorras <b>11,09€</b>! (32 % dto.)\n\n🕒 Precio a las 17:35 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GTMK47X2?tag=cazachollos0c-21\">amazon.es/dp/B0GTMK47X2</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Ufesa Sunrise Joie Tostadora 900W, 2 Rebanadas, 6 Niveles de Tostado, Función Descongelar y Recalentar, Bandeja Recogemigas, Centrado Automá",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Cocina",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GTMK47X2-4330fc65ff.jpg",
+   "brand": "",
+   "espejo": "canalninja",
+   "origen": "https://t.me/canalninja/184831"
   }
  ],
  "seen": {
@@ -17961,16 +17981,6 @@
    "why": "solo -16% frente a su PVP recomendado (15,25 €)",
    "price": 12.77
   },
-  "MQ8ga01": {
-   "t": 1794068994,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 17.9
-  },
-  "18dadn1": {
-   "t": 1794068700,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 179.99
-  },
   "RrbKppR": {
    "t": 1794071512,
    "why": "solo -3% de bajada real frente a su mínimo de los 30 días anteriores (1.399,00 €)",
@@ -18095,11 +18105,6 @@
    "t": 1794082356,
    "why": "solo -35% frente a su PVP recomendado (19,90 €)",
    "price": 12.99
-  },
-  "1LNzDGW": {
-   "t": 1794068994,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 269.0
   },
   "7envzxR": {
    "t": 1794086027,
@@ -298984,7 +298989,7 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 12
+   "2026-12-07": 13
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -299008,8 +299013,8 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 12
+   "2026-12-07": 13
   },
-  "last_deal": 1796658918
+  "last_deal": 1796661304
  }
 }
