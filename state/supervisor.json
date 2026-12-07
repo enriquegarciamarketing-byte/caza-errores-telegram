@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796611635.944585,
-   "avisado": 1796615145.135764,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.0 h (máximo 2 h)",
+   "avisado": 1796615929.111724,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.2 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796615242.529071,
- "revisado": "2026-12-07T03:47:22.529071+00:00",
+ "ultima_revision": 1796615929.111724,
+ "revisado": "2026-12-07T03:58:49.111724+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -22,7 +22,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47707292190"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47708466110"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -57,7 +57,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47622901425"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47708553181"
   },
   {
    "nombre": "Posts de X",
@@ -71,7 +71,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47742230892"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47744849838"
   },
   {
    "nombre": "Banners entre canales",
@@ -84,7 +84,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.0 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.2 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47724518279"
   },
   {
