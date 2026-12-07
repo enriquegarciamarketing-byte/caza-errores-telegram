@@ -3,7 +3,7 @@
   "erroresychollos": 158,
   "erroresycholloswarehouse": 78,
   "ErroresRutaYChollos": 371,
-  "erroresychollosropa": 217,
+  "erroresychollosropa": 218,
   "erroresychollosbasicos": 210,
   "ZorroAhorrador": 516
  },
@@ -2370,8 +2370,25 @@
     "origen": "https://t.me/erroresychollosropa/217",
     "message_id": 1178,
     "t": 1796648657
+   },
+   {
+    "asin": "B0FVXRFB32",
+    "origen": "https://t.me/erroresychollosropa/218",
+    "message_id": 1179,
+    "t": 1796648838
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B0FVXRFB32",
+    "segunda": false,
+    "t": 1796648694,
+    "post": {
+     "canal": "erroresychollosropa",
+     "id": 218,
+     "texto": "🔥 OFERTAZA\n\n👗 Tommy Hilfiger Gold Button Poplin Ww0ww49628 Pack de 1\n\n📏 Talla S\n🅰️ Vendido por Amazon\n\nPrecio a las 14:04 del 07/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
+    }
+   }
+  ]
  }
 }
