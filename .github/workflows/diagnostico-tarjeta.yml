@@ -25,4 +25,4 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
-        run: python -u tools/diagnostico_tarjeta.py ${{ inputs.posts }}
+        run: python -u tools/diagnostico_tarjeta.py ${{ inputs.posts }} && python -u tools/escaneo_tarjeta.py ${{ inputs.posts }}
