@@ -40,7 +40,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null  # precios de la tarjeta de Kevin
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null  # respaldo del OCR
+      - run: python -m pip install -r requirements-ocr.txt && python -m pip install --no-deps "rapidocr-onnxruntime>=1.2.3,<2"  # OCR de la tarjeta de Kevin (07/12/2026)
       - name: Repasar
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

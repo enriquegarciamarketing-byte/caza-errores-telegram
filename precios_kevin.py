@@ -49,16 +49,18 @@ def _precio_actual(im, label: dict) -> float | None:
 
 def leer_tarjeta(imagen) -> dict | None:
     """imagen: ruta, bytes o PIL.Image. Devuelve {"current", "reference", "ahorro", "pct"} o None si no cuadra."""
-    try:
-        import pytesseract  # noqa: F401
-        from PIL import Image
-    except ImportError:
-        return None
+    from PIL import Image
     if isinstance(imagen, (bytes, bytearray)):
         imagen = Image.open(io.BytesIO(imagen))
     elif not hasattr(imagen, "size"):
         imagen = Image.open(imagen)
     im = imagen.convert("RGB")
+    try:  # 07/12/2026: primero RapidOCR, que sí lee las cajas de color; tesseract queda de respaldo
+        rapida = leer_tarjeta_rapida(im)
+    except Exception:
+        rapida = None
+    if rapida:
+        return rapida
     if im.width < 1100:  # la vista web da la foto más pequeña: se amplía para el OCR
         im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
     try:
@@ -81,6 +83,86 @@ def leer_tarjeta(imagen) -> dict | None:
     if saving <= 0 or abs(leido - pct) > 1:  # el -% de su tarjeta tiene que cuadrar con actual + ahorro
         return None
     return {"current": current, "reference": reference, "ahorro": saving, "pct": pct}
+
+
+# ------------------------------------------------------------------ OCR con RapidOCR (07/12/2026)
+# Tesseract no lee el texto blanco de las cajas de color de la tarjeta de Kevin: llevaba días sin acertar ni una
+# (el vigía tiraba de la API y en el warehouse daba el mismo precio de nuevo y de segunda mano, así que se saltaba
+# los posts). RapidOCR las lee bien. Coordenadas de la tarjeta a 1170 px de ancho (la foto completa de la cuenta;
+# la de la vista web se amplía a ese ancho):
+#   y≈600  etiquetas: «Precio recomendado» o «Nuevo en Amazon» (izq.) · «Precio actual» o «Warehouse» (dcha.)
+#   y≈665  precio actual, el número más grande (x≈540) · y≈680 el de referencia a la izquierda (x<450)
+#   y≈890  «Ahorras» y debajo el ahorro · y≈930 el -% a la derecha
+_RAPID = None
+NUM_OCR = re.compile(r"^(\d{1,3}(?:[.,]\d{3})*|\d+)[.,](\d{2})$")
+PCT_OCR = re.compile(r"^-\s?(\d{1,2})\s?%$")
+
+
+def _rapid():
+    global _RAPID
+    if _RAPID is None:
+        from rapidocr_onnxruntime import RapidOCR
+        _RAPID = RapidOCR()
+    return _RAPID
+
+
+def _precio_ocr(txt: str) -> float | None:
+    t = txt.replace("€", "").replace(" ", "").strip()
+    m = NUM_OCR.match(t)
+    if not m:
+        return None
+    return float(re.sub(r"[.,]", "", m.group(1)) + "." + m.group(2))
+
+
+def _cajas_rapid(im) -> list[dict]:
+    import numpy as np
+    res, _ = _rapid()(np.array(im))
+    return [{"t": str(txt).strip(), "x": float(b[0][0]), "y": float(b[0][1]), "h": float(b[2][1] - b[0][1])}
+            for b, txt, _conf in (res or [])]
+
+
+def leer_tarjeta_rapida(im) -> dict | None:
+    """im: PIL.Image RGB. Devuelve {"current", "reference", "ahorro", "pct", "izq"} o None si no cuadra."""
+    from PIL import Image
+    if abs(im.width - 1170) > 4:
+        im = im.resize((1170, round(im.height * 1170 / im.width)), Image.LANCZOS)
+    try:
+        cajas = _cajas_rapid(im)
+    except Exception:
+        return None
+    nums = [dict(c, v=_precio_ocr(c["t"])) for c in cajas if 520 < c["y"] < 1100 and _precio_ocr(c["t"])]
+    if not nums:
+        return None
+    actual = max(nums, key=lambda c: c["h"])
+    if actual["h"] < 110 or actual["x"] < 400:  # sin el precio grande de la derecha no es su tarjeta de siempre
+        return None
+    current = actual["v"]
+    izq = [c for c in nums if c["x"] < 450 and 620 < c["y"] < 860 and c is not actual]
+    reference = izq[0]["v"] if izq else None
+    lab = next((c for c in cajas if c["t"].lower().startswith("ahorr")), None)
+    debajo = [c for c in nums if lab and 0 < c["y"] - lab["y"] < 160 and c["x"] < 450]
+    saving = min(debajo, key=lambda c: c["y"])["v"] if debajo else None
+    leido = next((int(PCT_OCR.match(c["t"].replace(" ", " ")).group(1)) for c in cajas
+                  if PCT_OCR.match(c["t"])), None)
+    if reference and saving:
+        if abs(reference - current - saving) > 0.05:
+            return None
+    elif saving and not reference:
+        reference = round(current + saving, 2)
+    elif reference and not saving:
+        saving = round(reference - current, 2)
+        if leido is None:  # sin ahorro ni -% no hay con qué comprobarlo
+            return None
+    else:
+        return None
+    if saving <= 0 or reference <= current:
+        return None
+    pct = round(saving / reference * 100)
+    if leido is not None and abs(leido - pct) > 1:
+        return None
+    etiqueta = " ".join(c["t"] for c in cajas if 560 < c["y"] < 640 and c["x"] < 450).lower()
+    return {"current": current, "reference": round(reference, 2), "ahorro": round(saving, 2), "pct": pct,
+            "izq": etiqueta}
 
 
 def descargar(url: str) -> bytes:

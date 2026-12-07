@@ -1,0 +1,7 @@
+# 07/12/2026: OCR de la tarjeta de Kevin con RapidOCR (precios_kevin.py). rapidocr-onnxruntime se instala con
+# --no-deps porque pide opencv-python, que pisaría el opencv-contrib de requirements.txt (dnn_superres).
+onnxruntime>=1.17,<2
+pyclipper>=1.3
+shapely>=2.0
+six
+PyYAML
