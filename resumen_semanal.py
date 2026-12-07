@@ -571,6 +571,32 @@ def _guardar_marca(m: dict) -> None:
     print("No he podido guardar la marca en el repo (lo hará el paso final del workflow)", file=sys.stderr)
 
 
+def copy_x(datos: dict, total: int, nuevos: int | None) -> str:
+    """07/12/2026 (Enrique): el resumen de la semana también en X (@Huntzenn), con la tarjeta de Caza Errores."""
+    s = datos["caza_errores"]
+    crece = f" (+{num(nuevos)} esta semana)" if nuevos and nuevos > 0 else ""
+    gente = f"Ya somos {num(total)} entre todos los canales{crece} 🙌\n\n" if total else ""
+    return (f"📊 Resumen de la semana en Caza Errores\n\n"
+            f"Han caído {num(s['ofertas'])} errores y chollos y, pillándolos todos, os habríais ahorrado "
+            f"{num(s['ahorro'])}€ 💸\n\n{gente}"
+            f"⚡ Los tenéis al momento y gratis en t.me/caza_errores")
+
+
+def publicar_x(datos: dict, gente: dict, nuevos: int | None, total: int, marca: dict, dia: str) -> None:
+    """Una vez por semana, después de que salga en Caza Errores."""
+    if marca.get("x") == dia or (marca.get("canales") or {}).get("caza_errores") != dia:
+        return
+    import buffer_x
+    try:
+        archivo = video("caza_errores", datos, gente, nuevos, OUT / "resumen_x.mp4")
+    except Exception as exc:  # noqa: BLE001
+        print(f"X: sin animación ({exc}); va la imagen fija", file=sys.stderr)
+        archivo = imagen("caza_errores", datos, gente, nuevos, OUT / "resumen_x.jpg")[0]
+    if buffer_x.publicar_extra(copy_x(datos, total, nuevos), Path(archivo), "resumen de la semana"):
+        marca["x"] = dia
+        _guardar_marca(marca)
+
+
 def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = None,
              canales: tuple | list | None = None) -> int:
     from scanner import Telegram
@@ -660,6 +686,8 @@ def publicar(privado: bool, solo: str | None = None, ahora: datetime | None = No
         except Exception as exc:  # un canal que falla no tumba a los demás (y lo reintenta la reserva)
             print(f"{NOMBRES[canal]}: no he podido publicar ({exc})", file=sys.stderr)
             estado = 1
+    if not privado and not solo:
+        publicar_x(datos, gente, nuevos, total, marca, dia)
     return estado
 
 

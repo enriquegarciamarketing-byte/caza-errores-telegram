@@ -155,6 +155,37 @@ def publicar(texto: str, gif: Path | None = None) -> str:
     return res["post"]["id"] + (" · A con GIF" if assets else " · B sin GIF")
 
 
+def publicar_media(texto: str, archivo: Path | None = None) -> str:
+    """Publica ya en X un post con su imagen, GIF o vídeo (.mp4). Sin tope diario: es para los banners y el
+    resumen de la semana, que salen una vez al día como mucho. Lanza RuntimeError si falla."""
+    org, canal = ids()
+    assets = []
+    if archivo:
+        tipo = "video" if archivo.suffix.lower() in (".mp4", ".mov") else "image"
+        assets = [{tipo: {"id": subir(archivo, org)}}]
+    entrada = {"text": texto.strip(), "channelId": canal, "schedulingType": "automatic", "mode": "shareNow",
+               "assets": assets}
+    res = gql(CREAR, {"input": entrada})["createPost"]
+    if res.get("__typename") != "PostActionSuccess":
+        raise RuntimeError(f"Buffer no lo publica: {res.get('message') or res}")
+    return res["post"]["id"]
+
+
+def publicar_extra(texto: str, archivo: Path | None, que: str) -> bool:
+    """Banners, resumen de la semana… en X. Nunca lanza error: lo del canal de Telegram ya salió."""
+    if not (clave() and config()["activo"]):
+        print(f"X ({que}): sin BUFFER_API_KEY o desactivado, no lo publico")
+        return False
+    try:
+        post_id = publicar_media(texto, archivo)
+        print(f"X ({que}): publicado vía Buffer ({post_id})")
+        _privado(f"✅ Publicado en X ({que})\n\n{texto.strip()}")
+        return True
+    except Exception as exc:  # noqa: BLE001
+        print(f"X ({que}): no ha salido ({exc})")
+        return False
+
+
 def programar(texto: str, cuando: str) -> str:
     """Tweet original (07/12/2026, Enrique: el perfil como experto en reventa) a una hora concreta.
     cuando: fecha y hora ISO 8601 con zona, p. ej. 2026-12-08T09:41:00+01:00. Va a la cola de Buffer

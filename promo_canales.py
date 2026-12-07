@@ -12,6 +12,9 @@ Cada una sale sola, con su copy corto y un botón que lleva al sitio.
     python promo_canales.py --videos out/        # solo genera los vídeos
     python promo_canales.py --programado         # cron: el banner del día de cada canal, a su hora
 
+X (07/12/2026): además, un banner al día en X (@Huntzenn) vía Buffer, rotando unirse a Caza Errores, a Caza
+Chollos y a WhatsApp (programado_x).
+
 Calendario (06/12/2026, Enrique: «que vayan saliendo durante la semana, esporádicos entre los errores y los
 chollos, a modo banner publicitario»): todos los días (también el domingo, 06/12/2026), un banner al día en cada canal, a una hora al azar entre
 las 11:00 y las 21:59 (distinta cada día y en cada canal), rotando las piezas de ese canal.
@@ -98,6 +101,29 @@ PIEZAS = {
 }
 ORDEN = [("caza_errores", "x"), ("caza_errores", "chollos"), ("caza_errores", "whatsapp"),
          ("cazachollos", "x"), ("cazachollos", "errores"), ("cazachollos", "whatsapp")]
+
+
+# 07/12/2026 (Enrique): los banners también en X (@Huntzenn) vía Buffer, uno al día a su hora al azar, rotando.
+# En X no tiene sentido «sígueme en X»: van los de unirse a los canales. Marco del canal que mejor lo explica.
+X_PIEZAS = ["errores", "chollos", "whatsapp"]
+X_MARCO = {"errores": "cazachollos", "chollos": "caza_errores", "whatsapp": "caza_errores"}
+X_COPY = {
+    "errores": ("⚡ Los errores de precio duran minutos\n\n"
+                "Por eso los mando al momento a mi canal de Telegram, gratis. Entrad y activad las notificaciones 🔔"
+                "\n\n👉 t.me/caza_errores"),
+    "chollos": ("🛒 ¿Buscáis chollos para el día a día?\n\n"
+                "En Caza Chollos van ofertas todo el día y cada noche el top 5, gratis en Telegram 🌙"
+                "\n\n👉 t.me/cazachollos_com"),
+    "whatsapp": ("📲 ¿No usáis Telegram?\n\n"
+                 "También tenemos canal de WhatsApp con lo mejor del día, sin llenaros el móvil de mensajes 🎁"
+                 f"\n\n👉 {WHATSAPP}"),
+}
+
+
+def publicar_x(pieza: str) -> bool:
+    import buffer_x
+    mp4 = video(X_MARCO[pieza], pieza, OUT / f"x_{pieza}.mp4")
+    return buffer_x.publicar_extra(X_COPY[pieza], mp4, f"banner {pieza}")
 
 
 # ---------------------------------------------------------------- dibujo
@@ -444,7 +470,38 @@ def programado() -> int:
         except Exception as exc:
             print(f"{NOMBRES[canal]}: no he podido publicar el banner ({exc})", file=sys.stderr)
             estado = 1
+    estado |= programado_x()
     return estado
+
+
+def programado_x() -> int:
+    """El banner del día en X (07/12/2026), con la misma lógica de hora al azar y rotación que los canales."""
+    import buffer_x
+    if not buffer_x.clave():
+        return 0
+    ahora = _madrid()
+    dia = ahora.date().isoformat()
+    cuando = hora_del_dia("x", ahora)
+    m = _marca()
+    if (m.get("x") or {}).get("dia") == dia:
+        print("X: el banner de hoy ya salió.")
+        return 0
+    if cuando > ahora + timedelta(minutes=65):
+        print(f"X: toca a las {cuando:%H:%M}.")
+        return 0
+    if ahora > ahora.replace(hour=22, minute=30):
+        return 0
+    espera = (cuando - _madrid()).total_seconds()
+    if espera > 0:
+        print(f"X: espero hasta las {cuando:%H:%M}")
+        time.sleep(espera)
+    idx = (int((m.get("x") or {}).get("indice", -1)) + 1) % len(X_PIEZAS)
+    if not publicar_x(X_PIEZAS[idx]):
+        return 1
+    m = _marca()
+    m["x"] = {"dia": dia, "indice": idx, "pieza": X_PIEZAS[idx], "hora": f"{_madrid():%H:%M}"}
+    _guardar(m)
+    return 0
 
 
 if __name__ == "__main__":
@@ -454,7 +511,18 @@ if __name__ == "__main__":
     ap.add_argument("--canal", choices=list(CHATS))
     ap.add_argument("--videos", help="solo generar los vídeos en esta carpeta")
     ap.add_argument("--programado", action="store_true", help="cron: el banner del día de cada canal, a su hora")
+    ap.add_argument("--x-ahora", action="store_true", help="el siguiente banner de X ya (cuenta como el de hoy)")
     a = ap.parse_args()
+    if a.x_ahora:
+        m = _marca()
+        idx = (int((m.get("x") or {}).get("indice", -1)) + 1) % len(X_PIEZAS)
+        if not publicar_x(X_PIEZAS[idx]):
+            raise SystemExit(1)
+        m = _marca()
+        m["x"] = {"dia": _madrid().date().isoformat(), "indice": idx, "pieza": X_PIEZAS[idx],
+                  "hora": f"{_madrid():%H:%M}"}
+        _guardar(m)
+        raise SystemExit(0)
     if a.programado:
         raise SystemExit(programado())
     if a.videos:

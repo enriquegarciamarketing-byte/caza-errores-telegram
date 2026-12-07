@@ -54,6 +54,7 @@ jobs:
       - name: Publicar el resumen
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}  # 07/12/2026: también en X vía Buffer
           GITHUB_TOKEN: ${{ github.token }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}

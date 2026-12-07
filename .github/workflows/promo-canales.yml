@@ -12,10 +12,10 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "privado (las piezas a tu chat) · programado (lo mismo que el cron)"
+        description: "privado (las piezas a tu chat) · programado (lo mismo que el cron) · x-ahora (el banner de X de hoy, ya)"
         required: true
         type: choice
-        options: [privado, programado]
+        options: [privado, programado, x-ahora]
         default: privado
       pieza:
         description: "Solo esta pieza en la prueba (vacío = todas): x, chollos, whatsapp, errores"
@@ -58,10 +58,13 @@ jobs:
         if: steps.hoy.outputs.sigue == 'si'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}  # 07/12/2026: también en X vía Buffer
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.modo }}" = "privado" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.modo }}" = "x-ahora" ]; then
+            python -u promo_canales.py --x-ahora
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.modo }}" = "privado" ]; then
             P="${{ inputs.pieza }}"; python -u promo_canales.py --privado ${P:+--pieza "$P"}
           else
             python -u promo_canales.py --programado
