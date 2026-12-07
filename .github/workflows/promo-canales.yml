@@ -4,7 +4,7 @@ name: Banners entre canales
 # - Caza Errores: sígueme en X (@Huntzenn), únete a Caza Chollos y únete a Caza Chollos en WhatsApp.
 # - Caza Chollos: sígueme en X (@Huntzenn), únete a Caza Errores y únete a WhatsApp.
 # Todos los días (domingo incluido), uno al día en cada canal a una hora al azar entre las 11:00 y las 21:59, rotando las piezas.
-# Cada hora entra una ejecución: si el banner de un canal toca en esa hora, espera a su minuto y lo publica.
+# Cada hora entra una ejecución (07/12/2026: la lanzan los vigías, el cron queda de reserva): si el banner de un canal toca en esa hora, espera a su minuto y lo publica.
 # A mano: «privado» manda las piezas a tu chat con el bot (nunca al canal).
 on:
   schedule:
@@ -38,7 +38,8 @@ jobs:
         id: hoy
         run: |
           H=$(TZ=Europe/Madrid date +%-H); DOW=$(TZ=Europe/Madrid date +%u)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 10 ] || [ "$H" -gt 22 ]; }; then
+          # 07/12/2026: también cuando lo lanzan los vigías (workflow_dispatch con modo programado)
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.modo }}" = "programado" ]; } && { [ "$H" -lt 10 ] || [ "$H" -gt 22 ]; }; then
             echo "Fuera de horario ($DOW $H h)"; echo "sigue=no" >> "$GITHUB_OUTPUT"
           else
             echo "sigue=si" >> "$GITHUB_OUTPUT"

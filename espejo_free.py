@@ -577,6 +577,9 @@ def main() -> int:
     agotados = disparador.Disparador("vigilar-free.yml", 30, log=log) if not (args.privado or args.seco) else None
     # 01/12/2026: y el supervisor que te avisa si algo se rompe (los dos vigías → una revisión cada ~15 min)
     supervisor = disparador.Disparador("supervisor.yml", 30, log=log) if not (args.privado or args.seco) else None
+    # 07/12/2026: el cron horario de «Banners entre canales» casi no salta (1 vez en 24 h); lo lanzan los vigías
+    banners = (disparador.Disparador("promo-canales.yml", 60, log=log, inputs={"modo": "programado"}, horas=(10, 23))
+               if not (args.privado or args.seco) else None)
     while time.time() < fin:
         start = time.time()
         conf = reglas()  # las fuentes y los cupos se leen en cada vuelta: un canal nuevo entra sin reiniciar
@@ -584,6 +587,7 @@ def main() -> int:
         if agotados:
             agotados.tick()
             supervisor.tick()
+            banners.tick()
         if fresco.cambiado():
             break
         time.sleep(max(1.0, float(conf["cada_segundos"]) - (time.time() - start)))

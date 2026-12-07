@@ -14,13 +14,23 @@ import urllib.request
 
 
 class Disparador:
-    def __init__(self, workflow: str, cada_min: float, log=print):
+    def __init__(self, workflow: str, cada_min: float, log=print, inputs: dict | None = None,
+                 horas: tuple[int, int] | None = None):
         self.workflow, self.cada, self.log = workflow, cada_min * 60, log
+        self.inputs = inputs or {}  # p. ej. {"modo": "programado"} (sin esto GitHub usa el valor por defecto)
+        self.horas = horas          # solo entre esas horas de Madrid (inicio incluido, fin excluido)
         self.proxima = time.time() + 120  # deja arrancar al vigía antes de la primera
 
     def tick(self) -> None:
         if time.time() < self.proxima:
             return
+        if self.horas:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            h = datetime.now(ZoneInfo("Europe/Madrid")).hour
+            if not (self.horas[0] <= h < self.horas[1]):
+                self.proxima = time.time() + 300
+                return
         self.proxima = time.time() + self.cada
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         repo = os.environ.get("GITHUB_REPOSITORY")
@@ -28,13 +38,13 @@ class Disparador:
             return
         req = urllib.request.Request(
             f"https://api.github.com/repos/{repo}/actions/workflows/{self.workflow}/dispatches",
-            data=json.dumps({"ref": "main"}).encode(), method="POST",
+            data=json.dumps({"ref": "main", **({"inputs": self.inputs} if self.inputs else {})}).encode(), method="POST",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
                      "User-Agent": "caza-chollos-vigia"})
         try:
             with urllib.request.urlopen(req, timeout=20):
                 pass
-            self.log(f"Pasada de agotados lanzada ({self.workflow})")
+            self.log(f"Lanzado {self.workflow}")
         except Exception as exc:  # nunca tumba el vigía; se reintenta en la siguiente
             self.proxima = time.time() + 300
             self.log(f"No he podido lanzar {self.workflow} ({exc})")
