@@ -87,8 +87,8 @@ Reglas que no se saltan:
   de state/premium_manual.json del mismo ASIN y precio, adjunta como imagen) y cierran con CTA a Caza Errores
   (t.me/caza_errores). Si hay segunda mano y ROI estimado en el caption, se cuentan (08/12/2026, Enrique).
 - Las piezas propias para X (fijado, listas de errores) van con la línea gráfica del resumen semanal de Caza Errores
-  (marco con pestaña, filas blancas, píldora roja, pie rojo con Telegram) y sin fotos de Amazon: se hacen con
-  `tarjeta_x.py` (08/12/2026, Enrique). Los .gif se suben a la rama imagenes (img/x/) para tener URL pública.
+  (marco con pestaña, tarjetas blancas, píldora roja, pie rojo con Telegram), en 16:9 (1280×720, nunca cuadradas)
+  con los productos en columnas, y sin fotos de Amazon: se hacen con `tarjeta_x.py` (08/12/2026, Enrique). Los .gif se suben a la rama imagenes (img/x/) para tener URL pública.
 - Todo tweet original con CTA a un canal lleva imagen o GIF (08/12/2026, Enrique): la tarjeta del error si va de un
   error concreto y, si no, el banner animado de Caza Errores, ya subido y público en
   https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/x/banner-caza-errores.mp4
