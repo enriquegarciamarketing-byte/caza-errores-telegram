@@ -4,7 +4,7 @@
   "canaldescuentos": 47625,
   "canaldechollos": 40291,
   "chollometro": 90460,
-  "Chollos": 20973,
+  "Chollos": 20974,
   "erroresychollos": 166,
   "erroresychollospeques": 159,
   "hotdealsspain": 484
@@ -1337,16 +1337,5 @@
    "t": 1796656528
   }
  ],
- "cola": [
-  {
-   "asin": "B0B7F8C35R",
-   "segunda": false,
-   "t": 1796656509,
-   "post": {
-    "canal": "canalninja",
-    "id": 184827,
-    "texto": "ASUS PRIME❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Caja para PC Micro-ATX ASUS Prime solo 52,9€ ❗️⚔️️ (PVP: 88,9€)\n\n✨ Muy buen precio para esta caja ASUS Prime AP201 Micro-ATX en color negro, ideal para montar un PC compacto sin renunciar a una buena capacidad de refrigeración. Su diseño combina un formato reducido con una estructura pensada para facilitar el montaje y la organización de los componentes.\n\n🛡 https://michollo.to/aZPU9\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
-   }
-  }
- ]
+ "cola": []
 }
