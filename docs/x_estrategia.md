@@ -86,10 +86,15 @@ Reglas que no se saltan:
   tweets que cuentan un error concreto del canal llevan siempre la tarjeta que salió en el canal (el `vista_previa`
   de state/premium_manual.json del mismo ASIN y precio, adjunta como imagen) y cierran con CTA a Caza Errores
   (t.me/caza_errores). Si hay segunda mano y ROI estimado en el caption, se cuentan (08/12/2026, Enrique).
+- Las piezas propias para X (fijado, listas de errores) van con la línea gráfica del resumen semanal de Caza Errores
+  (marco con pestaña, filas blancas, píldora roja, pie rojo con Telegram) y sin fotos de Amazon: se hacen con
+  `tarjeta_x.py` (08/12/2026, Enrique). Los .gif se suben a la rama imagenes (img/x/) para tener URL pública.
 - Todo tweet original con CTA a un canal lleva imagen o GIF (08/12/2026, Enrique): la tarjeta del error si va de un
   error concreto y, si no, el banner animado de Caza Errores, ya subido y público en
   https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/x/banner-caza-errores.mp4
-  (se adjunta como vídeo con el conector de Buffer, `create_post` o `edit_post`, campo assets). Ojo, la tarjeta del
+  Siempre como GIF y nunca como vídeo (08/12/2026, Enrique): se adjunta como image con un .gif (Buffer lo marca
+  isAnimated y X lo enseña como GIF). El banner en GIF está en
+  https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/65be5807583ca1bbb8e88042e9ca3e577da51d7a/img/x/banner-caza-errores.gif Ojo, la tarjeta del
   resumen semanal cuenta «errores y chollos» y no cuadra con las cifras de solo errores.
 - Nada de Funko Pop.
 - No volver a hablar del ASUS ROG de 2.499€ a 80€ (07/12/2026, Enrique).

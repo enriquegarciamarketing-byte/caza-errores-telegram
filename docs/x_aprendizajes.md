@@ -9,9 +9,9 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 - Mar 08/12 09:38 · Antes de pagar un error demasiado bonito, mirad siempre tres cosas 👀 (cuándo desconfiar, formato con emoji por punto, sin enlace)
 - Mar 08/12 20:13 · Pregunta para los que revendéis👇🏼 (encuesta con opciones con emoji, sin enlace)
-- Mié 09/12 09:22 · La semana pasada saltaron 130 errores de precio en Caza Errores📈 (cifras del canal, con enlace y banner animado)
+- Mié 09/12 09:22 · La semana pasada saltaron 130 errores de precio en Caza Errores📈 (cifras del canal, con enlace y banner en GIF)
 - Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted, esto es lo que marca la diferencia👇🏼 (cómo revender, sin enlace)
-- Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después⚡ (con enlace y banner animado)
+- Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después⚡ (con enlace y banner en GIF)
 - Jue 10/12 20:37 · De 120,54€ a 10,65€ un casco de esquí Black Crevice🎿 (errores que han volado + criterio de reventa, con la tarjeta del canal y CTA a Caza Errores)
 - Falta: viernes 11/12 en adelante.
 - 07/12 noche (Enrique): borrados en Buffer los del 08/12 09:38 y 09/12 09:22, que hablaban del ASUS, y el del
@@ -23,8 +23,9 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 ## 08/12/2026 (madrugada) · perfil
 
-- Nuevo tweet fijado (00:37, https://x.com/Huntzenn/status/2130084333859782777): los 4 errores del lunes 07/12
-  (Kärcher, casco, placa MSI, Fellowes) con una animación de 8 s con la marca Caza Errores y CTA. Sustituye al banner
+- Nuevo tweet fijado (00:44, https://x.com/Huntzenn/status/2130086037980402014): los 4 errores del lunes 07/12
+  (Kärcher, casco, placa MSI, Fellowes) con un GIF hecho con tarjeta_x.py en la línea del resumen semanal y CTA.
+  El primero (00:37, como vídeo y con collage de tarjetas) se borró porque no era GIF ni su branding. Sustituye al banner
   fijado del 07/12 (255 impresiones, 6 clics). Medirlo frente a ese.
 - Categoría del perfil cambiada de «Social Media Influencer» a «Shopping & Retail». Nombre y bio los lleva Enrique
   (no tocarlos).
