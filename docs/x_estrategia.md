@@ -49,6 +49,7 @@ Reglas que no se saltan:
 - Sin enlaces de Amazon en los tweets originales. Si alguna vez va uno, con su tag de X y «#Ad #Afiliado» al final.
 - Como mucho un tweet de cada dos lleva enlace a un canal; el resto aporta valor sin pedir nada.
 - Nada de Funko Pop.
+- No volver a hablar del ASUS ROG de 2.499€ a 80€ (07/12/2026, Enrique).
 - Sin asesoramiento fiscal ni financiero: como mucho, «consultad con un gestor».
 
 ## Respuestas a otras cuentas del sector

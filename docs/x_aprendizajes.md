@@ -7,18 +7,16 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 (Tweets originales que esperan en Buffer: día, hora y primera línea. Se quitan cuando ya han salido.)
 
-- Mar 08/12 09:38 · Ayer por la mañana saltó en el canal un ASUS ROG Zephyrus G14 a 80€… (cuándo desconfiar, sin enlace)
+- Mar 08/12 09:38 · Antes de pagar un error demasiado bonito, mirad siempre tres cosas 👀 (cuándo desconfiar, sin enlace)
 - Mar 08/12 20:13 · Pregunta para los que revendéis 👇🏼 (encuesta abierta, sin enlace)
-- Mié 09/12 09:22 · La última semana en Caza Errores 📈 (cifras del canal, con enlace)
-- Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted: (cómo revender, sin enlace)
+- Mié 09/12 09:22 · La semana pasada saltaron 130 errores de precio en Caza Errores 📈 (cifras del canal, con enlace)
+- Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted, esto es lo que marca la diferencia 👇🏼 (cómo revender, sin enlace)
 - Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después ⚡ (con enlace)
 - Jue 10/12 20:37 · De 120,54€ a 10,65€ un casco de esquí Black Crevice 🎿 (errores que han volado + criterio de reventa, sin enlace)
 - Falta: viernes 11/12 en adelante.
-- Ojo: los del 08/12 09:38, 09/12 09:22 y 09/12 20:41 (y el ya publicado del 07/12 20:47) se programaron minutos antes de la regla
-  nueva de «sin dos puntos» y la llevan. Se le han pasado a Enrique versiones reescritas para cambiarlos en Buffer
-  (el workflow no tiene acción para borrar). A partir de aquí, todo sin dos puntos y con conectores.
-- Ojo 2: el del 08/12 09:38 vuelve a contar el ASUS de 80€, que ya salió el 07/12 a las 11:04 (tweet con la tarjeta de
-  la semana). Se le ha avisado a Enrique por si prefiere borrarlo en Buffer.
+- 07/12 noche (Enrique): borrados en Buffer los del 08/12 09:38 y 09/12 09:22, que hablaban del ASUS, y el del
+  09/12 20:41, que llevaba dos puntos. En su lugar van las versiones reescritas de arriba, a las mismas horas.
+  Borrar se hace a mano en publish.buffer.com (el workflow no tiene acción para borrar).
 
 ## 07/12/2026 (noche) · primeros clics medidos
 
