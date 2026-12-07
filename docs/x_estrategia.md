@@ -28,7 +28,10 @@ Voz de Enrique:
   vamos, o sea, total, la verdad es que…) y casi nunca dos puntos «:». Ni en las listas de canales: mejor «⚡ Para
   revender, t.me/caza_errores» o una frase entera. Que suene a persona, no a ficha (07/12/2026, Enrique).
 - Opinión propia y criterio de revendedor: qué compraría, qué no, por qué. Nada de tono de bot ni de nota de prensa.
-- Emojis con moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼). Sin hashtags salvo que aporten.
+- Cuando se nombran cosas (consejos, pasos, cifras, canales, lo que hay que mirar), cada una en su línea y con un
+  emoji delante que la represente: «📸 Fotos con luz natural…», «📏 La talla y las medidas…», «💸 El precio…»,
+  «📦 Enviad rápido…» (08/12/2026, Enrique). Fuera de esas listas, emojis con moderación (👀 🙅🏻‍♂️ 💸 📈 ⚡ 👇🏼).
+  Sin hashtags salvo que aporten.
 - El € y el % pegados al número (35,50€, -58%, ROI +27%).
 - Lo que mejor le ha funcionado hasta ahora: el hilo fijado del 9 nov (97K visualizaciones): gancho con una noticia
   o un bulo del momento, contexto útil y luego la solución práctica con productos.
