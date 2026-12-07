@@ -19,11 +19,19 @@
    }
   },
   "@caza_errores:791": {
-   "last": 1796637341.7459805,
+   "last": 1796637483.7182724,
    "t": 1796637341.7459805,
    "tipo": "cazado",
    "u": {
     "a4c85735368a": 1
+   }
+  },
+  "@caza_errores:801": {
+   "last": 1796637439.6145873,
+   "t": 1796637439.6145873,
+   "tipo": "cazado",
+   "u": {
+    "b297372b63e1": 1
    }
   },
   "@cazachollos_com:1009": {
@@ -45,6 +53,16 @@
    "t": 1796476588.68734,
    "u": {
     "bec88640ee2e": -1
+   }
+  },
+  "@cazachollos_com:1157": {
+   "asin": "B09TKLJ2J5",
+   "brand": "asus",
+   "last": 1796637573.8985393,
+   "t": 1796637573.8985393,
+   "title": "ASUS ROG Zephyrus G14 GA403UU-QS109X AMD Ryzen™ 9 8945HS Portátil 35,6 cm (14\") 3K 32 GB LPDDR5x-SDRAM 1",
+   "u": {
+    "b5c8ff1560e4": -1
    }
   },
   "@cazachollos_com:657": {
