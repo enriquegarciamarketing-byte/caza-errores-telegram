@@ -14,6 +14,9 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 - Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted: (cómo revender, sin enlace)
 - Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después ⚡ (con enlace)
 - Falta: jueves 10/12 tarde en adelante.
+- Ojo: los del 07/12 20:47, 08/12 09:38, 09/12 09:22 y 09/12 20:41 se programaron minutos antes de la regla
+  nueva de «sin dos puntos» y la llevan. Se le han pasado a Enrique versiones reescritas para cambiarlos en Buffer
+  (el workflow no tiene acción para borrar). A partir de aquí, todo sin dos puntos y con conectores.
 
 ## 07/12/2026 · primera revisión con analítica
 
