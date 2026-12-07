@@ -68,6 +68,11 @@ Reglas que no se saltan:
   tweets que cuentan un error concreto del canal llevan siempre la tarjeta que salió en el canal (el `vista_previa`
   de state/premium_manual.json del mismo ASIN y precio, adjunta como imagen) y cierran con CTA a Caza Errores
   (t.me/caza_errores). Si hay segunda mano y ROI estimado en el caption, se cuentan (08/12/2026, Enrique).
+- Todo tweet original con CTA a un canal lleva imagen o GIF (08/12/2026, Enrique): la tarjeta del error si va de un
+  error concreto y, si no, el banner animado de Caza Errores, ya subido y público en
+  https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/x/banner-caza-errores.mp4
+  (se adjunta como vídeo con el conector de Buffer, `create_post` o `edit_post`, campo assets). Ojo, la tarjeta del
+  resumen semanal cuenta «errores y chollos» y no cuadra con las cifras de solo errores.
 - Nada de Funko Pop.
 - No volver a hablar del ASUS ROG de 2.499€ a 80€ (07/12/2026, Enrique).
 - Sin asesoramiento fiscal ni financiero: como mucho, «consultad con un gestor».

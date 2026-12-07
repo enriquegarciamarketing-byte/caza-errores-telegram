@@ -9,9 +9,9 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 - Mar 08/12 09:38 · Antes de pagar un error demasiado bonito, mirad siempre tres cosas 👀 (cuándo desconfiar, formato con emoji por punto, sin enlace)
 - Mar 08/12 20:13 · Pregunta para los que revendéis👇🏼 (encuesta con opciones con emoji, sin enlace)
-- Mié 09/12 09:22 · La semana pasada saltaron 130 errores de precio en Caza Errores📈 (cifras del canal, con enlace)
+- Mié 09/12 09:22 · La semana pasada saltaron 130 errores de precio en Caza Errores📈 (cifras del canal, con enlace y banner animado)
 - Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted, esto es lo que marca la diferencia👇🏼 (cómo revender, sin enlace)
-- Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después⚡ (con enlace)
+- Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después⚡ (con enlace y banner animado)
 - Jue 10/12 20:37 · De 120,54€ a 10,65€ un casco de esquí Black Crevice🎿 (errores que han volado + criterio de reventa, con la tarjeta del canal y CTA a Caza Errores)
 - Falta: viernes 11/12 en adelante.
 - 07/12 noche (Enrique): borrados en Buffer los del 08/12 09:38 y 09/12 09:22, que hablaban del ASUS, y el del
