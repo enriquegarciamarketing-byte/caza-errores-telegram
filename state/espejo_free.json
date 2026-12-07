@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184808,
+  "canalninja": 184809,
   "canaldescuentos": 47621,
   "canaldechollos": 40290,
   "chollometro": 90448,
-  "Chollos": 20969,
+  "Chollos": 20970,
   "erroresychollos": 158,
   "erroresychollospeques": 158,
-  "hotdealsspain": 471
+  "hotdealsspain": 472
  },
  "publicados": [
   {
@@ -1265,16 +1265,5 @@
    "t": 1796634248
   }
  ],
- "cola": [
-  {
-   "asin": "B09F8ST9T4",
-   "segunda": false,
-   "t": 1796634133,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 158,
-    "texto": "💎 CHOLLO\n\n🧩 Ravensburger Laberinto Oscuro Villanos Disney\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 10:00 del 07/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
