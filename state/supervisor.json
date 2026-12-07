@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796625360.653029,
-   "avisado": 1796635263.343856,
+   "avisado": 1796656913.540686,
    "detalle": "Su última ejecución ha fallado (failure)",
    "estado": "error"
   }
  },
- "ultima_revision": 1796656421.783422,
- "revisado": "2026-12-07T15:13:41.783422+00:00",
+ "ultima_revision": 1796656913.540686,
+ "revisado": "2026-12-07T15:21:53.540686+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -22,7 +22,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47803084616"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47833090885"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47845223731"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47851342736"
   },
   {
    "nombre": "Resumen de la noche",
