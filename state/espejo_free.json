@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184807,
+  "canalninja": 184808,
   "canaldescuentos": 47621,
   "canaldechollos": 40290,
   "chollometro": 90447,
   "Chollos": 20969,
   "erroresychollos": 158,
-  "erroresychollospeques": 155,
+  "erroresychollospeques": 157,
   "hotdealsspain": 471
  },
  "publicados": [
@@ -1251,7 +1251,24 @@
    "origen": "https://t.me/erroresychollospeques/156",
    "message_id": 1164,
    "t": 1796633613
+  },
+  {
+   "asin": "B0CSK3VJZR",
+   "origen": "https://t.me/canalninja/184808",
+   "message_id": 1165,
+   "t": 1796633807
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0CSK3VJZR",
+   "segunda": false,
+   "t": 1796633729,
+   "post": {
+    "canal": "canalninja",
+    "id": 184808,
+    "texto": "MONSTER JAM❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Monster Jam con escenario Dragon solo 9,3€ ❗️⚔️️ (PVP: 19,9€)\n\n✨ Muy buen precio para este set Monster Jam con escenario Dragon y mini camión Monster Jam Dragon de metal a escala 1:87. Incluye una pista transformable que permite crear diferentes configuraciones para recrear saltos y acrobacias. Un juguete ideal para los pequeños aficionados a los Monster Trucks, recomendado para niños a partir de 3 años.\n\n🛡 https://michollo.to/ZP7EA\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
+   }
+  }
+ ]
 }
