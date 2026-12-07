@@ -7,8 +7,8 @@
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796613346.320226,
- "revisado": "2026-12-07T03:15:46.320226+00:00",
+ "ultima_revision": 1796613435.574108,
+ "revisado": "2026-12-07T03:17:15.574108+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47737720277"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47741100466"
   },
   {
    "nombre": "Resumen de la noche",
