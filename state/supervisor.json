@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796604284.95438,
- "revisado": "2026-12-07T00:44:44.954380+00:00",
+ "ultima_revision": 1796604394.585421,
+ "revisado": "2026-12-07T00:46:34.585421+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,7 +36,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47721045912"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47724414239"
   },
   {
    "nombre": "Resumen de la noche",
@@ -78,7 +78,7 @@
    "repo": "az-alertas-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47716160726"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47724518279"
   },
   {
    "nombre": "AZ Pisos",
