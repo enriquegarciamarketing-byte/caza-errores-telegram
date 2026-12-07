@@ -19,6 +19,8 @@ reventa (Wallapop, Vinted), y que la gente entienda por qué le compensa estar e
 
 ## Público y posicionamiento (08/12/2026, Enrique)
 
+El nombre, la bio y la cabecera los decide Enrique: no se cambian desde la tarea.
+
 El público es la gente que quiere comprar chollos y errores de precio (para ella o para revender). La reventa es un
 ángulo más, no el centro. Todo el perfil tiene que decir a la primera «aquí te enteras de los errores de precio y
 chollos de Amazon antes de que vuelen».

@@ -21,6 +21,14 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 - 08/12 madrugada (Enrique): rehechos otra vez en Buffer el 08/12 09:38, 09/12 09:22, 09/12 20:41 y 10/12 20:37
   con el formato nuevo (emoji delante de cada cosa, línea en blanco entre ellas, cierre en una frase).
 
+## 08/12/2026 (madrugada) · perfil
+
+- Nuevo tweet fijado (00:37, https://x.com/Huntzenn/status/2130084333859782777): los 4 errores del lunes 07/12
+  (Kärcher, casco, placa MSI, Fellowes) con una animación de 8 s con la marca Caza Errores y CTA. Sustituye al banner
+  fijado del 07/12 (255 impresiones, 6 clics). Medirlo frente a ese.
+- Categoría del perfil cambiada de «Social Media Influencer» a «Shopping & Retail». Nombre y bio los lleva Enrique
+  (no tocarlos).
+
 ## 07/12/2026 (noche) · primeros clics medidos
 
 Visto (X, últimos 7 días y analítica de cada post):
