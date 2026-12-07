@@ -1299,19 +1299,15 @@
    "origen": "https://t.me/hotdealsspain/479",
    "message_id": 1180,
    "t": 1796649022
+  },
+  {
+   "asin": "B07PZRHGHS",
+   "origen": "https://t.me/hotdealsspain/480",
+   "message_id": 1181,
+   "t": 1796649202
   }
  ],
  "cola": [
-  {
-   "asin": "B0FX3B8LM5",
-   "segunda": false,
-   "t": 1796648950,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 479,
-    "texto": "Neutrogena Ultra Sheer Protector Invisible Hidratante por 10,60€ (antes 24,90€ -57%) (Ad)\n\nhttps://amzn.to/4jI2Bg6"
-   }
-  },
   {
    "asin": "B07PZRHGHS",
    "segunda": false,
