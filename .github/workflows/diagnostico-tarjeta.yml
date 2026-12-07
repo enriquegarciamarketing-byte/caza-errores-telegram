@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null && python -m pip install -q rapidocr-onnxruntime
       - name: Diagnóstico
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
