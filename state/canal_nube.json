@@ -17467,6 +17467,26 @@
    "brand": "",
    "espejo": "hotdealsspain",
    "origen": "https://t.me/hotdealsspain/480"
+  },
+  {
+   "asin": "B0DDXVMV2N",
+   "jl_id": "",
+   "price": 13.2,
+   "reference": 21.03,
+   "t": 1796650958,
+   "url": "https://www.amazon.es/dp/B0DDXVMV2N?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1182,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-37%)</b>\n\n<b>SONOFF ZBMINIR2 Interruptor Zigbee</b>\n\n💶 PRECIO: <b>13,20€</b>\n❌ (Antes: <s>21,03€</s>)\n🔥 ¡Te ahorras <b>7,83€</b>! (37 % dto.)\n\n🕒 Precio a las 14:42 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0DDXVMV2N?tag=cazachollos0c-21\">amazon.es/dp/B0DDXVMV2N</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "SONOFF ZBMINIR2 Interruptor Zigbee, 2 Pack, Sin Neutro | Interruptor Zigbee sin neutro, compatible con Alexa y Google Home. Requiere una pas",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0DDXVMV2N-794e54c830.jpg",
+   "brand": "",
+   "espejo": "chollometro",
+   "origen": "https://t.me/chollometro/90459"
   }
  ],
  "seen": {
@@ -298748,7 +298768,7 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 8
+   "2026-12-07": 9
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -298772,8 +298792,8 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 8
+   "2026-12-07": 9
   },
-  "last_deal": 1796648657
+  "last_deal": 1796650958
  }
 }
