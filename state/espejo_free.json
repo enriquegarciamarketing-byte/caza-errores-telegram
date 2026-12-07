@@ -3,11 +3,11 @@
   "canalninja": 184835,
   "canaldescuentos": 47626,
   "canaldechollos": 40291,
-  "chollometro": 90467,
+  "chollometro": 90468,
   "Chollos": 20974,
   "erroresychollos": 166,
   "erroresychollospeques": 161,
-  "hotdealsspain": 486
+  "hotdealsspain": 488
  },
  "publicados": [
   {
@@ -1383,7 +1383,24 @@
    "origen": "https://t.me/hotdealsspain/487",
    "message_id": 1200,
    "t": 1796666549
+  },
+  {
+   "asin": "B0G4MDDJVT",
+   "origen": "https://t.me/hotdealsspain/488",
+   "message_id": 1201,
+   "t": 1796666744
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0G4MDDJVT",
+   "segunda": false,
+   "t": 1796666561,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 488,
+    "texto": "Rowenta Barber Experience por 49,99€ (antes 89,99€ -44%) (Ad)\n\nhttps://amzn.to/4CObGws"
+   }
+  }
+ ]
 }
