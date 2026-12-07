@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184818,
-  "canaldescuentos": 47623,
+  "canalninja": 184820,
+  "canaldescuentos": 47624,
   "canaldechollos": 40291,
-  "chollometro": 90455,
+  "chollometro": 90458,
   "Chollos": 20973,
   "erroresychollos": 158,
   "erroresychollospeques": 159,
-  "hotdealsspain": 478
+  "hotdealsspain": 480
  },
  "publicados": [
   {
@@ -1293,17 +1293,33 @@
    "origen": "https://t.me/canalninja/184818",
    "message_id": 1177,
    "t": 1796645842
+  },
+  {
+   "asin": "B0FX3B8LM5",
+   "origen": "https://t.me/hotdealsspain/479",
+   "message_id": 1180,
+   "t": 1796649022
   }
  ],
  "cola": [
   {
-   "asin": "B07NNRKFM4",
+   "asin": "B0FX3B8LM5",
    "segunda": false,
-   "t": 1796645724,
+   "t": 1796648950,
    "post": {
-    "canal": "canalninja",
-    "id": 184818,
-    "texto": "OFERTA FLASH❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Gofrera Princess 1200W solo 14€ ❗️⚔️️ (PVP: 30€)\n\n✨ Muy buen precio para esta gofrera Princess de 1200 W con placas en forma de corazón, ideal para preparar gofres originales en casa y sorprender en desayunos o meriendas. Cuenta con revestimiento antiadherente para facilitar la extracción de los gofres y simplificar la limpieza.\n\n🛡 https://michollo.to/CyPMv\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
+    "canal": "hotdealsspain",
+    "id": 479,
+    "texto": "Neutrogena Ultra Sheer Protector Invisible Hidratante por 10,60€ (antes 24,90€ -57%) (Ad)\n\nhttps://amzn.to/4jI2Bg6"
+   }
+  },
+  {
+   "asin": "B07PZRHGHS",
+   "segunda": false,
+   "t": 1796649011,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 480,
+    "texto": "Maleta Roll Road Flex cabina Rígida por 29,90€ (antes 49,99€ -40%) (Ad)\n\nhttps://amzn.to/4AYMDVN"
    }
   }
  ]
