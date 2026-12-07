@@ -5,7 +5,7 @@
   "ErroresRutaYChollos": 370,
   "erroresychollosropa": 209,
   "erroresychollosbasicos": 210,
-  "ZorroAhorrador": 509
+  "ZorroAhorrador": 510
  },
  "publicados": [
   {
@@ -2226,6 +2226,12 @@
     "origen": "https://t.me/ErroresRutaYChollos/370",
     "message_id": 1158,
     "t": 1796631143
+   },
+   {
+    "asin": "B0GL8FGWRX",
+    "origen": "https://t.me/ZorroAhorrador/511",
+    "message_id": 1160,
+    "t": 1796631672
    }
   ],
   "cola": []
