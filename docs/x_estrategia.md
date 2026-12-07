@@ -13,7 +13,7 @@ reventa (Wallapop, Vinted), y que la gente entienda por qué le compensa estar e
 
 ## Lo que ya sale solo en X (no repetirlo a mano)
 
-- Cada error de Caza Errores, al momento (test A/B: uno con GIF y el siguiente sin GIF).
+- Cada error de Caza Errores, al momento y siempre con el GIF de la etiqueta de precio (el test A/B del 07/12/2026 dio más clics con GIF).
 - Un banner animado al día para unirse a un canal (Caza Errores, Caza Chollos o WhatsApp).
 - El resumen de la semana el domingo por la noche.
 

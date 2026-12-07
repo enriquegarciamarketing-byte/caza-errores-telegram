@@ -1772,11 +1772,11 @@
     }
   ],
   "alerts_detail_every_passes": 4,
-  "_nota_buffer_x": "07/12/2026 (Enrique): lo que sale en estos canales se publica solo en X (@Huntzenn) con Buffer, plan gratis, con «Visto en t.me/... #Ad #Afiliado» al final. gif: true = siempre con el GIF de la etiqueta de precio, false = nunca, \"alternar\" = test A/B (uno con GIF y el siguiente sin él, desde el 07/12/2026). max_dia: tope de tweets al día. organization_id / channel_id: vacío = los busca en tu cuenta de Buffer.",
+  "_nota_buffer_x": "07/12/2026 (Enrique): lo que sale en estos canales se publica solo en X (@Huntzenn) con Buffer, plan gratis, con «Visto en t.me/... #Ad #Afiliado» al final. gif: true = siempre con el GIF de la etiqueta de precio, false = nunca, \"alternar\" = test A/B (uno con GIF y el siguiente sin él). 07/12/2026: Enrique comprobó que con GIF hay más clics, así que van todos con GIF. max_dia: tope de tweets al día. organization_id / channel_id: vacío = los busca en tu cuenta de Buffer.",
   "buffer_x": {
       "activo": true,
       "canales": ["caza_errores"],
-      "gif": "alternar",
+      "gif": true,
       "max_dia": 20,
       "organization_id": "6b1679273cdb3016471a5359",
       "channel_id": "6b1679885ead0a865d421e27"
