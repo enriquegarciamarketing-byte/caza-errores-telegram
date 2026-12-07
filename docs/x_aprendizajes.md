@@ -16,7 +16,7 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 - Falta: viernes 11/12 en adelante.
 - 07/12 noche (Enrique): borrados en Buffer los del 08/12 09:38 y 09/12 09:22, que hablaban del ASUS, y el del
   09/12 20:41, que llevaba dos puntos. En su lugar van las versiones reescritas de arriba, a las mismas horas.
-  Borrar se hace a mano en publish.buffer.com (el workflow no tiene acción para borrar).
+  Desde el 08/12 se edita o borra con el conector de Buffer (edit_post / delete_post).
 - 08/12 madrugada (Enrique): rehechos otra vez en Buffer el 08/12 09:38, 09/12 09:22, 09/12 20:41 y 10/12 20:37
   con el formato nuevo (emoji delante de cada cosa, línea en blanco entre ellas, cierre en una frase).
 

@@ -22,6 +22,12 @@ reventa (Wallapop, Vinted), y que la gente entienda por qué le compensa estar e
 Por Buffer (workflow `buffer-x.yml`, acción `programar`), uno por la mañana (entre 9:00 y 10:30) y otro por la
 tarde-noche (entre 19:30 y 21:30), a minutos no redondos.
 
+El conector de Buffer está conectado a Claude (08/12/2026, Enrique; organización «My organization», canal de X
+`6b1679885ead0a865d421e27`). Con él se mira la cola real (`list_posts` con estado scheduled) en vez de fiarse solo
+de `docs/x_aprendizajes.md`, y si un tweet de la cola hay que corregirlo se edita con `edit_post` (sin tocar la hora)
+o se borra con `delete_post`, sin pasar por Chrome. Los tweets que programa Buffer no salen en «Programados» de X,
+solo en publish.buffer.com.
+
 Voz de Enrique:
 - Humano, cercano, en vosotros, español de España. Mayúscula al empezar. Frases cortas, una idea por línea.
 - Redacción muy fluida y cercana, como si se lo contara a un colega: más conectores (y, pero, porque, así que,
