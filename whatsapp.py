@@ -86,7 +86,18 @@ def affiliate_url(item: dict, tag: str = DEFAULT_TAG) -> str:
     return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query)))
 
 
-def build_text(items: list[dict], now: datetime, tag: str = DEFAULT_TAG, test: bool = False) -> str:
+def build_text(items: list[dict], now: datetime, tag: str = DEFAULT_TAG, test: bool = False,
+               limite: int = 1024) -> str:
+    """08/12/2026: si el texto pasa de `limite` (el máximo del pie de una foto o GIF en WhatsApp), se acortan los
+    títulos hasta que quepa, para que el top salga animado y con el texto en el mismo post."""
+    for corte in (50, 46, 42, 38, 34, 30):
+        texto = _build_text(items, now, tag, test, corte)
+        if len(texto) <= limite:
+            return texto
+    return texto
+
+
+def _build_text(items: list[dict], now: datetime, tag: str, test: bool, corte: int) -> str:
     hour = now.astimezone(MADRID).strftime("%H:%M")
     items = items[:MAX_ITEMS]
     lines = []
@@ -97,7 +108,7 @@ def build_text(items: list[dict], now: datetime, tag: str = DEFAULT_TAG, test: b
     for index, item in enumerate(items):
         num = NUMBERS[index] if index < len(NUMBERS) else f"{index + 1}."
         discount = round(float(item.get("discount") or 0))
-        lines.append(f"{num} *{short_title(item.get('title'), 50)}*")  # 50: que quepa en el pie de la imagen
+        lines.append(f"{num} *{short_title(item.get('title'), corte)}*")  # que quepa en el pie del GIF
         lines.append(f"💰 *{euro(float(item['price']))}*  ~{euro(float(item['reference']))}~  📉 *-{discount} %*")
         lines.append(f"🛒 {affiliate_url(item, tag)}")
         lines.append("")
