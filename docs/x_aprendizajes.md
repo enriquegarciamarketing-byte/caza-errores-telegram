@@ -7,16 +7,49 @@ reciente. Cada entrada: fecha, qué se ha visto (con cifras) y qué se cambia a 
 
 (Tweets originales que esperan en Buffer: día, hora y primera línea. Se quitan cuando ya han salido.)
 
-- Lun 07/12 20:47 · «Hacienda te persigue por vender una camiseta en Wallapop» 🙅🏻‍♂️ (actualidad, sin enlace)
 - Mar 08/12 09:38 · Ayer por la mañana saltó en el canal un ASUS ROG Zephyrus G14 a 80€… (cuándo desconfiar, sin enlace)
 - Mar 08/12 20:13 · Pregunta para los que revendéis 👇🏼 (encuesta abierta, sin enlace)
 - Mié 09/12 09:22 · La última semana en Caza Errores 📈 (cifras del canal, con enlace)
 - Mié 09/12 20:41 · Si pilláis ropa de marca en un error para revenderla en Vinted: (cómo revender, sin enlace)
 - Jue 10/12 09:53 · En los errores de precio la regla es comprar primero y pensar después ⚡ (con enlace)
-- Falta: jueves 10/12 tarde en adelante.
-- Ojo: los del 07/12 20:47, 08/12 09:38, 09/12 09:22 y 09/12 20:41 se programaron minutos antes de la regla
+- Jue 10/12 20:37 · De 120,54€ a 10,65€ un casco de esquí Black Crevice 🎿 (errores que han volado + criterio de reventa, sin enlace)
+- Falta: viernes 11/12 en adelante.
+- Ojo: los del 08/12 09:38, 09/12 09:22 y 09/12 20:41 (y el ya publicado del 07/12 20:47) se programaron minutos antes de la regla
   nueva de «sin dos puntos» y la llevan. Se le han pasado a Enrique versiones reescritas para cambiarlos en Buffer
   (el workflow no tiene acción para borrar). A partir de aquí, todo sin dos puntos y con conectores.
+- Ojo 2: el del 08/12 09:38 vuelve a contar el ASUS de 80€, que ya salió el 07/12 a las 11:04 (tweet con la tarjeta de
+  la semana). Se le ha avisado a Enrique por si prefiere borrarlo en Buffer.
+
+## 07/12/2026 (noche) · primeros clics medidos
+
+Visto (X, últimos 7 días y analítica de cada post):
+- 21,9K impresiones (+327%), engagement 0,6%, 135 interacciones, 114 visitas al perfil. Solo el lunes 07/12 hizo
+  ~14K impresiones y fue el mejor día de seguidores nuevos de la semana (~29).
+- Lo que ha tirado de todo son dos errores automáticos con GIF, de producto conocido y sin hashtag de categoría:
+  cortabordes Kärcher -89% (149,95€ ➡️ 16,33€) con 4.163 impresiones, 1.092 interacciones y 634 clics al enlace,
+  y casco de esquí Black Crevice -91% (120,54€ ➡️ 10,65€) con 2.572 impresiones, 751 interacciones y 428 clics.
+- Los errores de ropa de marca (Tommy, Calvin Klein, la mayoría del canal) se quedan en 120-290 impresiones y casi 0
+  interacciones. El snorkel de 12€ a 3,17€, 45.
+- Tweet original del ASUS ROG de 2.499€ a 80€ con la tarjeta de la semana y enlace (11:04): 1.002 impresiones,
+  117 interacciones, 40 clics, 22 visitas al perfil y 1 respuesta. El banner de las 0:04 (255 impresiones, 6 clics)
+  queda muy por detrás.
+- El de Hacienda (20:47) llevaba 209 impresiones y 3 interacciones a las 2 h, sin respuestas. Tema caliente el
+  finde, pero ya frío el lunes por la noche.
+- Sector: @kevincrestt está bloqueado desde @Huntzenn (no se le puede responder). Sus posts de Pokémon siguen
+  haciendo 1,7K-8,3K. @fliphunters tiene 0 posts. @Andaquebueno (9-23 visualizaciones) y @BlogdeOfertas (105-126)
+  siguen sin tracción. La conversación con tirón va por otro lado (Klarna en Wallapop, 13,5K; un iPhone falso
+  vendido en Gran Vía, 66K; reventa de entradas de Marc Márquez; Bandai vendiendo más caro que Amazon, 13,9K).
+  En tendencias de España, nada de consumo.
+
+Qué cambio:
+- En los originales, gancho con los errores que de verdad se han movido (producto conocido, -85% o más, de
+  temporada) y criterio de por qué se revenden. Ya va así el del jueves 10/12 20:37.
+- No dar más peso a la ropa de marca en los originales aunque sea lo que más sale en el canal.
+- Mejor tweet original con imagen o tarjeta, dato en la primera línea y enlace (40 clics) que banner suelto (6).
+- Respuestas: menos a cuentas de ofertas sin conversación y más a hilos de consumo con miles de visualizaciones
+  (estafas, financiar coleccionables, reediciones que hunden la reventa), siempre aportando un dato o un criterio.
+- Mañana: medir el de Hacienda a 24 h, el del 08/12 por la mañana y si el Kärcher sigue sumando clics.
+- Cuentas a vigilar añadidas: @Fate_Investor y @POKESTOCK_ES (coleccionismo y reventa, buena conversación).
 
 ## 07/12/2026 · primera revisión con analítica
 
