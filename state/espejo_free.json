@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184826,
+  "canalninja": 184827,
   "canaldescuentos": 47625,
   "canaldechollos": 40291,
   "chollometro": 90460,
@@ -1329,17 +1329,23 @@
    "origen": "https://t.me/hotdealsspain/484",
    "message_id": 1190,
    "t": 1796656348
+  },
+  {
+   "asin": "B0B7F8C35R",
+   "origen": "https://t.me/canalninja/184827",
+   "message_id": 1191,
+   "t": 1796656528
   }
  ],
  "cola": [
   {
-   "asin": "B07BCSHLF4",
+   "asin": "B0B7F8C35R",
    "segunda": false,
-   "t": 1796656186,
+   "t": 1796656509,
    "post": {
-    "canal": "hotdealsspain",
-    "id": 484,
-    "texto": "Tefal Ice Force por 14,99€ (antes 24,99€ -40%) (Ad)\n\nhttps://amzn.to/4tIJLtL"
+    "canal": "canalninja",
+    "id": 184827,
+    "texto": "ASUS PRIME❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Caja para PC Micro-ATX ASUS Prime solo 52,9€ ❗️⚔️️ (PVP: 88,9€)\n\n✨ Muy buen precio para esta caja ASUS Prime AP201 Micro-ATX en color negro, ideal para montar un PC compacto sin renunciar a una buena capacidad de refrigeración. Su diseño combina un formato reducido con una estructura pensada para facilitar el montaje y la organización de los componentes.\n\n🛡 https://michollo.to/aZPU9\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
    }
   }
  ]
