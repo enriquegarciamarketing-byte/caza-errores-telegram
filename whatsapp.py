@@ -184,9 +184,29 @@ def send_image(token: str, to: str, image: Path, caption: str = "") -> dict:
     return _request("POST", "/messages/image", token, b"".join(parts), f"multipart/form-data; boundary={boundary}")
 
 
-def send_video(token: str, to: str, video: Path, caption: str = "", gif: bool = True) -> dict:
+def cuadrar_video(video: Path, lado: int = 900) -> Path:
+    """07/12/2026, Enrique: en el canal de WhatsApp el GIF se recortaba arriba y abajo (la pestaña de la marca y el
+    pie no se veían). WhatsApp lo enseña cuadrado, así que la tarjeta se encoge entera dentro de un cuadrado blanco
+    de `lado` px. Si ffmpeg falla, devuelve el vídeo tal cual."""
+    import subprocess
+    import animacion
+    out = Path(video).with_name(Path(video).stem + "_cuadrado.mp4")
+    vf = (f"scale={lado}:{lado}:force_original_aspect_ratio=decrease,"
+          f"pad={lado}:{lado}:(ow-iw)/2:(oh-ih)/2:color=white,setsar=1")
+    try:
+        subprocess.run([animacion.ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-vf", vf,
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", "-an", str(out)], check=True, timeout=120)
+        return out
+    except Exception:
+        return Path(video)
+
+
+def send_video(token: str, to: str, video: Path, caption: str = "", gif: bool = True, cuadrado: bool = True) -> dict:
     """MP4 corto. gif=True: se reproduce solo y en bucle, como un GIF (endpoint /messages/gif de Whapi);
-    gif=False: vídeo normal (/messages/video)."""
+    gif=False: vídeo normal (/messages/video). cuadrado=True: entero dentro de un cuadrado (cuadrar_video)."""
+    if cuadrado:
+        video = cuadrar_video(Path(video))
     boundary = uuid.uuid4().hex
     parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"to\"\r\n\r\n{to}\r\n".encode()]
     if caption:

@@ -2407,7 +2407,8 @@ def live_check(post: dict, fetch, cache: dict | None = None) -> dict:
     """Precio y stock de un post ya publicado: primero por la API de Amazon (vale para cualquier ASIN)
     y, si no hay API o no responde, por jimmyleaks cuando el post salió de allí.
     `cache` son las respuestas de la API ya pedidas en bloque (resumen de la noche)."""
-    from_amazon = str(post.get("jl_id") or "").startswith("amz-")
+    # sin jl_id (canales espejo, posts a mano) solo se puede comprobar con la API, como lo de Amazon
+    from_amazon = str(post.get("jl_id") or "").startswith("amz-") or not post.get("jl_id")
     asin = str(post.get("asin") or "").upper()
     if cache is not None and asin in cache:
         live = cache[asin]
@@ -2615,7 +2616,9 @@ def summary_items(state: dict, now: datetime, rules: dict, fetch, log, limit: in
     today = closing_day(now, rules)
     items, unverified = [], []
     todays = [post for post in state.get("posts") or []
-              if not post.get("ended") and post.get("jl_id")
+              if not post.get("ended") and (post.get("jl_id") or post.get("asin"))
+              # 07/12/2026: también lo que llega de los canales espejo (sin jl_id). Desde que se dejó jimmyleaks
+              # solo contaba 1 post al día y el resumen no salía por no llegar al mínimo de 3.
               and datetime.fromtimestamp(post.get("t") or 0, timezone.utc).astimezone(MADRID).date() == today]
     cache = None
     if API is not None and todays:
