@@ -2689,8 +2689,57 @@ def make_summary_collage(items: list[dict], download=None, max_products: int = 5
     `download` queda por compatibilidad."""
     import resumen_imagen
     nombre = "resumen.jpg" if canal == "cazachollos" else f"resumen_{canal}.jpg"
-    return resumen_imagen.crear_resumen(items, (now or datetime.now(MADRID)).astimezone(MADRID), OUTPUT / nombre,
-                                        canal, max_products)
+    cuando = (now or datetime.now(MADRID)).astimezone(MADRID)
+    try:  # 07/12/2026, Enrique: el top 5 en formato «bento» con las fotos de los productos (top5_bento.py)
+        import top5_bento
+        hecho = top5_bento.crear(items[:max_products], cuando, OUTPUT / nombre, canal)
+        if hecho:
+            return hecho
+    except Exception as exc:
+        print(f"Resumen: el top 5 nuevo no ha salido ({exc}); va el de antes")
+    return resumen_imagen.crear_resumen(items, cuando, OUTPUT / nombre, canal, max_products)
+
+
+def video_resumen(items: list[dict], now: datetime, out: Path, canal: str, maximo: int) -> Path | None:
+    """Top 5 animado: el formato «bento» (07/12/2026) y, si falla, el de antes."""
+    try:
+        import top5_bento
+        hecho = top5_bento.crear_video(items[:maximo], now, out, canal)
+        if hecho:
+            return hecho
+    except Exception as exc:
+        print(f"Resumen: el top 5 animado nuevo no ha salido ({exc}); va el de antes")
+    import resumen_imagen
+    return resumen_imagen.crear_video(items, now, out, canal, maximo)
+
+
+def top5_x(items: list[dict], now: datetime, log=print) -> None:
+    """07/12/2026, Enrique: el top 5 de la noche también en X (@Huntzenn), programado para la mañana siguiente
+    (a las 23:59 casi nadie lo ve), con la imagen «bento» titulada «de ayer». Nunca bloquea nada."""
+    try:
+        import buffer_x
+        import top5_bento
+        if not buffer_x.clave():
+            return
+        from datetime import timedelta
+        manana = (now.astimezone(MADRID) + timedelta(days=1)).replace(hour=8, minute=43, second=0, microsecond=0)
+        if now.astimezone(MADRID).hour < 6:  # si el resumen sale pasada la medianoche, «mañana» es hoy
+            manana = now.astimezone(MADRID).replace(hour=8, minute=43, second=0, microsecond=0)
+        n = min(5, len(items))
+        img = top5_bento.crear(items[:5], now.astimezone(MADRID), OUTPUT / "top5_x.jpg", "cazachollos",
+                               f"TOP {n} chollos de ayer")
+        if not img:
+            log("X: el top 5 no ha salido (imagen)")
+            return
+        texto = (f"Esto es lo mejor que pasó ayer por Caza Chollos 🔥\n\n"
+                 f"Son precios de anoche a las {now.astimezone(MADRID):%H:%M}, así que alguno puede haber volado ya, "
+                 f"pero merece la pena echarles un ojo 👀\n\n"
+                 f"Y si queréis enteraros al momento, el canal es gratis 👉 t.me/cazachollos_com")
+        post_id = buffer_x.programar(texto, manana.isoformat(), img)
+        log(f"X: top 5 programado para las {manana:%d/%m %H:%M} ({post_id})")
+        buffer_x._privado(f"📅 Top 5 programado en X para el {manana:%d/%m a las %H:%M}\n\n{texto}")
+    except Exception as exc:
+        log(f"X: el top 5 no se ha programado ({exc})")
 
 
 def visible_len(text_html: str) -> int:
@@ -2750,8 +2799,8 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
         try:
             import animacion
             import resumen_imagen
-            mp4 = resumen_imagen.crear_video(items, now.astimezone(MADRID), OUTPUT / "resumen.mp4", "cazachollos",
-                                             int(rules.get("summary_size") or 5))
+            mp4 = video_resumen(items, now.astimezone(MADRID), OUTPUT / "resumen.mp4", "cazachollos",
+                                int(rules.get("summary_size") or 5))
             if mp4:
                 token = tg.base.split("/bot", 1)[1].rstrip("/")
                 message = animacion.enviar(token, target, mp4, text)
@@ -2785,6 +2834,7 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
                 log(f"Resumen: no he podido mandar la imagen de cierre ({exc})")
     if not args.test_private:
         state["summary_sent"] = day.isoformat()
+        top5_x(items, now, log)
     # Canal de WhatsApp (16/11/2026): el mismo top del día. Nunca bloquea ni repite el de Telegram.
     try:
         import whatsapp
@@ -2797,7 +2847,7 @@ def run_summary(args, cfg: dict, state: dict, now: datetime, tg=None, fetch=None
         if rules.get("resumen_animado", True):
             try:
                 import resumen_imagen
-                wa_video = resumen_imagen.crear_video(wa_items, now.astimezone(MADRID),
+                wa_video = video_resumen(wa_items, now.astimezone(MADRID),
                                                       OUTPUT / "resumen_whatsapp.mp4", "whatsapp", len(wa_items))
             except Exception as exc:
                 log(f"Resumen: sin animación para WhatsApp ({exc})")

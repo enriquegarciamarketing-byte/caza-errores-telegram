@@ -186,7 +186,7 @@ def publicar_extra(texto: str, archivo: Path | None, que: str) -> bool:
         return False
 
 
-def programar(texto: str, cuando: str) -> str:
+def programar(texto: str, cuando: str, archivo: Path | None = None) -> str:
     """Tweet original (07/12/2026, Enrique: el perfil como experto en reventa) a una hora concreta.
     cuando: fecha y hora ISO 8601 con zona, p. ej. 2026-12-08T09:41:00+01:00. Va a la cola de Buffer
     (customScheduled), así que sale aunque tu PC esté apagado; si no te gusta, lo borras en Buffer antes."""
@@ -197,9 +197,13 @@ def programar(texto: str, cuando: str) -> str:
         due = due.replace(tzinfo=ZoneInfo("Europe/Madrid"))
     if due <= datetime.now(timezone.utc):
         raise RuntimeError(f"la hora {cuando} ya ha pasado")
-    _, canal = ids()
+    org, canal = ids()
+    assets = []
+    if archivo:  # imagen o vídeo (el top 5 de la noche, por ejemplo)
+        tipo = "video" if Path(archivo).suffix.lower() in (".mp4", ".mov") else "image"
+        assets = [{tipo: {"id": subir(Path(archivo), org)}}]
     entrada = {"text": texto.strip(), "channelId": canal, "schedulingType": "automatic", "mode": "customScheduled",
-               "dueAt": due.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), "assets": []}
+               "dueAt": due.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), "assets": assets}
     res = gql(CREAR, {"input": entrada})["createPost"]
     if res.get("__typename") != "PostActionSuccess":
         raise RuntimeError(f"Buffer no lo programa: {res.get('message') or res}")
