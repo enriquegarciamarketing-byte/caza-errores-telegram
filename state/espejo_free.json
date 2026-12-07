@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184827,
+  "canalninja": 184828,
   "canaldescuentos": 47625,
   "canaldechollos": 40291,
-  "chollometro": 90460,
+  "chollometro": 90462,
   "Chollos": 20974,
   "erroresychollos": 166,
   "erroresychollospeques": 159,
@@ -1335,7 +1335,24 @@
    "origen": "https://t.me/canalninja/184827",
    "message_id": 1191,
    "t": 1796656528
+  },
+  {
+   "asin": "B0D2P63N58",
+   "origen": "https://t.me/chollometro/90462",
+   "message_id": 1193,
+   "t": 1796658157
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0D2P63N58",
+   "segunda": false,
+   "t": 1796658142,
+   "post": {
+    "canal": "chollometro",
+    "id": 90462,
+    "texto": "AHORRA UN 50%❗️🔥#Juegosdemesa #Amazon\n\n🔹Pictionary para Adultos Mattel Games solo 9.8€❗️🔥 (PVP: +19.99€)\n✨200 cartas con 600 pistas, tres niveles de atrevimiento, edición en castellano, rotuladores y reloj de arena.\n\n        🔰https://chollo.to/6x7nc\n\n🗣 Compartido por 20_aalvarez_03\n🔎 725 ofertas más de Juegos de mesa\n🔥 Más chollos: @chollos / @descuentos"
+   }
+  }
+ ]
 }
