@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1796610418.339315,
- "revisado": "2026-12-07T02:26:58.339315+00:00",
+ "ultima_revision": 1796611524.485428,
+ "revisado": "2026-12-07T02:45:24.485428+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +29,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47734438803"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47736823443"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -64,7 +64,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47707314591"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47736491233"
   },
   {
    "nombre": "Banners entre canales",
