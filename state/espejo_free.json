@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184820,
+  "canalninja": 184822,
   "canaldescuentos": 47624,
   "canaldechollos": 40291,
   "chollometro": 90458,
@@ -1307,16 +1307,5 @@
    "t": 1796649202
   }
  ],
- "cola": [
-  {
-   "asin": "B07PZRHGHS",
-   "segunda": false,
-   "t": 1796649011,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 480,
-    "texto": "Maleta Roll Road Flex cabina Rígida por 29,90€ (antes 49,99€ -40%) (Ad)\n\nhttps://amzn.to/4AYMDVN"
-   }
-  }
- ]
+ "cola": []
 }
