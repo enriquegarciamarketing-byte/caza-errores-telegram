@@ -1,7 +1,7 @@
 {
  "ultimo": {
-  "canalninja": 184871,
-  "canaldescuentos": 47635,
+  "canalninja": 184872,
+  "canaldescuentos": 47636,
   "canaldechollos": 40292,
   "chollometro": 90500,
   "Chollos": 20976,
@@ -1491,7 +1491,24 @@
    "origen": "https://t.me/canaldescuentos/47636",
    "message_id": 1232,
    "t": 1796752435
+  },
+  {
+   "asin": "B0761TWX2Z",
+   "origen": "https://t.me/canalninja/184872",
+   "message_id": 1233,
+   "t": 1796752619
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0761TWX2Z",
+   "segunda": false,
+   "t": 1796752540,
+   "post": {
+    "canal": "canalninja",
+    "id": 184872,
+    "texto": "CHOLLITO BRA❗️⚔️️ #Amazon 🇪🇸   ⁣⁣\n\n🔹 Cacerola 20 cm BRA Master solo 16,9€ ❗️⚔️️ (PVP: 33,6€)\n\n✨ Muy buen precio para esta cacerola BRA Master de 20 cm, fabricada en acero inoxidable y diseñada para ofrecer resistencia y durabilidad en la cocina. Ideal para preparar guisos, salsas, sopas y otras recetas del día a día. Una pieza práctica y versátil para completar el menaje del hogar y disfrutar de una cocina cómoda.\n\n🛡 https://michollo.to/C7FKl\n\n◾️ michollo.com\n♦️ @canaldechollos / @canaldescuentos"
+   }
+  }
+ ]
 }
