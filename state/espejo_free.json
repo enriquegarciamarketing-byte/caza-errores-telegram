@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184853,
-  "canaldescuentos": 47629,
+  "canalninja": 184855,
+  "canaldescuentos": 47630,
   "canaldechollos": 40292,
-  "chollometro": 90480,
+  "chollometro": 90482,
   "Chollos": 20975,
   "erroresychollos": 166,
-  "erroresychollospeques": 169,
+  "erroresychollospeques": 170,
   "hotdealsspain": 489
  },
  "publicados": [
@@ -1425,7 +1425,24 @@
    "origen": "https://t.me/canalninja/184854",
    "message_id": 1212,
    "t": 1796720139
+  },
+  {
+   "asin": "B00CO2EN8M",
+   "origen": "https://t.me/erroresychollospeques/170",
+   "message_id": 1214,
+   "t": 1796723103
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B00CO2EN8M",
+   "segunda": false,
+   "t": 1796723070,
+   "post": {
+    "canal": "erroresychollospeques",
+    "id": 170,
+    "texto": "💥 OFERTÓN\n\n🧱 LEGO Mi Primer Duplo Grandes Sentimientos y Emociones\n\n👤 Vendedor externo: KITSTORE · ✅ En stock\n\nPrecio a las 10:43 del 08/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
+   }
+  }
+ ]
 }
