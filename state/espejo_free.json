@@ -1,6 +1,6 @@
 {
  "ultimo": {
-  "canalninja": 184855,
+  "canalninja": 184856,
   "canaldescuentos": 47630,
   "canaldechollos": 40292,
   "chollometro": 90482,
@@ -1431,18 +1431,13 @@
    "origen": "https://t.me/erroresychollospeques/170",
    "message_id": 1214,
    "t": 1796723103
+  },
+  {
+   "asin": "B0B34KCX9N",
+   "origen": "https://t.me/erroresychollospeques/171",
+   "message_id": 1215,
+   "t": 1796723913
   }
  ],
- "cola": [
-  {
-   "asin": "B00CO2EN8M",
-   "segunda": false,
-   "t": 1796723070,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 170,
-    "texto": "💥 OFERTÓN\n\n🧱 LEGO Mi Primer Duplo Grandes Sentimientos y Emociones\n\n👤 Vendedor externo: KITSTORE · ✅ En stock\n\nPrecio a las 10:43 del 08/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
