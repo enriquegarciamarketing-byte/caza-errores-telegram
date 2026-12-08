@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796714077.126701,
-   "avisado": 1796714226.876631,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
+   "avisado": 1796715888.907416,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.8 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796714226.876631,
- "revisado": "2026-12-08T07:17:06.876631+00:00",
+ "ultima_revision": 1796715888.907416,
+ "revisado": "2026-12-08T07:44:48.907416+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -50,7 +50,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47795973954"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48012300517"
   },
   {
    "nombre": "Votos del canal free",
@@ -84,7 +84,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.4 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.8 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47990234523"
   },
   {
