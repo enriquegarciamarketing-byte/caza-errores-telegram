@@ -1,16 +1,7 @@
 {
  "used": {
   "finanzas": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9
+   0
   ],
   "ahorro": [
    0
@@ -296,6 +287,11 @@
    "t": 1796681126,
    "slot": "tarde",
    "topic": "Tu día a día"
+  },
+  {
+   "t": 1796762877,
+   "slot": "tarde",
+   "topic": "Finanzas e inversión"
   }
  ]
 }
