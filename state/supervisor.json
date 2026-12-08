@@ -7,8 +7,8 @@
    "estado": "error"
   }
  },
- "ultima_revision": 1796723131.1957,
- "revisado": "2026-12-08T09:45:31.195700+00:00",
+ "ultima_revision": 1796723296.119238,
+ "revisado": "2026-12-08T09:48:16.119238+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -36,14 +36,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48022756993"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48032830493"
   },
   {
    "nombre": "Agotados de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48027488625"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48032650721"
   },
   {
    "nombre": "Resumen de la noche",
