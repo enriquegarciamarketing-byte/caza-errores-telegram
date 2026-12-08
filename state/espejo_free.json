@@ -1,13 +1,13 @@
 {
  "ultimo": {
-  "canalninja": 184866,
-  "canaldescuentos": 47633,
+  "canalninja": 184869,
+  "canaldescuentos": 47635,
   "canaldechollos": 40292,
-  "chollometro": 90493,
+  "chollometro": 90497,
   "Chollos": 20976,
   "erroresychollos": 166,
   "erroresychollospeques": 180,
-  "hotdealsspain": 495
+  "hotdealsspain": 498
  },
  "publicados": [
   {
@@ -1473,6 +1473,12 @@
    "origen": "https://t.me/hotdealsspain/496",
    "message_id": 1228,
    "t": 1796742532
+  },
+  {
+   "asin": "B0FP5GPH8D",
+   "origen": "https://t.me/canalninja/184870",
+   "message_id": 1230,
+   "t": 1796748953
   }
  ],
  "cola": []
