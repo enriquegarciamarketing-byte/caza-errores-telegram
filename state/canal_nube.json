@@ -17966,6 +17966,26 @@
    "brand": "cecotec",
    "espejo": "canalninja",
    "origen": "https://t.me/canalninja/184849"
+  },
+  {
+   "asin": "B000WF2UTC",
+   "jl_id": "",
+   "price": 108.0,
+   "reference": 241.51,
+   "t": 1796711017,
+   "url": "https://www.amazon.es/dp/B000WF2UTC?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1209,
+   "caption": "🔥 <b>#CHOLLAZO #REACONDICIONADO (-55%)</b>\n\n<b>Fellowes Quasar E 500 - Encuadernadora eléctrica de canutillo de plástico</b>\n\n💶 PRECIO: <b>108€</b>\n❌ (Antes: <s>241,51€</s>)\n🔥 ¡Te ahorras <b>133,51€</b>! (55 % dto.)\n♻️ Segunda mano · Used\n\n🕒 Precio a las 07:23 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B000WF2UTC?tag=cazachollos0c-21\">amazon.es/dp/B000WF2UTC</a>\n\nVisto en @cazachollos_com #Publicidad #Chollazo",
+   "title": "Fellowes Quasar E 500 - Encuadernadora eléctrica de canutillo de plástico, uso continuo",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B000WF2UTC-848a4a4291.jpg",
+   "brand": "",
+   "espejo": "erroresycholloswarehouse",
+   "origen": "https://t.me/erroresycholloswarehouse/81"
   }
  ],
  "seen": {
@@ -291648,7 +291668,8 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 19
+   "2026-12-07": 19,
+   "2026-12-08": 1
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -291672,8 +291693,9 @@
    "2026-12-04": 16,
    "2026-12-05": 16,
    "2026-12-06": 17,
-   "2026-12-07": 18
+   "2026-12-07": 18,
+   "2026-12-08": 1
   },
-  "last_deal": 1796682972
+  "last_deal": 1796711017
  }
 }
