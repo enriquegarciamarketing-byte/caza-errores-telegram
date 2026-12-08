@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796714077.126701,
-   "avisado": 1796716043.988624,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
-   "estado": "aviso"
+   "avisado": 1796717714.830137,
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "estado": "error"
   }
  },
- "ultima_revision": 1796716043.988624,
- "revisado": "2026-12-08T07:47:23.988624+00:00",
+ "ultima_revision": 1796717714.830137,
+ "revisado": "2026-12-08T08:15:14.830137+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,14 +29,14 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/47994720709"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48006184627"
   },
   {
    "nombre": "Agotados de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48004969781"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48013508826"
   },
   {
    "nombre": "Agotados de Caza Chollos",
@@ -83,16 +83,16 @@
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.9 h (máximo 2 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/47990234523"
+   "estado": "error",
+   "detalle": "Su última ejecución ha fallado (failure)",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48014968814"
   },
   {
    "nombre": "AZ Pisos",
    "repo": "azp-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47917078773"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/47970897151"
   }
  ]
 }
