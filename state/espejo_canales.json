@@ -4,7 +4,7 @@
   "erroresycholloswarehouse": 90,
   "ErroresRutaYChollos": 391,
   "erroresychollosropa": 241,
-  "erroresychollosbasicos": 221,
+  "erroresychollosbasicos": 223,
   "ZorroAhorrador": 535
  },
  "publicados": [
@@ -2772,8 +2772,25 @@
     "origen": "https://t.me/erroresychollosbasicos/222",
     "message_id": 1278,
     "t": 1796833460
+   },
+   {
+    "asin": "B09DDZ346D",
+    "origen": "https://t.me/erroresychollosbasicos/223",
+    "message_id": 1279,
+    "t": 1796833642
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B09DDZ346D",
+    "segunda": false,
+    "t": 1796833505,
+    "post": {
+     "canal": "erroresychollosbasicos",
+     "id": 223,
+     "texto": "📣 HOY TOCA\n\n🫒 SEBASTIAN PROFESSIONAL DARK OIL 95 ml\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 17:24 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
+    }
+   }
+  ]
  }
 }
