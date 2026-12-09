@@ -19303,6 +19303,26 @@
    "brand": "",
    "espejo": "ErroresRutaYChollos",
    "origen": "https://t.me/ErroresRutaYChollos/391"
+  },
+  {
+   "asin": "B0DK1N6LJY",
+   "jl_id": "",
+   "price": 11.99,
+   "reference": 19.35,
+   "t": 1796833460,
+   "url": "https://www.amazon.es/dp/B0DK1N6LJY?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1278,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-38%)</b>\n\n<b>NIVEA MEN Pack Cuidado Completo Neceser</b>\n\n💶 PRECIO: <b>11,99€</b>\n❌ (Antes: <s>19,35€</s>)\n🔥 ¡Te ahorras <b>7,36€</b>! (38 % dto.)\n\n🕒 Precio a las 17:24 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0DK1N6LJY?tag=cazachollos0c-21\">amazon.es/dp/B0DK1N6LJY</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "NIVEA MEN Pack Cuidado Completo Neceser, Set de regalo para hombre con crema facial (1 x 75 ml) crema hidratante todo el cuerpo (1 x 150 ml)",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0DK1N6LJY-fa14a654b0.jpg",
+   "brand": "nivea",
+   "espejo": "erroresychollosbasicos",
+   "origen": "https://t.me/erroresychollosbasicos/222"
   }
  ],
  "seen": {
@@ -292307,7 +292327,7 @@
    "2026-12-06": 17,
    "2026-12-07": 19,
    "2026-12-08": 15,
-   "2026-12-09": 12
+   "2026-12-09": 13
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -292333,8 +292353,8 @@
    "2026-12-06": 17,
    "2026-12-07": 18,
    "2026-12-08": 15,
-   "2026-12-09": 12
+   "2026-12-09": 13
   },
-  "last_deal": 1796830969
+  "last_deal": 1796833460
  }
 }
