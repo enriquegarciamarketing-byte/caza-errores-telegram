@@ -7,7 +7,7 @@
   "Chollos": 20981,
   "erroresychollos": 170,
   "erroresychollospeques": 190,
-  "hotdealsspain": 504
+  "hotdealsspain": 506
  },
  "publicados": [
   {
@@ -1593,7 +1593,24 @@
    "origen": "https://t.me/hotdealsspain/505",
    "message_id": 1264,
    "t": 1796818257
+  },
+  {
+   "asin": "B0DBR7XS12",
+   "origen": "https://t.me/hotdealsspain/506",
+   "message_id": 1265,
+   "t": 1796818438
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0DBR7XS12",
+   "segunda": false,
+   "t": 1796818276,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 506,
+    "texto": "JanSport SWING WAISTPACK Minibolsa por 10,44€ (antes 20€ -48%) (Ad)\n\nhttps://amzn.to/4jCRzIV"
+   }
+  }
+ ]
 }
