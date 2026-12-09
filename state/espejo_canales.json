@@ -1,7 +1,7 @@
 {
  "ultimo": {
   "erroresychollos": 170,
-  "erroresycholloswarehouse": 84,
+  "erroresycholloswarehouse": 87,
   "ErroresRutaYChollos": 388,
   "erroresychollosropa": 237,
   "erroresychollosbasicos": 219,
@@ -2670,8 +2670,25 @@
     "origen": "https://t.me/erroresycholloswarehouse/85",
     "message_id": 1254,
     "t": 1796805878
+   },
+   {
+    "asin": "B07W7KB8L6",
+    "origen": "https://t.me/erroresycholloswarehouse/87",
+    "message_id": 1255,
+    "t": 1796806074
    }
   ],
-  "cola": []
+  "cola": [
+   {
+    "asin": "B07W7KB8L6",
+    "segunda": true,
+    "t": 1796805997,
+    "post": {
+     "canal": "erroresycholloswarehouse",
+     "id": 87,
+     "texto": "🆔 WAREHOUSE\n\n📷 Logitech C505 HD Webcam\n\n📦 Estado: Muy bueno\n⚠️ El embalaje llegará dañado\n🅰️ Vendido por Amazon Segunda mano\n⚠️ ¡Solo queda 1!\n\nPrecio a las 09:46 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
+    }
+   }
+  ]
  }
 }
