@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184885,
+  "canalninja": 184886,
   "canaldescuentos": 47639,
   "canaldechollos": 40293,
-  "chollometro": 90514,
+  "chollometro": 90515,
   "Chollos": 20980,
   "erroresychollos": 170,
-  "erroresychollospeques": 187,
+  "erroresychollospeques": 188,
   "hotdealsspain": 504
  },
  "publicados": [
@@ -1557,17 +1557,23 @@
    "origen": "https://t.me/hotdealsspain/504",
    "message_id": 1251,
    "t": 1796804119
+  },
+  {
+   "asin": "B0F9PLMNZG",
+   "origen": "https://t.me/erroresychollospeques/188",
+   "message_id": 1253,
+   "t": 1796805283
   }
  ],
  "cola": [
   {
-   "asin": "B0DFDT1TWC",
+   "asin": "B0F9PLMNZG",
    "segunda": false,
-   "t": 1796804004,
+   "t": 1796805207,
    "post": {
-    "canal": "hotdealsspain",
-    "id": 504,
-    "texto": "Monitor Marshall III ANC por 199€ (antes 349€ -43%) (Ad)\n\nhttps://www.amazon.es/dp/B0DFDT1TWC?tag=Dealsspaintg-21"
+    "canal": "erroresychollospeques",
+    "id": 188,
+    "texto": "🔥 OFERTAZA\n\n🥛 Bizak Yogurisssimo Yogur Dots Helados\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 09:32 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
    }
   }
  ]
