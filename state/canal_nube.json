@@ -19023,6 +19023,26 @@
    "brand": "amazon",
    "espejo": "canaldescuentos",
    "origen": "https://t.me/canaldescuentos/47642"
+  },
+  {
+   "asin": "B0DLHBYP3N",
+   "jl_id": "",
+   "price": 15.14,
+   "reference": 32.95,
+   "t": 1796818257,
+   "url": "https://www.amazon.es/dp/B0DLHBYP3N?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1264,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-54%)</b>\n\n<b>Briloner - Lámpara de escritorio LED con batería recargable</b>\n\n💶 PRECIO: <b>15,14€</b>\n❌ (Antes: <s>32,95€</s>)\n🔥 ¡Te ahorras <b>17,81€</b>! (54 % dto.)\n\n🕒 Precio a las 13:10 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0DLHBYP3N?tag=cazachollos0c-21\">amazon.es/dp/B0DLHBYP3N</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Briloner - Lámpara de escritorio LED con batería recargable, extraíble magnéticamente, giratoria 360 grados, regulable, CCT, lámpara de pinz",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Muebles y descanso",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0DLHBYP3N-bb166a2854.jpg",
+   "brand": "",
+   "espejo": "hotdealsspain",
+   "origen": "https://t.me/hotdealsspain/505"
   }
  ],
  "seen": {
@@ -40261,7 +40281,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795971932,
   1795972402,
   1795975831,
   1795977296,
@@ -40310,7 +40329,8 @@
   1796730377,
   1796764412,
   1796799863,
-  1796804133
+  1796804133,
+  1796818272
  ],
  "x_recent": [
   "alguien",
