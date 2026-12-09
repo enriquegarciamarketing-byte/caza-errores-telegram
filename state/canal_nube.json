@@ -18684,6 +18684,26 @@
    "brand": "",
    "espejo": "erroresychollospeques",
    "origen": "https://t.me/erroresychollospeques/186"
+  },
+  {
+   "asin": "B0DGQGJ17C",
+   "jl_id": "",
+   "price": 19.99,
+   "reference": 39.99,
+   "t": 1796799847,
+   "url": "https://www.amazon.es/dp/B0DGQGJ17C?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1247,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-50%)</b>\n\n<b>Berserk Boy - NINTENDO SWITCH</b>\n\n💶 PRECIO: <b>19,99€</b>\n❌ (Antes: <s>39,99€</s>)\n🔥 ¡Te ahorras <b>20€</b>! (50 % dto.)\n\n🕒 Precio a las 08:04 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0DGQGJ17C?tag=cazachollos0c-21\">amazon.es/dp/B0DGQGJ17C</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "Berserk Boy - NINTENDO SWITCH",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Consolas",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0DGQGJ17C-544abe001d.jpg",
+   "brand": "nintendo",
+   "espejo": "erroresychollospeques",
+   "origen": "https://t.me/erroresychollospeques/187"
   }
  ],
  "seen": {
@@ -18922,11 +18942,6 @@
    "why": "precio fuera de rango (6.99 €)",
    "price": 6.99
   },
-  "1BxlOg7": {
-   "t": 1794207845,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 147.84
-  },
   "7xgzrOP": {
    "t": 1794218583,
    "why": "solo -10% frente a su mínimo de los 30 días anteriores (14,55 €)",
@@ -18956,16 +18971,6 @@
    "t": 1794217503,
    "why": "solo -26% frente a su PVP recomendado (89,00 €)",
    "price": 65.9
-  },
-  "MKJXa53": {
-   "t": 1794207845,
-   "why": "precio fuera de rango (6.2 €)",
-   "price": 6.2
-  },
-  "7emxzdm": {
-   "t": 1794207845,
-   "why": "precio fuera de rango (6.75 €)",
-   "price": 6.75
   },
   "M52BaQY": {
    "t": 1794217023,
@@ -19031,11 +19036,6 @@
    "t": 1794220439,
    "why": "solo -5% de bajada real frente a su mínimo de los 30 días anteriores (82,60 €)",
    "price": 78.8
-  },
-  "7nDxXl1": {
-   "t": 1794207725,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 77.99
   },
   "RXlL6bR": {
    "t": 1794212379,
@@ -19172,11 +19172,6 @@
    "why": "precio fuera de rango (6.99 €)",
    "price": 6.99
   },
-  "M6X4jx4": {
-   "t": 1794207845,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (6,89 €)",
-   "price": 15.4
-  },
   "1wgeNyg": {
    "t": 1794239348,
    "why": "solo -0% frente a su mínimo de los 30 días anteriores (13,86 €)",
@@ -19291,11 +19286,6 @@
    "t": 1794232100,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 22.9
-  },
-  "RN5nkx7": {
-   "t": 1794207845,
-   "why": "solo -0% frente a su mínimo de los 30 días anteriores (27,00 €)",
-   "price": 39.99
   },
   "Rr8B8Lm": {
    "t": 1794217863,
@@ -40277,7 +40267,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1795971616,
   1795971793,
   1795971932,
   1795972402,
@@ -40326,7 +40315,8 @@
   1796723925,
   1796726747,
   1796730377,
-  1796764412
+  1796764412,
+  1796799863
  ],
  "x_recent": [
   "alguien",
