@@ -1,11 +1,11 @@
 {
  "ultimo": {
-  "erroresychollos": 170,
+  "erroresychollos": 175,
   "erroresycholloswarehouse": 89,
-  "ErroresRutaYChollos": 389,
+  "ErroresRutaYChollos": 390,
   "erroresychollosropa": 241,
   "erroresychollosbasicos": 221,
-  "ZorroAhorrador": 533
+  "ZorroAhorrador": 534
  },
  "publicados": [
   {
@@ -2083,6 +2083,12 @@
    "origen": "https://t.me/erroresychollos/171",
    "message_id": 870,
    "t": 1796824163
+  },
+  {
+   "asin": "B0FC2SLL6R",
+   "origen": "https://t.me/erroresycholloswarehouse/90",
+   "message_id": 871,
+   "t": 1796827925
   }
  ],
  "sin_vista": [],
