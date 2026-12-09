@@ -19263,6 +19263,26 @@
    "brand": "",
    "espejo": "hotdealsspain",
    "origen": "https://t.me/hotdealsspain/508"
+  },
+  {
+   "asin": "B0GHZ6KV9B",
+   "jl_id": "",
+   "price": 53.77,
+   "reference": 129.99,
+   "t": 1796830969,
+   "url": "https://www.amazon.es/dp/B0GHZ6KV9B?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1276,
+   "caption": "🔥 <b>#CHOLLAZO #AMAZON (-59%)</b>\n\n<b>Jack &amp; Jones Chaqueta Jprblamoon Aw26</b>\n\n💶 PRECIO: <b>53,77€</b>\n❌ (Antes: <s>129,99€</s>)\n🔥 ¡Te ahorras <b>76,22€</b>! (59 % dto.)\n\n🕒 Precio a las 16:42 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GHZ6KV9B?tag=cazachollos0c-21\">amazon.es/dp/B0GHZ6KV9B</a>\n\nVisto en @cazachollos_com #Publicidad #Chollazo",
+   "title": "Jack & Jones Chaqueta Jprblamoon Aw26",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GHZ6KV9B-d5e7b23a7e.jpg",
+   "brand": "",
+   "espejo": "chollometro",
+   "origen": "https://t.me/chollometro/90537"
   }
  ],
  "seen": {
@@ -19515,11 +19535,6 @@
    "t": 1794246894,
    "why": "sin historial",
    "price": 229.99
-  },
-  "1vvwdL1": {
-   "t": 1794238988,
-   "why": "precio fuera de rango (3.14 €)",
-   "price": 3.14
   },
   "MKyXwO3": {
    "t": 1794253816,
@@ -299636,7 +299651,7 @@
    "2026-12-06": 17,
    "2026-12-07": 19,
    "2026-12-08": 15,
-   "2026-12-09": 11
+   "2026-12-09": 12
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -299662,8 +299677,8 @@
    "2026-12-06": 17,
    "2026-12-07": 18,
    "2026-12-08": 15,
-   "2026-12-09": 11
+   "2026-12-09": 12
   },
-  "last_deal": 1796827937
+  "last_deal": 1796830969
  }
 }

@@ -1,10 +1,10 @@
 {
  "ultimo": {
-  "canalninja": 184905,
+  "canalninja": 184907,
   "canaldescuentos": 47643,
   "canaldechollos": 40294,
-  "chollometro": 90535,
-  "Chollos": 20981,
+  "chollometro": 90536,
+  "Chollos": 20982,
   "erroresychollos": 175,
   "erroresychollospeques": 191,
   "hotdealsspain": 508
@@ -1647,18 +1647,13 @@
    "origen": "https://t.me/hotdealsspain/508",
    "message_id": 1275,
    "t": 1796829201
+  },
+  {
+   "asin": "B0GHZ6KV9B",
+   "origen": "https://t.me/chollometro/90537",
+   "message_id": 1276,
+   "t": 1796830969
   }
  ],
- "cola": [
-  {
-   "asin": "B07W6PMDVF",
-   "segunda": false,
-   "t": 1796829088,
-   "post": {
-    "canal": "hotdealsspain",
-    "id": 508,
-    "texto": "Cabezales de recambio Beurer MG135 por 39,90€ (antes 74,90€ -47%) (Ad)\n\nhttps://amzn.to/4jzB7Jm"
-   }
-  }
- ]
+ "cola": []
 }
