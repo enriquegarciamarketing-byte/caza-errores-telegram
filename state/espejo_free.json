@@ -1,9 +1,9 @@
 {
  "ultimo": {
-  "canalninja": 184886,
+  "canalninja": 184888,
   "canaldescuentos": 47639,
   "canaldechollos": 40293,
-  "chollometro": 90515,
+  "chollometro": 90516,
   "Chollos": 20980,
   "erroresychollos": 170,
   "erroresychollospeques": 188,
@@ -1563,18 +1563,13 @@
    "origen": "https://t.me/erroresychollospeques/188",
    "message_id": 1253,
    "t": 1796805283
+  },
+  {
+   "asin": "B072MKV3TL",
+   "origen": "https://t.me/chollometro/90517",
+   "message_id": 1256,
+   "t": 1796806986
   }
  ],
- "cola": [
-  {
-   "asin": "B0F9PLMNZG",
-   "segunda": false,
-   "t": 1796805207,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 188,
-    "texto": "🔥 OFERTAZA\n\n🥛 Bizak Yogurisssimo Yogur Dots Helados\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 09:32 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
