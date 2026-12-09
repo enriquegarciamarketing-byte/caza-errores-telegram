@@ -1,10 +1,10 @@
 {
  "ultimo": {
-  "canalninja": 184882,
+  "canalninja": 184885,
   "canaldescuentos": 47639,
-  "canaldechollos": 40292,
-  "chollometro": 90511,
-  "Chollos": 20979,
+  "canaldechollos": 40293,
+  "chollometro": 90514,
+  "Chollos": 20980,
   "erroresychollos": 170,
   "erroresychollospeques": 187,
   "hotdealsspain": 502
@@ -1545,18 +1545,13 @@
    "origen": "https://t.me/erroresychollospeques/187",
    "message_id": 1247,
    "t": 1796799847
+  },
+  {
+   "asin": "B0GVYLSPNZ",
+   "origen": "https://t.me/hotdealsspain/503",
+   "message_id": 1250,
+   "t": 1796803937
   }
  ],
- "cola": [
-  {
-   "asin": "B0DGQGJ17C",
-   "segunda": false,
-   "t": 1796799791,
-   "post": {
-    "canal": "erroresychollospeques",
-    "id": 187,
-    "texto": "⚡ SUPEROFERTA\n\n🎮 Berserk Boy - NINTENDO SWITCH\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 08:02 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-   }
-  }
- ]
+ "cola": []
 }
