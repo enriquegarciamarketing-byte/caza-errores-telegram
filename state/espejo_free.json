@@ -7,7 +7,7 @@
   "Chollos": 20980,
   "erroresychollos": 170,
   "erroresychollospeques": 187,
-  "hotdealsspain": 502
+  "hotdealsspain": 504
  },
  "publicados": [
   {
@@ -1551,7 +1551,24 @@
    "origen": "https://t.me/hotdealsspain/503",
    "message_id": 1250,
    "t": 1796803937
+  },
+  {
+   "asin": "B0DFDT1TWC",
+   "origen": "https://t.me/hotdealsspain/504",
+   "message_id": 1251,
+   "t": 1796804119
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0DFDT1TWC",
+   "segunda": false,
+   "t": 1796804004,
+   "post": {
+    "canal": "hotdealsspain",
+    "id": 504,
+    "texto": "Monitor Marshall III ANC por 199€ (antes 349€ -43%) (Ad)\n\nhttps://www.amazon.es/dp/B0DFDT1TWC?tag=Dealsspaintg-21"
+   }
+  }
+ ]
 }
