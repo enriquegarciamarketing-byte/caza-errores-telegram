@@ -2035,6 +2035,12 @@
    "origen": "https://t.me/erroresychollosropa/237",
    "message_id": 855,
    "t": 1796803407
+  },
+  {
+   "asin": "B0HS4W3VHH",
+   "origen": "https://t.me/ZorroAhorrador/529",
+   "message_id": 856,
+   "t": 1796811768
   }
  ],
  "sin_vista": [],
@@ -2684,17 +2690,6 @@
     "t": 1796807178
    }
   ],
-  "cola": [
-   {
-    "asin": "B079X5F835",
-    "segunda": false,
-    "t": 1796807102,
-    "post": {
-     "canal": "erroresychollosbasicos",
-     "id": 220,
-     "texto": "🧺 PARA LA DESPENSA\n\n🛁 RENOVA Toallas Secamanos Zig-Zag Love & Action 15x180\n\n🅰️ Vendido por Amazon\n\nPrecio a las 10:04 del 09/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
-    }
-   }
-  ]
+  "cola": []
  }
 }
