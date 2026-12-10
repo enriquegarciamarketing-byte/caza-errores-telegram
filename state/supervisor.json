@@ -5,16 +5,10 @@
    "avisado": 1796888968.60395,
    "detalle": "Su última ejecución ha fallado (failure)",
    "estado": "error"
-  },
-  "Resumen de la noche": {
-   "desde": 1796892596.817507,
-   "avisado": 1796897347.320169,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.5 h (máximo 26 h)",
-   "estado": "aviso"
   }
  },
- "ultima_revision": 1796897347.320169,
- "revisado": "2026-12-10T10:09:07.320169+00:00",
+ "ultima_revision": 1796898880.092639,
+ "revisado": "2026-12-10T10:34:40.092639+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -54,9 +48,9 @@
   {
    "nombre": "Resumen de la noche",
    "repo": "caza-errores-telegram",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 27.5 h (máximo 26 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48245764499"
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48523987411"
   },
   {
    "nombre": "Votos del canal free",
@@ -84,7 +78,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48510732332"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48526359498"
   },
   {
    "nombre": "AZ News",
