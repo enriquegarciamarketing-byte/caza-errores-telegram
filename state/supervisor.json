@@ -7,8 +7,8 @@
    "estado": "error"
   }
  },
- "ultima_revision": 1796904578.384254,
- "revisado": "2026-12-10T12:09:38.384254+00:00",
+ "ultima_revision": 1796906103.043502,
+ "revisado": "2026-12-10T12:35:03.043502+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +29,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48526685616"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48536231871"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -78,7 +78,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48537526126"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48547058541"
   },
   {
    "nombre": "AZ News",
