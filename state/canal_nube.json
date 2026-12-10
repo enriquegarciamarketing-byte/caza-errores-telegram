@@ -19663,6 +19663,26 @@
    "brand": "",
    "espejo": "chollometro",
    "origen": "https://t.me/chollometro/90555"
+  },
+  {
+   "asin": "B0GFPRG8D5",
+   "jl_id": "",
+   "price": 199.0,
+   "reference": 399.0,
+   "t": 1796890361,
+   "url": "https://www.amazon.es/dp/B0GFPRG8D5?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1298,
+   "caption": "💎 <b>#CHOLLO #AMAZON (-50%)</b>\n\n<b>iRobot Roomba Mini Robot Aspirador y Friegasuelos con Base AutoEmpty (hasta 90 días)</b>\n\n💶 PRECIO: <b>199€</b>\n❌ (Antes: <s>399€</s>)\n🔥 ¡Te ahorras <b>200€</b>! (50 % dto.)\n\n🕒 Precio a las 09:12 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GFPRG8D5?tag=cazachollos0c-21\">amazon.es/dp/B0GFPRG8D5</a>\n\nVisto en @cazachollos_com #Publicidad #Chollo",
+   "title": "iRobot Roomba Mini Robot Aspirador y Friegasuelos con Base AutoEmpty (hasta 90 días), Navegación LiDAR, Aspiración 7000Pa, Diseño Compacto p",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Aspiradoras",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GFPRG8D5-5d214f950e.jpg",
+   "brand": "irobot",
+   "espejo": "hotdealsspain",
+   "origen": "https://t.me/hotdealsspain/512"
   }
  ],
  "seen": {
@@ -19930,11 +19950,6 @@
    "t": 1794307029,
    "why": "modo listado: solo categorías top",
    "price": 22.79
-  },
-  "1br8L21": {
-   "t": 1794298249,
-   "why": "sin precio en la ficha",
-   "price": 66.96
   },
   "7AG5bv4": {
    "t": 1794300677,
@@ -40796,7 +40811,6 @@
  "rotation": 3103,
  "backlog": [],
  "x_drafts": [
-  1796027310,
   1796058899,
   1796059114,
   1796061504,
@@ -40845,7 +40859,8 @@
   1796818272,
   1796829214,
   1796886736,
-  1796887370
+  1796887370,
+  1796890374
  ],
  "x_recent": [
   "alguien",
