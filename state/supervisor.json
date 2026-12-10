@@ -7,8 +7,8 @@
    "estado": "error"
   }
  },
- "ultima_revision": 1796934085.927257,
- "revisado": "2026-12-10T20:21:25.927257+00:00",
+ "ultima_revision": 1796934396.840456,
+ "revisado": "2026-12-10T20:26:36.840456+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -78,7 +78,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48638617621"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48639897360"
   },
   {
    "nombre": "AZ News",
