@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1796861040.054783,
-   "avisado": 1796866736.67559,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.9 h (máximo 2 h)",
+   "avisado": 1796868294.457481,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.3 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796866736.67559,
- "revisado": "2026-12-10T01:38:56.675590+00:00",
+ "ultima_revision": 1796868294.457481,
+ "revisado": "2026-12-10T02:04:54.457481+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -84,7 +84,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.9 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.3 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48412582833"
   },
   {
