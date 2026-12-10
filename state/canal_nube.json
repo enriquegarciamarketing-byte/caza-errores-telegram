@@ -18943,7 +18943,7 @@
    "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0F5QF2JQQ-bcedd13fa6.jpg",
    "label": "Informática",
    "brand": "SteelSeries",
-   "checked": 1796918805
+   "checked": 1796922122
   },
   {
    "asin": "B09QT2C1BL",
@@ -19622,7 +19622,7 @@
    "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0G48NSKDK-f514079900.jpg",
    "label": "Móviles y tablets",
    "brand": "HUAWEI",
-   "checked": 1796918805
+   "checked": 1796922122
   },
   {
    "asin": "B0H4GPPKLD",
@@ -20011,35 +20011,15 @@
    "why": "precio fuera de rango (6.95 €)",
    "price": 6.95
   },
-  "RaXeNx7": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 22.39
-  },
   "M6rQLeV": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
    "price": 40.99
   },
-  "7npd6b1": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 24.36
-  },
-  "M52gPN9": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 11.99
-  },
   "18WWNbZ": {
    "t": 1794331872,
    "why": "sin historial",
    "price": 22.99
-  },
-  "MKODNQM": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 143.0
   },
   "1D2LA9N": {
    "t": 1794335769,
@@ -20051,35 +20031,15 @@
    "why": "modo listado: solo categorías top",
    "price": 41.99
   },
-  "RXxprVX": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 44.99
-  },
   "R0ZGr9v": {
    "t": 1794332472,
    "why": "modo listado: solo categorías top",
    "price": 13.79
   },
-  "7xgXzDP": {
-   "t": 1794328855,
-   "why": "precio fuera de rango (6.99 €)",
-   "price": 6.99
-  },
-  "MKmEzmR": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 14.99
-  },
   "RoXbB41": {
    "t": 1794331183,
    "why": "modo listado: solo categorías top",
    "price": 59.0
-  },
-  "1ZjJrQ1": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 26.99
   },
   "1ZDy8gJ": {
    "t": 1794333072,
@@ -20111,20 +20071,10 @@
    "why": "modo listado: solo categorías top",
    "price": 9.97
   },
-  "MdXDZ2M": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 14.69
-  },
   "1bZljo6": {
    "t": 1794333072,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 13.9
-  },
-  "1pAeQbX": {
-   "t": 1794327820,
-   "why": "sin PVP tachado",
-   "price": 46.99
   },
   "MW35m8N": {
    "t": 1794335769,
@@ -20141,20 +20091,10 @@
    "why": "sin PVP tachado",
    "price": 63.14
   },
-  "7nQ22Ll": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 79.99
-  },
   "ROPwqr1": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 18.95
-  },
-  "1q0Q6LR": {
-   "t": 1794328855,
-   "why": "modo listado: solo -28% frente a su PVP (72,90 €)",
-   "price": 52.62
   },
   "RYLANr7": {
    "t": 1794335769,
@@ -20165,11 +20105,6 @@
    "t": 1794333986,
    "why": "modo listado: solo categorías top",
    "price": 59.95
-  },
-  "1LNx8xZ": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 7.99
   },
   "RVgPY9b": {
    "t": 1794333072,
@@ -20200,21 +20135,6 @@
    "t": 1794333986,
    "why": "modo listado: solo categorías top",
    "price": 10.99
-  },
-  "7yrAeWw": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 69.0
-  },
-  "R9P03l3": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 29.9
-  },
-  "RXxX32b": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 39.95
   },
   "1mnkWEr": {
    "t": 1794333072,
@@ -20261,11 +20181,6 @@
    "why": "modo listado: solo categorías top",
    "price": 14.99
   },
-  "RO24n27": {
-   "t": 1794327700,
-   "why": "modo listado: solo -46% frente a su PVP (499,99 €)",
-   "price": 269.99
-  },
   "Md9EKx7": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
@@ -20281,45 +20196,20 @@
    "why": "modo listado: solo categorías top",
    "price": 799.0
   },
-  "R3NVaaj": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 25.95
-  },
   "7AykON7": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
    "price": 32.49
-  },
-  "7nAezgn": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 109.99
   },
   "7klrkZR": {
    "t": 1794333866,
    "why": "modo listado: solo categorías top",
    "price": 34.95
   },
-  "MlxoEnO": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 27.9
-  },
   "R3Dknn1": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 99.99
-  },
-  "EM65Lw1": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 16.59
-  },
-  "RY6GpmV": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 30.9
   },
   "RNXaWx6": {
    "t": 1794333072,
@@ -20371,11 +20261,6 @@
    "why": "modo listado: solo categorías top",
    "price": 39.32
   },
-  "RagB0Vo": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 7.78
-  },
   "RY6XLlL": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
@@ -20391,16 +20276,6 @@
    "why": "modo listado: solo categorías top",
    "price": 64.5
   },
-  "1D2w5wl": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 32.99
-  },
-  "ROonnNE": {
-   "t": 1794328855,
-   "why": "modo listado: solo categorías top",
-   "price": 26.54
-  },
   "M5lDP21": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
@@ -20415,11 +20290,6 @@
    "t": 1794331183,
    "why": "modo listado: solo categorías top",
    "price": 15.99
-  },
-  "7ybz20R": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 34.99
   },
   "MdgVbW8": {
    "t": 1794333072,
@@ -20456,11 +20326,6 @@
    "why": "modo listado: solo categorías top",
    "price": 29.5
   },
-  "RJXW2K9": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 36.99
-  },
   "RXxED3z": {
    "t": 1794331183,
    "why": "modo listado: solo categorías top",
@@ -20481,11 +20346,6 @@
    "why": "modo listado: solo categorías top",
    "price": 11.9
   },
-  "Mzv4YPM": {
-   "t": 1794329215,
-   "why": "sin historial",
-   "price": 102.53
-  },
   "MlW2DqY": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
@@ -20495,11 +20355,6 @@
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
    "price": 299.95
-  },
-  "1L3GvGR": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 74.95
   },
   "R4xYN2r": {
    "t": 1794334586,
@@ -20515,11 +20370,6 @@
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 69.95
-  },
-  "MWlgZE7": {
-   "t": 1794328855,
-   "why": "modo listado: solo categorías top",
-   "price": 7.32
   },
   "1vVp4j1": {
    "t": 1794331183,
@@ -20546,21 +20396,6 @@
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 11.28
   },
-  "1D66QPq": {
-   "t": 1794327940,
-   "why": "modo listado: solo categorías top",
-   "price": 11.99
-  },
-  "7Pk56ad": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 77.36
-  },
-  "RagBXkQ": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 399.99
-  },
   "1Gv2pkR": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
@@ -20585,11 +20420,6 @@
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
    "price": 88.99
-  },
-  "MKJwNG5": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 45.95
   },
   "18O23nZ": {
    "t": 1794333072,
@@ -20626,21 +20456,6 @@
    "why": "modo listado: solo categorías top",
    "price": 25.14
   },
-  "ROopbne": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 38.95
-  },
-  "MQbzb67": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 12.26
-  },
-  "1qjDOwM": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 8.9
-  },
   "7xz5AK1": {
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
@@ -20655,16 +20470,6 @@
    "t": 1794334586,
    "why": "modo listado: solo categorías top",
    "price": 28.95
-  },
-  "Ro6kk3q": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 35.0
-  },
-  "7k04xdJ": {
-   "t": 1794328855,
-   "why": "modo listado: solo categorías top",
-   "price": 59.0
   },
   "Mdq8v27": {
    "t": 1794333072,
@@ -20691,11 +20496,6 @@
    "why": "modo listado: solo categorías top",
    "price": 15.99
   },
-  "1bZJ96y": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 19.17
-  },
   "1ZekK6b": {
    "t": 1794333986,
    "why": "modo listado: solo categorías top",
@@ -20705,11 +20505,6 @@
    "t": 1794333986,
    "why": "modo listado: solo categorías top",
    "price": 19.9
-  },
-  "RNqya3b": {
-   "t": 1794329095,
-   "why": "sin historial",
-   "price": 7.99
   },
   "7yrzqK2": {
    "t": 1794335769,
@@ -20730,16 +20525,6 @@
    "t": 1794334826,
    "why": "modo listado: solo categorías top",
    "price": 40.7
-  },
-  "wRrav97": {
-   "t": 1794328060,
-   "why": "modo listado: solo -23% frente a su PVP (299,99 €)",
-   "price": 229.99
-  },
-  "RVggqWW": {
-   "t": 1794329455,
-   "why": "sin historial",
-   "price": 8.02
   },
   "1mn6keL": {
    "t": 1794333986,
@@ -20771,21 +20556,6 @@
    "why": "modo listado: solo categorías top",
    "price": 7.5
   },
-  "MlWWob2": {
-   "t": 1794327700,
-   "why": "precio fuera de rango (3.25 €)",
-   "price": 3.25
-  },
-  "1mxOvwO": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 23.99
-  },
-  "1vrmv4z": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 10.84
-  },
   "1ZarKmR": {
    "t": 1794331872,
    "why": "modo listado: solo categorías top",
@@ -20811,11 +20581,6 @@
    "why": "modo listado: solo categorías top",
    "price": 41.02
   },
-  "18a9brM": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 10.11
-  },
   "7nQvzGX": {
    "t": 1794334586,
    "why": "modo listado: solo categorías top",
@@ -20825,36 +20590,6 @@
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 43.95
-  },
-  "7ggreK7": {
-   "t": 1794327940,
-   "why": "modo listado: solo categorías top",
-   "price": 19.99
-  },
-  "1EvkyKE": {
-   "t": 1794327940,
-   "why": "sin historial",
-   "price": 11.68
-  },
-  "1D6dKZq": {
-   "t": 1794328855,
-   "why": "modo listado: solo -40% frente a su PVP (499,00 €)",
-   "price": 299.0
-  },
-  "7nAr5Av": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 530.9
-  },
-  "18W4Jpp": {
-   "t": 1794327700,
-   "why": "sin historial",
-   "price": 28.99
-  },
-  "RNQowx7": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 23.39
   },
   "1LN6nOW": {
    "t": 1794331183,
@@ -20871,20 +20606,10 @@
    "why": "modo listado: solo categorías top",
    "price": 17.99
   },
-  "1vBKoD1": {
-   "t": 1794328060,
-   "why": "sin PVP tachado",
-   "price": 17.39
-  },
   "7nQ5loQ": {
    "t": 1794333153,
    "why": "modo listado: solo -41% frente a su PVP (36,99 €)",
    "price": 21.99
-  },
-  "M6r0BW4": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 65.95
   },
   "7kkrmb7": {
    "t": 1794335769,
@@ -20915,11 +20640,6 @@
    "t": 1794333072,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 13.22
-  },
-  "1wg3myp": {
-   "t": 1794328855,
-   "why": "sin historial",
-   "price": 251.21
   },
   "Ro6nlax": {
    "t": 1794333153,
@@ -20956,35 +20676,15 @@
    "why": "modo listado: solo categorías top",
    "price": 11.18
   },
-  "1D2wz35": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 29.0
-  },
   "7AGg9QJ": {
    "t": 1794331512,
    "why": "precio fuera de rango (3.89 €)",
    "price": 3.89
   },
-  "RrLrZpM": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 76.88
-  },
-  "7x808NK": {
-   "t": 1794328855,
-   "why": "modo listado: solo categorías top",
-   "price": 19.99
-  },
   "7PkKw6d": {
    "t": 1794335769,
    "why": "modo listado: solo -21% frente a su PVP (89,00 €)",
    "price": 69.9
-  },
-  "1mmd351": {
-   "t": 1794328855,
-   "why": "modo listado: solo categorías top",
-   "price": 58.99
   },
   "1LpNyp1": {
    "t": 1794331272,
@@ -21046,16 +20746,6 @@
    "why": "modo listado: solo categorías top",
    "price": 54.99
   },
-  "R9ob9rM": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 219.99
-  },
-  "MW2Vwow": {
-   "t": 1794327700,
-   "why": "modo listado: solo -27% frente a su PVP (1.499,00 €)",
-   "price": 1099.0
-  },
   "7ANwp0R": {
    "t": 1794333153,
    "why": "modo listado: solo -32% frente a su PVP (399,90 €)",
@@ -21106,11 +20796,6 @@
    "why": "modo listado: solo categorías top",
    "price": 299.0
   },
-  "R9JdnJ1": {
-   "t": 1794328060,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 11.58
-  },
   "RXy6GX1": {
    "t": 1794333986,
    "why": "modo listado: solo -43% frente a su PVP (699,00 €)",
@@ -21125,11 +20810,6 @@
    "t": 1794335836,
    "why": "modo listado: solo -31% frente a su PVP (16,99 €)",
    "price": 11.78
-  },
-  "MdgV46n": {
-   "t": 1794327820,
-   "why": "modo listado: solo categorías top",
-   "price": 11.69
   },
   "1BKBdxZ": {
    "t": 1794334586,
@@ -21166,40 +20846,15 @@
    "why": "modo listado: solo categorías top",
    "price": 26.99
   },
-  "7xNjoO1": {
-   "t": 1794328060,
-   "why": "modo listado: solo -28% frente a su PVP (349,90 €)",
-   "price": 252.6
-  },
   "RJGqwd1": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 149.99
   },
-  "RVr0nq8": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 15.99
-  },
   "1vppZz7": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 27.91
-  },
-  "Rr86PJY": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 23.39
-  },
-  "1BXlPP4": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 19.99
-  },
-  "7Py3qyR": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 18.99
   },
   "1bWQGQM": {
    "t": 1794335769,
@@ -21225,11 +20880,6 @@
    "t": 1794335769,
    "why": "modo listado: solo -24% frente a su PVP (109,00 €)",
    "price": 82.99
-  },
-  "72Y6Oj8": {
-   "t": 1794328060,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 33.8
   },
   "M6XyP64": {
    "t": 1794333072,
@@ -21261,55 +20911,15 @@
    "why": "modo listado: solo categorías top",
    "price": 39.99
   },
-  "1EvLLED": {
-   "t": 1794328855,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 11.7
-  },
   "Ro6aqvN": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 19.99
   },
-  "7xWo3PM": {
-   "t": 1794327820,
-   "why": "sin historial",
-   "price": 7.1
-  },
-  "Ro69o9P": {
-   "t": 1794327700,
-   "why": "modo listado: solo categorías top",
-   "price": 16.57
-  },
   "1qZAe0Q": {
    "t": 1794335769,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 17.99
-  },
-  "MKJwJkb": {
-   "t": 1794327940,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 239.99
-  },
-  "MKJKGo4": {
-   "t": 1794329095,
-   "why": "precio fuera de rango (5.22 €)",
-   "price": 5.22
-  },
-  "RVYyg87": {
-   "t": 1794329455,
-   "why": "modo listado: solo categorías top",
-   "price": 124.79
-  },
-  "Rra9D97": {
-   "t": 1794329095,
-   "why": "modo listado: solo categorías top",
-   "price": 109.19
-  },
-  "1DG2y2R": {
-   "t": 1794329695,
-   "why": "modo listado: solo categorías top",
-   "price": 23.99
   },
   "MW2Ayxg": {
    "t": 1794331272,
@@ -21365,11 +20975,6 @@
    "t": 1794332472,
    "why": "modo listado: solo categorías top",
    "price": 24.99
-  },
-  "M5jEYwK": {
-   "t": 1794328060,
-   "why": "tiene tallas y no se puede comprobar el precio de cada una",
-   "price": 21.76
   },
   "R3NOLro": {
    "t": 1794333866,
@@ -21466,16 +21071,6 @@
    "why": "modo listado: solo categorías top",
    "price": 23.99
   },
-  "RVgeo9v": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 129.99
-  },
-  "RYmgPAR": {
-   "t": 1794328060,
-   "why": "modo listado: solo categorías top",
-   "price": 15.47
-  },
   "1BXrrk4": {
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
@@ -21540,11 +21135,6 @@
    "t": 1794333072,
    "why": "modo listado: solo categorías top",
    "price": 29.99
-  },
-  "1bZDOky": {
-   "t": 1794327700,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 299.0
   },
   "7Pk9zdE": {
    "t": 1794331272,
@@ -22517,7 +22107,7 @@
    "price": 21.65
   },
   "amz-B0BSLGLKV6": {
-   "t": 1796899585,
+   "t": 1796921402,
    "why": "marca poco conocida (HUGO BOSS): su precio anterior no es fiable",
    "price": 33.4
   },
@@ -30337,7 +29927,7 @@
    "price": 64.99
   },
   "amz-B084QZ68MF": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -16% frente a su precio mediano de los 90 días (119,00 €)",
    "price": 99.99
   },
@@ -34062,7 +33652,7 @@
    "price": 159.0
   },
   "amz-B0FJFT4J6G": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -30% frente a su PVP recomendado (389,00 €)",
    "price": 272.85
   },
@@ -34157,7 +33747,7 @@
    "price": 197.9
   },
   "amz-B0GT67337H": {
-   "t": 1796917965,
+   "t": 1796921642,
    "why": "solo -16% frente a su precio mediano de los 90 días (93,90 €)",
    "price": 79.0
   },
@@ -35867,7 +35457,7 @@
    "price": 96.44
   },
   "amz-B0GGSBK9FM": {
-   "t": 1796918325,
+   "t": 1796922122,
    "why": "solo -27% frente a su PVP recomendado (189,99 €)",
    "price": 137.99
   },
@@ -36077,7 +35667,7 @@
    "price": 69.99
   },
   "amz-B0BYYX15GN": {
-   "t": 1796917965,
+   "t": 1796921642,
    "why": "solo -25% frente a su PVP recomendado (383,99 €)",
    "price": 289.0
   },
@@ -36147,7 +35737,7 @@
    "price": 16.99
   },
   "amz-B0GWN3VW7G": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -16% frente a su PVP recomendado (296,90 €)",
    "price": 249.0
   },
@@ -36222,12 +35812,12 @@
    "price": 17.99
   },
   "amz-B0BG5DWY74": {
-   "t": 1796918085,
+   "t": 1796921882,
    "why": "solo -20% frente a su precio mediano de los 90 días (49,99 €)",
    "price": 39.99
   },
   "amz-B0BG5HX693": {
-   "t": 1796918085,
+   "t": 1796921882,
    "why": "solo -7% frente a su precio mediano de los 90 días (29,99 €)",
    "price": 27.99
   },
@@ -36302,7 +35892,7 @@
    "price": 126.99
   },
   "amz-B0DV94V6SS": {
-   "t": 1796918325,
+   "t": 1796922002,
    "why": "solo -38% frente a su PVP recomendado (79,95 €)",
    "price": 49.95
   },
@@ -36312,12 +35902,12 @@
    "price": 27.07
   },
   "amz-B07ZRR8LJF": {
-   "t": 1796918205,
+   "t": 1796922002,
    "why": "solo -26% frente a su PVP recomendado (26,90 €)",
    "price": 19.9
   },
   "amz-B0814YP958": {
-   "t": 1796918205,
+   "t": 1796922002,
    "why": "solo -17% frente a su PVP recomendado (23,90 €)",
    "price": 19.9
   },
@@ -36417,7 +36007,7 @@
    "price": 63.99
   },
   "amz-B091B6PTRD": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -30% frente a su PVP recomendado (60,90 €)",
    "price": 42.9
   },
@@ -36652,7 +36242,7 @@
    "price": 40.9
   },
   "amz-B081HFWWSV": {
-   "t": 1796917965,
+   "t": 1796921762,
    "why": "solo -7% frente a su PVP recomendado (26,99 €)",
    "price": 24.99
   },
@@ -36762,7 +36352,7 @@
    "price": 232.5
   },
   "amz-B0GGSNB27S": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -25% frente a su PVP recomendado (59,99 €)",
    "price": 44.99
   },
@@ -36867,7 +36457,7 @@
    "price": 99.0
   },
   "amz-B0F9PD8SXK": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -5% frente a su precio mediano de los 90 días (159,99 €)",
    "price": 152.15
   },
@@ -37202,7 +36792,7 @@
    "price": 26.99
   },
   "amz-B08H97WTBL": {
-   "t": 1796918085,
+   "t": 1796921762,
    "why": "solo -22% frente a su PVP recomendado (29,99 €)",
    "price": 23.49
   },
@@ -37312,7 +36902,7 @@
    "price": 6.49
   },
   "amz-B0BQ13YSVT": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -22% frente a su PVP recomendado (42,20 €)",
    "price": 32.9
   },
@@ -37872,7 +37462,7 @@
    "price": 158.35
   },
   "amz-B0D45LWWP3": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -17% frente a su PVP recomendado (489,00 €)",
    "price": 405.0
   },
@@ -38062,7 +37652,7 @@
    "price": 32.9
   },
   "amz-B0G7TMHWV6": {
-   "t": 1796918685,
+   "t": 1796921402,
    "why": "solo -20% frente a su precio mediano de los 90 días (249,99 €)",
    "price": 199.99
   },
@@ -38097,7 +37687,7 @@
    "price": 39.99
   },
   "amz-B0DWZ2R229": {
-   "t": 1796898307,
+   "t": 1796920082,
    "why": "marca poco conocida (Polaroid): su precio anterior no es fiable",
    "price": 99.99
   },
@@ -38132,12 +37722,12 @@
    "price": 140.0
   },
   "amz-B0CM68CYZ3": {
-   "t": 1796918685,
+   "t": 1796921402,
    "why": "solo -11% frente a su precio mediano de los 90 días (890,82 €)",
    "price": 794.2
   },
   "amz-B08LR3G17D": {
-   "t": 1796918085,
+   "t": 1796920922,
    "why": "solo -42% frente a su PVP recomendado (59,99 €)",
    "price": 34.99
   },
@@ -38162,7 +37752,7 @@
    "price": 42.99
   },
   "amz-B0FJMHHTBF": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -33% frente a su PVP recomendado (29,99 €)",
    "price": 19.99
   },
@@ -38292,7 +37882,7 @@
    "price": 10.79
   },
   "amz-B0DMDG9CC3": {
-   "t": 1796918205,
+   "t": 1796922002,
    "why": "solo -25% frente a su precio mediano de los 90 días (29,97 €)",
    "price": 22.49
   },
@@ -38307,7 +37897,7 @@
    "price": 29.74
   },
   "amz-B09TW31SND": {
-   "t": 1796918205,
+   "t": 1796922002,
    "why": "solo -40% frente a su PVP recomendado (34,99 €)",
    "price": 20.89
   },
@@ -38317,12 +37907,12 @@
    "price": 80.89
   },
   "amz-B0GSW2BQB8": {
-   "t": 1796918205,
+   "t": 1796922002,
    "why": "solo -39% frente a su PVP recomendado (69,99 €)",
    "price": 42.74
   },
   "amz-B0GL85TGF7": {
-   "t": 1796918325,
+   "t": 1796922002,
    "why": "solo -39% frente a su PVP recomendado (39,99 €)",
    "price": 24.42
   },
@@ -38352,7 +37942,7 @@
    "price": 49.99
   },
   "amz-B01LWP8AL2": {
-   "t": 1796918325,
+   "t": 1796922002,
    "why": "solo -25% frente a su precio mediano de los 90 días (32,47 €)",
    "price": 24.35
   },
@@ -38402,7 +37992,7 @@
    "price": 56.8
   },
   "amz-B0BQ1K3WVT": {
-   "t": 1796918445,
+   "t": 1796921282,
    "why": "solo -5% frente a su precio mediano de los 90 días (20,90 €)",
    "price": 19.9
   },
@@ -38412,7 +38002,7 @@
    "price": 69.99
   },
   "amz-B08TJ1Z1NP": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -43% frente a su PVP recomendado (57,99 €)",
    "price": 32.99
   },
@@ -38442,12 +38032,12 @@
    "price": 79.0
   },
   "amz-B08XZ7CVCJ": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -43% frente a su PVP recomendado (99,99 €)",
    "price": 56.99
   },
   "amz-B0CX24SVFY": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -31% frente a su PVP recomendado (74,99 €)",
    "price": 51.99
   },
@@ -38472,7 +38062,7 @@
    "price": 66.49
   },
   "amz-B0G73682RZ": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -8% frente a su PVP recomendado (119,00 €)",
    "price": 108.99
   },
@@ -38542,7 +38132,7 @@
    "price": 37.99
   },
   "amz-B0FJRZCBHY": {
-   "t": 1796918565,
+   "t": 1796921282,
    "why": "solo -36% frente a su PVP recomendado (69,99 €)",
    "price": 44.99
   },
@@ -38562,7 +38152,7 @@
    "price": 52.99
   },
   "amz-B08L15Y26R": {
-   "t": 1796895583,
+   "t": 1796921762,
    "why": "solo -10% frente a su precio mediano de los 90 días (47,99 €)",
    "price": 42.99
   },
@@ -38607,7 +38197,7 @@
    "price": 76.99
   },
   "amz-B0FXGCDLM2": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -4% frente a su mínimo de los 30 días anteriores (789,00 €)",
    "price": 758.0
   },
@@ -38617,7 +38207,7 @@
    "price": 177.69
   },
   "amz-B0DN665MVK": {
-   "t": 1796899825,
+   "t": 1796921522,
    "why": "calidad: solo -26% (mínimo -35%)",
    "price": 38.44
   },
@@ -38857,7 +38447,7 @@
    "price": 48.86
   },
   "amz-B0HF8SMV7T": {
-   "t": 1796918565,
+   "t": 1796921402,
    "why": "solo -26% frente a su precio mediano de los 90 días (107,38 €)",
    "price": 79.99
   },
@@ -38867,7 +38457,7 @@
    "price": 67.99
   },
   "amz-B0BFBHRWQM": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -20% frente a su precio mediano de los 90 días (99,99 €)",
    "price": 79.98
   },
@@ -38887,7 +38477,7 @@
    "price": 18.1
   },
   "amz-B004MKNBSW": {
-   "t": 1796918085,
+   "t": 1796921762,
    "why": "solo -28% frente a su PVP recomendado (219,00 €)",
    "price": 158.0
   },
@@ -38912,7 +38502,7 @@
    "price": 86.99
   },
   "amz-B0HBC5SPGY": {
-   "t": 1796918685,
+   "t": 1796921402,
    "why": "solo -33% frente a su PVP recomendado (599,00 €)",
    "price": 399.0
   },
@@ -38957,7 +38547,7 @@
    "price": 149.99
   },
   "amz-B07J264ZHY": {
-   "t": 1796918205,
+   "t": 1796921882,
    "why": "solo -28% frente a su precio mediano de los 90 días (26,22 €)",
    "price": 19.0
   },
@@ -38987,7 +38577,7 @@
    "price": 12.05
   },
   "amz-B0GK1NPSXJ": {
-   "t": 1796917965,
+   "t": 1796921642,
    "why": "solo -28% frente a su PVP recomendado (919,00 €)",
    "price": 659.0
   },
@@ -39022,7 +38612,7 @@
    "price": 31.99
   },
   "amz-B0BJWZ6MGP": {
-   "t": 1796918445,
+   "t": 1796922122,
    "why": "solo -10% frente a su precio mediano de los 90 días (36,48 €)",
    "price": 32.99
   },
@@ -39032,7 +38622,7 @@
    "price": 8.19
   },
   "amz-B0DCFP3Z14": {
-   "t": 1796918565,
+   "t": 1796922002,
    "why": "solo -40% frente a su PVP recomendado (49,99 €)",
    "price": 29.99
   },
@@ -39077,7 +38667,7 @@
    "price": 152.1
   },
   "amz-B0096W1P5W": {
-   "t": 1796918085,
+   "t": 1796921762,
    "why": "solo -5% frente a su precio mediano de los 90 días (297,32 €)",
    "price": 282.0
   },
@@ -39112,7 +38702,7 @@
    "price": 9.91
   },
   "amz-B0D5R63386": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -14% frente a su PVP recomendado (416,95 €)",
    "price": 358.0
   },
@@ -39177,7 +38767,7 @@
    "price": 50.39
   },
   "amz-B0FRSN8MK5": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -25% frente a su PVP recomendado (25,99 €)",
    "price": 19.5
   },
@@ -39202,7 +38792,7 @@
    "price": 13.99
   },
   "amz-B0CDLDRGJG": {
-   "t": 1796898067,
+   "t": 1796921042,
    "why": "marca poco conocida (SANODESK): su precio anterior no es fiable",
    "price": 94.99
   },
@@ -39232,7 +38822,7 @@
    "price": 100.49
   },
   "amz-B01CGNBM7S": {
-   "t": 1796918685,
+   "t": 1796921402,
    "why": "solo -27% frente a su precio mediano de los 90 días (35,70 €)",
    "price": 26.1
   },
@@ -39267,7 +38857,7 @@
    "price": 64.49
   },
   "amz-B0FSSFTR6Z": {
-   "t": 1796898307,
+   "t": 1796920082,
    "why": "solo -24% frente a su PVP recomendado (129,99 €)",
    "price": 99.0
   },
@@ -39292,7 +38882,7 @@
    "price": 34.19
   },
   "amz-B0G5N98LBK": {
-   "t": 1796918805,
+   "t": 1796921522,
    "why": "solo -34% frente a su PVP recomendado (75,99 €)",
    "price": 49.99
   },
@@ -39342,7 +38932,7 @@
    "price": 99.99
   },
   "amz-B0CF29CLCP": {
-   "t": 1796899105,
+   "t": 1796921042,
    "why": "marca poco conocida (VASAGLE): su precio anterior no es fiable",
    "price": 104.99
   },
@@ -39357,7 +38947,7 @@
    "price": 23.45
   },
   "amz-B0HG1F139W": {
-   "t": 1796899585,
+   "t": 1796921402,
    "why": "marca poco conocida (Kiko Milano): su precio anterior no es fiable",
    "price": 16.6
   },
@@ -39392,7 +38982,7 @@
    "price": 27.07
   },
   "amz-B0DJBPRNDS": {
-   "t": 1796918685,
+   "t": 1796921522,
    "why": "solo -31% frente a su PVP recomendado (479,00 €)",
    "price": 329.0
   },
@@ -39422,7 +39012,7 @@
    "price": 15.9
   },
   "amz-B093CN3P9V": {
-   "t": 1796917965,
+   "t": 1796921642,
    "why": "solo -21% frente a su mínimo de los 30 días anteriores (105,54 €)",
    "price": 82.99
   },
@@ -39450,6 +39040,16 @@
    "t": 1796916165,
    "why": "marca poco conocida (CAPTAIN PLAY): su precio anterior no es fiable",
    "price": 19.99
+  },
+  "amz-B0FNW5MFVG": {
+   "t": 1796920082,
+   "why": "marca poco conocida (instax): su precio anterior no es fiable",
+   "price": 149.99
+  },
+  "amz-B0BKT9Y94V": {
+   "t": 1796920202,
+   "why": "precio fuera de rango (9.99 €)",
+   "price": 9.99
   }
  },
  "summary_sent": "2026-12-09",
@@ -39518,9 +39118,9 @@
   "rapido"
  ],
  "jl_paused_until": 1794513122.695286,
- "amazon_search_index": 60,
+ "amazon_search_index": 170,
  "api_calls": {
-  "2026-12-10": 5844
+  "2026-12-10": 6336
  },
  "price_history": {
   "B0CKZBS1DT": [
@@ -49989,7 +49589,7 @@
    ],
    [
     20261210,
-    16.99,
+    15.99,
     16.99
    ]
   ],
@@ -62519,7 +62119,7 @@
   "B002C6G7NO": [
    [
     20261210,
-    73.66,
+    73.65,
     74.37
    ]
   ],
@@ -68490,7 +68090,7 @@
    ],
    [
     20261210,
-    27.49,
+    26.99,
     27.49
    ]
   ],
@@ -70816,7 +70416,7 @@
    [
     20261210,
     49.99,
-    49.99
+    52.99
    ]
   ],
   "B0FWKDS8S4": [
@@ -73364,7 +72964,7 @@
    [
     20261210,
     593.32,
-    593.92
+    594.82
    ]
   ],
   "B0H7ZKBX4R": [
@@ -81436,7 +81036,7 @@
    [
     20261210,
     332.9,
-    332.9
+    338.0
    ]
   ],
   "B0D5R63386": [
@@ -102707,7 +102307,7 @@
    [
     20261210,
     189.05,
-    189.05
+    210.78
    ]
   ],
   "B0BCC6HSFS": [
@@ -131360,7 +130960,7 @@
    ],
    [
     20261210,
-    323.63,
+    229.0,
     323.63
    ]
   ],
@@ -137145,6 +136745,949 @@
     21.99
    ]
   ],
+  "B075T9ZY4W": [
+   [
+    20261112,
+    172.99,
+    172.99
+   ],
+   [
+    20261113,
+    172.99,
+    172.99
+   ],
+   [
+    20261114,
+    172.99,
+    172.99
+   ],
+   [
+    20261115,
+    172.99,
+    172.99
+   ],
+   [
+    20261116,
+    172.99,
+    172.99
+   ],
+   [
+    20261117,
+    172.99,
+    172.99
+   ],
+   [
+    20261118,
+    172.99,
+    172.99
+   ],
+   [
+    20261119,
+    172.99,
+    172.99
+   ],
+   [
+    20261122,
+    172.99,
+    172.99
+   ],
+   [
+    20261123,
+    172.99,
+    172.99
+   ],
+   [
+    20261125,
+    170.99,
+    170.99
+   ],
+   [
+    20261129,
+    170.99,
+    170.99
+   ],
+   [
+    20261130,
+    170.99,
+    170.99
+   ],
+   [
+    20261201,
+    170.99,
+    183.3
+   ],
+   [
+    20261210,
+    185.94,
+    186.51
+   ]
+  ],
+  "B08WPH3RL6": [
+   [
+    20261111,
+    349.0,
+    349.0
+   ],
+   [
+    20261112,
+    349.0,
+    349.0
+   ],
+   [
+    20261113,
+    349.0,
+    349.0
+   ],
+   [
+    20261114,
+    349.0,
+    349.0
+   ],
+   [
+    20261115,
+    349.0,
+    964.96
+   ],
+   [
+    20261122,
+    349.0,
+    349.0
+   ],
+   [
+    20261123,
+    349.0,
+    889.74
+   ],
+   [
+    20261125,
+    889.74,
+    889.74
+   ],
+   [
+    20261127,
+    399.0,
+    399.0
+   ],
+   [
+    20261128,
+    399.0,
+    399.0
+   ],
+   [
+    20261129,
+    399.0,
+    399.0
+   ],
+   [
+    20261130,
+    399.0,
+    399.0
+   ],
+   [
+    20261210,
+    449.0,
+    449.0
+   ]
+  ],
+  "B075JMFTB8": [
+   [
+    20261112,
+    36.9,
+    36.9
+   ],
+   [
+    20261113,
+    36.9,
+    36.9
+   ],
+   [
+    20261114,
+    36.9,
+    36.9
+   ],
+   [
+    20261115,
+    36.9,
+    42.99
+   ],
+   [
+    20261116,
+    36.9,
+    36.9
+   ],
+   [
+    20261117,
+    36.9,
+    36.9
+   ],
+   [
+    20261118,
+    36.9,
+    36.9
+   ],
+   [
+    20261119,
+    36.9,
+    36.9
+   ],
+   [
+    20261120,
+    36.9,
+    36.9
+   ],
+   [
+    20261121,
+    36.9,
+    42.99
+   ],
+   [
+    20261122,
+    36.9,
+    42.99
+   ],
+   [
+    20261123,
+    36.9,
+    42.99
+   ],
+   [
+    20261124,
+    36.9,
+    42.99
+   ],
+   [
+    20261125,
+    36.9,
+    42.99
+   ],
+   [
+    20261126,
+    36.9,
+    42.99
+   ],
+   [
+    20261127,
+    36.9,
+    36.9
+   ],
+   [
+    20261128,
+    36.9,
+    36.9
+   ],
+   [
+    20261129,
+    36.9,
+    42.99
+   ],
+   [
+    20261130,
+    36.9,
+    36.9
+   ],
+   [
+    20261210,
+    36.9,
+    36.9
+   ]
+  ],
+  "B0HJ1P4LD8": [
+   [
+    20261210,
+    27.48,
+    27.48
+   ]
+  ],
+  "B0083F2XCW": [
+   [
+    20261119,
+    8.99,
+    8.99
+   ],
+   [
+    20261120,
+    8.99,
+    8.99
+   ],
+   [
+    20261121,
+    8.99,
+    8.99
+   ],
+   [
+    20261122,
+    8.99,
+    8.99
+   ],
+   [
+    20261123,
+    8.99,
+    8.99
+   ],
+   [
+    20261124,
+    8.99,
+    8.99
+   ],
+   [
+    20261125,
+    8.99,
+    8.99
+   ],
+   [
+    20261210,
+    10.29,
+    10.29
+   ]
+  ],
+  "B0FNW5MFVG": [
+   [
+    20261210,
+    149.99,
+    149.99
+   ]
+  ],
+  "B0BKT9Y94V": [
+   [
+    20261210,
+    9.99,
+    9.99
+   ]
+  ],
+  "B0F9PJG7SH": [
+   [
+    20261210,
+    121.85,
+    121.85
+   ]
+  ],
+  "B01N4FXY9I": [
+   [
+    20261111,
+    92.7,
+    92.7
+   ],
+   [
+    20261112,
+    92.7,
+    92.7
+   ],
+   [
+    20261124,
+    92.7,
+    92.7
+   ],
+   [
+    20261125,
+    92.7,
+    92.7
+   ],
+   [
+    20261126,
+    92.7,
+    92.7
+   ],
+   [
+    20261127,
+    92.7,
+    92.7
+   ],
+   [
+    20261129,
+    92.7,
+    92.7
+   ],
+   [
+    20261130,
+    92.7,
+    92.7
+   ],
+   [
+    20261201,
+    92.7,
+    92.7
+   ],
+   [
+    20261210,
+    92.7,
+    92.7
+   ]
+  ],
+  "B0068NPD1Y": [
+   [
+    20261111,
+    114.69,
+    114.69
+   ],
+   [
+    20261112,
+    114.69,
+    114.69
+   ],
+   [
+    20261113,
+    114.69,
+    114.69
+   ],
+   [
+    20261114,
+    114.69,
+    114.69
+   ],
+   [
+    20261115,
+    114.69,
+    114.69
+   ],
+   [
+    20261116,
+    106.79,
+    114.69
+   ],
+   [
+    20261117,
+    111.59,
+    111.59
+   ],
+   [
+    20261118,
+    111.59,
+    111.59
+   ],
+   [
+    20261119,
+    111.59,
+    111.7
+   ],
+   [
+    20261120,
+    111.7,
+    111.7
+   ],
+   [
+    20261121,
+    111.7,
+    111.7
+   ],
+   [
+    20261122,
+    111.7,
+    111.7
+   ],
+   [
+    20261123,
+    111.7,
+    111.7
+   ],
+   [
+    20261124,
+    111.7,
+    111.7
+   ],
+   [
+    20261125,
+    111.91,
+    111.91
+   ],
+   [
+    20261126,
+    111.91,
+    111.91
+   ],
+   [
+    20261127,
+    111.91,
+    111.91
+   ],
+   [
+    20261128,
+    111.91,
+    111.91
+   ],
+   [
+    20261129,
+    111.91,
+    111.91
+   ],
+   [
+    20261130,
+    111.91,
+    111.91
+   ],
+   [
+    20261201,
+    111.91,
+    111.91
+   ],
+   [
+    20261210,
+    111.91,
+    111.91
+   ]
+  ],
+  "B0H9LMXD4M": [
+   [
+    20261112,
+    56.99,
+    56.99
+   ],
+   [
+    20261113,
+    56.99,
+    56.99
+   ],
+   [
+    20261114,
+    56.99,
+    56.99
+   ],
+   [
+    20261115,
+    56.99,
+    56.99
+   ],
+   [
+    20261116,
+    56.99,
+    56.99
+   ],
+   [
+    20261117,
+    56.99,
+    56.99
+   ],
+   [
+    20261118,
+    56.99,
+    56.99
+   ],
+   [
+    20261119,
+    47.48,
+    47.48
+   ],
+   [
+    20261120,
+    47.48,
+    47.48
+   ],
+   [
+    20261121,
+    47.48,
+    47.48
+   ],
+   [
+    20261122,
+    47.48,
+    47.48
+   ],
+   [
+    20261123,
+    47.48,
+    47.48
+   ],
+   [
+    20261124,
+    47.48,
+    47.48
+   ],
+   [
+    20261125,
+    47.48,
+    47.48
+   ],
+   [
+    20261126,
+    47.48,
+    47.48
+   ],
+   [
+    20261127,
+    47.48,
+    47.48
+   ],
+   [
+    20261128,
+    47.48,
+    47.48
+   ],
+   [
+    20261129,
+    47.48,
+    47.48
+   ],
+   [
+    20261130,
+    47.48,
+    47.48
+   ],
+   [
+    20261201,
+    56.99,
+    56.99
+   ],
+   [
+    20261210,
+    56.99,
+    56.99
+   ]
+  ],
+  "B0D92CZC7Z": [
+   [
+    20261116,
+    79.99,
+    79.99
+   ],
+   [
+    20261117,
+    79.99,
+    79.99
+   ],
+   [
+    20261118,
+    79.99,
+    79.99
+   ],
+   [
+    20261119,
+    79.99,
+    79.99
+   ],
+   [
+    20261120,
+    79.99,
+    79.99
+   ],
+   [
+    20261121,
+    79.99,
+    79.99
+   ],
+   [
+    20261122,
+    79.99,
+    79.99
+   ],
+   [
+    20261123,
+    79.99,
+    79.99
+   ],
+   [
+    20261124,
+    79.99,
+    79.99
+   ],
+   [
+    20261125,
+    79.99,
+    79.99
+   ],
+   [
+    20261126,
+    77.9,
+    79.99
+   ],
+   [
+    20261127,
+    74.0,
+    77.9
+   ],
+   [
+    20261128,
+    74.0,
+    74.0
+   ],
+   [
+    20261129,
+    74.0,
+    74.0
+   ],
+   [
+    20261130,
+    74.0,
+    74.0
+   ],
+   [
+    20261201,
+    77.9,
+    77.9
+   ],
+   [
+    20261210,
+    75.56,
+    75.56
+   ]
+  ],
+  "B0GXCGJJTK": [
+   [
+    20261129,
+    284.05,
+    284.05
+   ],
+   [
+    20261201,
+    299.0,
+    299.0
+   ],
+   [
+    20261210,
+    284.05,
+    284.05
+   ]
+  ],
+  "B09HTR3PJD": [
+   [
+    20261112,
+    89.9,
+    89.9
+   ],
+   [
+    20261113,
+    89.9,
+    89.9
+   ],
+   [
+    20261114,
+    89.9,
+    89.9
+   ],
+   [
+    20261115,
+    89.9,
+    89.9
+   ],
+   [
+    20261116,
+    89.9,
+    89.9
+   ],
+   [
+    20261117,
+    89.9,
+    89.9
+   ],
+   [
+    20261118,
+    89.9,
+    89.9
+   ],
+   [
+    20261119,
+    89.9,
+    89.9
+   ],
+   [
+    20261120,
+    89.9,
+    89.9
+   ],
+   [
+    20261121,
+    89.9,
+    89.9
+   ],
+   [
+    20261122,
+    89.9,
+    89.9
+   ],
+   [
+    20261201,
+    89.9,
+    89.9
+   ],
+   [
+    20261210,
+    85.39,
+    85.39
+   ]
+  ],
+  "B0C3KWT5V6": [
+   [
+    20261111,
+    31.99,
+    31.99
+   ],
+   [
+    20261112,
+    31.99,
+    31.99
+   ],
+   [
+    20261117,
+    29.99,
+    29.99
+   ],
+   [
+    20261118,
+    29.99,
+    29.99
+   ],
+   [
+    20261119,
+    29.99,
+    29.99
+   ],
+   [
+    20261120,
+    29.99,
+    29.99
+   ],
+   [
+    20261121,
+    29.99,
+    29.99
+   ],
+   [
+    20261122,
+    29.99,
+    29.99
+   ],
+   [
+    20261123,
+    29.99,
+    29.99
+   ],
+   [
+    20261124,
+    29.99,
+    29.99
+   ],
+   [
+    20261125,
+    29.99,
+    29.99
+   ],
+   [
+    20261126,
+    29.99,
+    29.99
+   ],
+   [
+    20261127,
+    29.99,
+    29.99
+   ],
+   [
+    20261128,
+    29.99,
+    29.99
+   ],
+   [
+    20261129,
+    29.99,
+    29.99
+   ],
+   [
+    20261130,
+    29.99,
+    29.99
+   ],
+   [
+    20261210,
+    32.99,
+    32.99
+   ]
+  ],
+  "B0D7TZHWVH": [
+   [
+    20261111,
+    550.0,
+    550.0
+   ],
+   [
+    20261112,
+    550.0,
+    550.0
+   ],
+   [
+    20261130,
+    534.98,
+    534.98
+   ],
+   [
+    20261210,
+    568.28,
+    568.28
+   ]
+  ],
+  "B0FDH2DSJD": [
+   [
+    20261125,
+    10.79,
+    10.79
+   ],
+   [
+    20261126,
+    10.79,
+    10.79
+   ],
+   [
+    20261127,
+    10.79,
+    10.79
+   ],
+   [
+    20261128,
+    10.79,
+    10.79
+   ],
+   [
+    20261129,
+    10.79,
+    10.79
+   ],
+   [
+    20261130,
+    10.79,
+    11.56
+   ],
+   [
+    20261210,
+    12.59,
+    12.59
+   ]
+  ],
+  "B0H98XWXLH": [
+   [
+    20261111,
+    99.99,
+    99.99
+   ],
+   [
+    20261112,
+    99.99,
+    99.99
+   ],
+   [
+    20261113,
+    99.99,
+    99.99
+   ],
+   [
+    20261114,
+    99.99,
+    99.99
+   ],
+   [
+    20261115,
+    99.99,
+    99.99
+   ],
+   [
+    20261210,
+    94.05,
+    94.05
+   ]
+  ],
+  "B0HM7MZ27R": [
+   [
+    20261210,
+    119.98,
+    119.98
+   ]
+  ],
   "B09G9LHBWF": [
    [
     20261111,
@@ -137816,53 +138359,6 @@
     20261201,
     26.99,
     26.99
-   ]
-  ],
-  "B01N4FXY9I": [
-   [
-    20261111,
-    92.7,
-    92.7
-   ],
-   [
-    20261112,
-    92.7,
-    92.7
-   ],
-   [
-    20261124,
-    92.7,
-    92.7
-   ],
-   [
-    20261125,
-    92.7,
-    92.7
-   ],
-   [
-    20261126,
-    92.7,
-    92.7
-   ],
-   [
-    20261127,
-    92.7,
-    92.7
-   ],
-   [
-    20261129,
-    92.7,
-    92.7
-   ],
-   [
-    20261130,
-    92.7,
-    92.7
-   ],
-   [
-    20261201,
-    92.7,
-    92.7
    ]
   ],
   "B0BRQPH4TH": [
@@ -140165,113 +140661,6 @@
     20261201,
     4.26,
     4.26
-   ]
-  ],
-  "B0068NPD1Y": [
-   [
-    20261111,
-    114.69,
-    114.69
-   ],
-   [
-    20261112,
-    114.69,
-    114.69
-   ],
-   [
-    20261113,
-    114.69,
-    114.69
-   ],
-   [
-    20261114,
-    114.69,
-    114.69
-   ],
-   [
-    20261115,
-    114.69,
-    114.69
-   ],
-   [
-    20261116,
-    106.79,
-    114.69
-   ],
-   [
-    20261117,
-    111.59,
-    111.59
-   ],
-   [
-    20261118,
-    111.59,
-    111.59
-   ],
-   [
-    20261119,
-    111.59,
-    111.7
-   ],
-   [
-    20261120,
-    111.7,
-    111.7
-   ],
-   [
-    20261121,
-    111.7,
-    111.7
-   ],
-   [
-    20261122,
-    111.7,
-    111.7
-   ],
-   [
-    20261123,
-    111.7,
-    111.7
-   ],
-   [
-    20261124,
-    111.7,
-    111.7
-   ],
-   [
-    20261125,
-    111.91,
-    111.91
-   ],
-   [
-    20261126,
-    111.91,
-    111.91
-   ],
-   [
-    20261127,
-    111.91,
-    111.91
-   ],
-   [
-    20261128,
-    111.91,
-    111.91
-   ],
-   [
-    20261129,
-    111.91,
-    111.91
-   ],
-   [
-    20261130,
-    111.91,
-    111.91
-   ],
-   [
-    20261201,
-    111.91,
-    111.91
    ]
   ],
   "B003E0O0WM": [
@@ -150386,108 +150775,6 @@
     36.99
    ]
   ],
-  "B0H9LMXD4M": [
-   [
-    20261112,
-    56.99,
-    56.99
-   ],
-   [
-    20261113,
-    56.99,
-    56.99
-   ],
-   [
-    20261114,
-    56.99,
-    56.99
-   ],
-   [
-    20261115,
-    56.99,
-    56.99
-   ],
-   [
-    20261116,
-    56.99,
-    56.99
-   ],
-   [
-    20261117,
-    56.99,
-    56.99
-   ],
-   [
-    20261118,
-    56.99,
-    56.99
-   ],
-   [
-    20261119,
-    47.48,
-    47.48
-   ],
-   [
-    20261120,
-    47.48,
-    47.48
-   ],
-   [
-    20261121,
-    47.48,
-    47.48
-   ],
-   [
-    20261122,
-    47.48,
-    47.48
-   ],
-   [
-    20261123,
-    47.48,
-    47.48
-   ],
-   [
-    20261124,
-    47.48,
-    47.48
-   ],
-   [
-    20261125,
-    47.48,
-    47.48
-   ],
-   [
-    20261126,
-    47.48,
-    47.48
-   ],
-   [
-    20261127,
-    47.48,
-    47.48
-   ],
-   [
-    20261128,
-    47.48,
-    47.48
-   ],
-   [
-    20261129,
-    47.48,
-    47.48
-   ],
-   [
-    20261130,
-    47.48,
-    47.48
-   ],
-   [
-    20261201,
-    56.99,
-    56.99
-   ]
-  ],
   "B0CDBTDRTP": [
    [
     20261112,
@@ -150913,78 +151200,6 @@
     20261201,
     49.99,
     49.99
-   ]
-  ],
-  "B075T9ZY4W": [
-   [
-    20261112,
-    172.99,
-    172.99
-   ],
-   [
-    20261113,
-    172.99,
-    172.99
-   ],
-   [
-    20261114,
-    172.99,
-    172.99
-   ],
-   [
-    20261115,
-    172.99,
-    172.99
-   ],
-   [
-    20261116,
-    172.99,
-    172.99
-   ],
-   [
-    20261117,
-    172.99,
-    172.99
-   ],
-   [
-    20261118,
-    172.99,
-    172.99
-   ],
-   [
-    20261119,
-    172.99,
-    172.99
-   ],
-   [
-    20261122,
-    172.99,
-    172.99
-   ],
-   [
-    20261123,
-    172.99,
-    172.99
-   ],
-   [
-    20261125,
-    170.99,
-    170.99
-   ],
-   [
-    20261129,
-    170.99,
-    170.99
-   ],
-   [
-    20261130,
-    170.99,
-    170.99
-   ],
-   [
-    20261201,
-    170.99,
-    183.3
    ]
   ],
   "B09F9ZC4VD": [
@@ -163026,88 +163241,6 @@
     349.0
    ]
   ],
-  "B0D92CZC7Z": [
-   [
-    20261116,
-    79.99,
-    79.99
-   ],
-   [
-    20261117,
-    79.99,
-    79.99
-   ],
-   [
-    20261118,
-    79.99,
-    79.99
-   ],
-   [
-    20261119,
-    79.99,
-    79.99
-   ],
-   [
-    20261120,
-    79.99,
-    79.99
-   ],
-   [
-    20261121,
-    79.99,
-    79.99
-   ],
-   [
-    20261122,
-    79.99,
-    79.99
-   ],
-   [
-    20261123,
-    79.99,
-    79.99
-   ],
-   [
-    20261124,
-    79.99,
-    79.99
-   ],
-   [
-    20261125,
-    79.99,
-    79.99
-   ],
-   [
-    20261126,
-    77.9,
-    79.99
-   ],
-   [
-    20261127,
-    74.0,
-    77.9
-   ],
-   [
-    20261128,
-    74.0,
-    74.0
-   ],
-   [
-    20261129,
-    74.0,
-    74.0
-   ],
-   [
-    20261130,
-    74.0,
-    74.0
-   ],
-   [
-    20261201,
-    77.9,
-    77.9
-   ]
-  ],
   "B08LNJVDRB": [
    [
     20261116,
@@ -163438,18 +163571,6 @@
     20261201,
     117.0,
     117.0
-   ]
-  ],
-  "B0GXCGJJTK": [
-   [
-    20261129,
-    284.05,
-    284.05
-   ],
-   [
-    20261201,
-    299.0,
-    299.0
    ]
   ],
   "B0FR4T434J": [
@@ -170426,68 +170547,6 @@
     94.67
    ]
   ],
-  "B09HTR3PJD": [
-   [
-    20261112,
-    89.9,
-    89.9
-   ],
-   [
-    20261113,
-    89.9,
-    89.9
-   ],
-   [
-    20261114,
-    89.9,
-    89.9
-   ],
-   [
-    20261115,
-    89.9,
-    89.9
-   ],
-   [
-    20261116,
-    89.9,
-    89.9
-   ],
-   [
-    20261117,
-    89.9,
-    89.9
-   ],
-   [
-    20261118,
-    89.9,
-    89.9
-   ],
-   [
-    20261119,
-    89.9,
-    89.9
-   ],
-   [
-    20261120,
-    89.9,
-    89.9
-   ],
-   [
-    20261121,
-    89.9,
-    89.9
-   ],
-   [
-    20261122,
-    89.9,
-    89.9
-   ],
-   [
-    20261201,
-    89.9,
-    89.9
-   ]
-  ],
   "B0CZXXVKS7": [
    [
     20261112,
@@ -171023,88 +171082,6 @@
     20261201,
     104.99,
     104.99
-   ]
-  ],
-  "B0C3KWT5V6": [
-   [
-    20261111,
-    31.99,
-    31.99
-   ],
-   [
-    20261112,
-    31.99,
-    31.99
-   ],
-   [
-    20261117,
-    29.99,
-    29.99
-   ],
-   [
-    20261118,
-    29.99,
-    29.99
-   ],
-   [
-    20261119,
-    29.99,
-    29.99
-   ],
-   [
-    20261120,
-    29.99,
-    29.99
-   ],
-   [
-    20261121,
-    29.99,
-    29.99
-   ],
-   [
-    20261122,
-    29.99,
-    29.99
-   ],
-   [
-    20261123,
-    29.99,
-    29.99
-   ],
-   [
-    20261124,
-    29.99,
-    29.99
-   ],
-   [
-    20261125,
-    29.99,
-    29.99
-   ],
-   [
-    20261126,
-    29.99,
-    29.99
-   ],
-   [
-    20261127,
-    29.99,
-    29.99
-   ],
-   [
-    20261128,
-    29.99,
-    29.99
-   ],
-   [
-    20261129,
-    29.99,
-    29.99
-   ],
-   [
-    20261130,
-    29.99,
-    29.99
    ]
   ],
   "B0H79Q2ZKJ": [
@@ -176891,23 +176868,6 @@
     740.94
    ]
   ],
-  "B0D7TZHWVH": [
-   [
-    20261111,
-    550.0,
-    550.0
-   ],
-   [
-    20261112,
-    550.0,
-    550.0
-   ],
-   [
-    20261130,
-    534.98,
-    534.98
-   ]
-  ],
   "B0F5HWZ6G8": [
    [
     20261111,
@@ -177164,68 +177124,6 @@
     20261130,
     83.0,
     83.0
-   ]
-  ],
-  "B08WPH3RL6": [
-   [
-    20261111,
-    349.0,
-    349.0
-   ],
-   [
-    20261112,
-    349.0,
-    349.0
-   ],
-   [
-    20261113,
-    349.0,
-    349.0
-   ],
-   [
-    20261114,
-    349.0,
-    349.0
-   ],
-   [
-    20261115,
-    349.0,
-    964.96
-   ],
-   [
-    20261122,
-    349.0,
-    349.0
-   ],
-   [
-    20261123,
-    349.0,
-    889.74
-   ],
-   [
-    20261125,
-    889.74,
-    889.74
-   ],
-   [
-    20261127,
-    399.0,
-    399.0
-   ],
-   [
-    20261128,
-    399.0,
-    399.0
-   ],
-   [
-    20261129,
-    399.0,
-    399.0
-   ],
-   [
-    20261130,
-    399.0,
-    399.0
    ]
   ],
   "B06X3Z9MF3": [
@@ -183068,103 +182966,6 @@
     20261130,
     254.59,
     254.59
-   ]
-  ],
-  "B075JMFTB8": [
-   [
-    20261112,
-    36.9,
-    36.9
-   ],
-   [
-    20261113,
-    36.9,
-    36.9
-   ],
-   [
-    20261114,
-    36.9,
-    36.9
-   ],
-   [
-    20261115,
-    36.9,
-    42.99
-   ],
-   [
-    20261116,
-    36.9,
-    36.9
-   ],
-   [
-    20261117,
-    36.9,
-    36.9
-   ],
-   [
-    20261118,
-    36.9,
-    36.9
-   ],
-   [
-    20261119,
-    36.9,
-    36.9
-   ],
-   [
-    20261120,
-    36.9,
-    36.9
-   ],
-   [
-    20261121,
-    36.9,
-    42.99
-   ],
-   [
-    20261122,
-    36.9,
-    42.99
-   ],
-   [
-    20261123,
-    36.9,
-    42.99
-   ],
-   [
-    20261124,
-    36.9,
-    42.99
-   ],
-   [
-    20261125,
-    36.9,
-    42.99
-   ],
-   [
-    20261126,
-    36.9,
-    42.99
-   ],
-   [
-    20261127,
-    36.9,
-    36.9
-   ],
-   [
-    20261128,
-    36.9,
-    36.9
-   ],
-   [
-    20261129,
-    36.9,
-    42.99
-   ],
-   [
-    20261130,
-    36.9,
-    36.9
    ]
   ],
   "B082P3J4RY": [
@@ -211525,38 +211326,6 @@
     20261130,
     133.5,
     133.5
-   ]
-  ],
-  "B0FDH2DSJD": [
-   [
-    20261125,
-    10.79,
-    10.79
-   ],
-   [
-    20261126,
-    10.79,
-    10.79
-   ],
-   [
-    20261127,
-    10.79,
-    10.79
-   ],
-   [
-    20261128,
-    10.79,
-    10.79
-   ],
-   [
-    20261129,
-    10.79,
-    10.79
-   ],
-   [
-    20261130,
-    10.79,
-    11.56
    ]
   ],
   "B0C828XPFM": [
@@ -242494,43 +242263,6 @@
     222.99
    ]
   ],
-  "B0083F2XCW": [
-   [
-    20261119,
-    8.99,
-    8.99
-   ],
-   [
-    20261120,
-    8.99,
-    8.99
-   ],
-   [
-    20261121,
-    8.99,
-    8.99
-   ],
-   [
-    20261122,
-    8.99,
-    8.99
-   ],
-   [
-    20261123,
-    8.99,
-    8.99
-   ],
-   [
-    20261124,
-    8.99,
-    8.99
-   ],
-   [
-    20261125,
-    8.99,
-    8.99
-   ]
-  ],
   "B0BKQP7DSS": [
    [
     20261119,
@@ -255518,6 +255250,11 @@
    ],
    [
     20261120,
+    166.8,
+    166.8
+   ],
+   [
+    20261210,
     166.8,
     166.8
    ]
@@ -274259,33 +273996,6 @@
     20261115,
     89.99,
     89.99
-   ]
-  ],
-  "B0H98XWXLH": [
-   [
-    20261111,
-    99.99,
-    99.99
-   ],
-   [
-    20261112,
-    99.99,
-    99.99
-   ],
-   [
-    20261113,
-    99.99,
-    99.99
-   ],
-   [
-    20261114,
-    99.99,
-    99.99
-   ],
-   [
-    20261115,
-    99.99,
-    99.99
    ]
   ],
   "B0FDKTQ17D": [
@@ -298337,45 +298047,10 @@
     25.9,
     25.9
    ]
-  ],
-  "B0CY9CD3HP": [
-   [
-    20261112,
-    65.99,
-    65.99
-   ]
-  ],
-  "B095YSJ5Z2": [
-   [
-    20261112,
-    215.04,
-    215.04
-   ]
-  ],
-  "B09XF4134B": [
-   [
-    20261112,
-    23.85,
-    23.85
-   ]
-  ],
-  "B0BVRFKLL9": [
-   [
-    20261112,
-    59.31,
-    59.31
-   ]
-  ],
-  "B0DS9V664P": [
-   [
-    20261112,
-    37.05,
-    37.05
-   ]
   ]
  },
  "api_error": "HTTP 429 en searchItems: {\"message\":\"Request rate limit exceeded. Learn more: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates\",\"type\":\"ThrottleException\"}",
- "amazon_search_lap": 836,
+ "amazon_search_lap": 838,
  "silence_alert_t": 1796905182,
  "whatsapp": {
   "requests": {
