@@ -18204,7 +18204,7 @@
    "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0FWKM8PQK-e53a56bead.jpg",
    "label": "Electrodomésticos",
    "brand": "Bosch",
-   "checked": 1796902225
+   "checked": 1796903022
   },
   {
    "asin": "B0DY8FLT66",
@@ -18943,7 +18943,7 @@
    "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0F5QF2JQQ-bcedd13fa6.jpg",
    "label": "Informática",
    "brand": "SteelSeries",
-   "checked": 1796902225
+   "checked": 1796905542
   },
   {
    "asin": "B09QT2C1BL",
@@ -19622,7 +19622,7 @@
    "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0G48NSKDK-f514079900.jpg",
    "label": "Móviles y tablets",
    "brand": "HUAWEI",
-   "checked": 1796902225
+   "checked": 1796905542
   },
   {
    "asin": "B0H4GPPKLD",
@@ -20021,11 +20021,6 @@
    "why": "modo listado: solo categorías top",
    "price": 13.79
   },
-  "72j8nYk": {
-   "t": 1794313517,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 499.0
-  },
   "7xgXzDP": {
    "t": 1794328855,
    "why": "precio fuera de rango (6.99 €)",
@@ -20235,16 +20230,6 @@
    "t": 1794335769,
    "why": "modo listado: solo categorías top",
    "price": 241.99
-  },
-  "7gKaBx7": {
-   "t": 1794313517,
-   "why": "modo listado: solo categorías top",
-   "price": 79.95
-  },
-  "RNme967": {
-   "t": 1794313517,
-   "why": "modo listado: solo categorías top",
-   "price": 90.0
   },
   "RJK9wp1": {
    "t": 1794331183,
@@ -21686,11 +21671,6 @@
    "why": "modo listado: solo categorías top",
    "price": 24.23
   },
-  "7yWawY1": {
-   "t": 1794313517,
-   "why": "modo listado: solo categorías top",
-   "price": 116.99
-  },
   "aRNvxbR": {
    "t": 1794313877,
    "why": "modo listado: solo categorías top",
@@ -22800,16 +22780,6 @@
    "t": 1794335409,
    "why": "sin historial",
    "price": 21.3
-  },
-  "72jQZEz": {
-   "t": 1794313517,
-   "why": "modo listado: solo categorías top",
-   "price": 38.99
-  },
-  "7gm3dpD": {
-   "t": 1794313517,
-   "why": "precio fuera de rango (5.99 €)",
-   "price": 5.99
   },
   "7AbXZoJ": {
    "t": 1794313637,
@@ -27937,7 +27907,7 @@
    "price": 19.99
   },
   "amz-B09QH7SV2C": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "precio fuera de rango (9.01 €)",
    "price": 9.01
   },
@@ -28887,7 +28857,7 @@
    "price": 69.99
   },
   "amz-B0F548MH9L": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "marca poco conocida (MERCUSYS): su precio anterior no es fiable",
    "price": 28.49
   },
@@ -29382,7 +29352,7 @@
    "price": 21.99
   },
   "amz-B0GYSJ2QKY": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "marca poco conocida (Celestu): su precio anterior no es fiable",
    "price": 49.5
   },
@@ -30757,7 +30727,7 @@
    "price": 123.99
   },
   "amz-B09NY1XDY1": {
-   "t": 1796883125,
+   "t": 1796905062,
    "why": "marca poco conocida (Greenworks): su precio anterior no es fiable",
    "price": 129.99
   },
@@ -31502,7 +31472,7 @@
    "price": 27.99
   },
   "amz-B0F8NSX4HV": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Gofunly): su precio anterior no es fiable",
    "price": 23.12
   },
@@ -31827,7 +31797,7 @@
    "price": 64.99
   },
   "amz-B084QZ68MF": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -16% frente a su precio mediano de los 90 días (119,00 €)",
    "price": 99.99
   },
@@ -31892,7 +31862,7 @@
    "price": 139.99
   },
   "amz-B0DXLFJY9T": {
-   "t": 1796883005,
+   "t": 1796904942,
    "why": "marca poco conocida (Bandai Namco): su precio anterior no es fiable",
    "price": 16.9
   },
@@ -31922,7 +31892,7 @@
    "price": 64.95
   },
   "amz-B07M8DBTG8": {
-   "t": 1796882525,
+   "t": 1796904462,
    "why": "precio fuera de rango (6.44 €)",
    "price": 6.44
   },
@@ -32352,7 +32322,7 @@
    "price": 455.0
   },
   "amz-B0DP1GJB7P": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 69.95
   },
@@ -32852,7 +32822,7 @@
    "price": 80.65
   },
   "amz-B0DPXJGGZ1": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Bebeconfort): su precio anterior no es fiable",
    "price": 111.97
   },
@@ -33067,7 +33037,7 @@
    "price": 27.59
   },
   "amz-B008EK6XEK": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "precio fuera de rango (11.79 €)",
    "price": 11.79
   },
@@ -33122,7 +33092,7 @@
    "price": 2.59
   },
   "amz-B0D21QZJPH": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "marca poco conocida (WOLFANG): su precio anterior no es fiable",
    "price": 32.49
   },
@@ -34722,7 +34692,7 @@
    "price": 121.04
   },
   "amz-B07VSY6C48": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 84.98
   },
@@ -34752,7 +34722,7 @@
    "price": 64.99
   },
   "amz-B0CPJQH3SX": {
-   "t": 1796883125,
+   "t": 1796905062,
    "why": "marca poco conocida (STANLEY): su precio anterior no es fiable",
    "price": 101.26
   },
@@ -35277,7 +35247,7 @@
    "price": 65.99
   },
   "amz-B0GVJLFXKH": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Asmodee): su precio anterior no es fiable",
    "price": 32.99
   },
@@ -35552,7 +35522,7 @@
    "price": 159.0
   },
   "amz-B0FJFT4J6G": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -30% frente a su PVP recomendado (389,00 €)",
    "price": 272.85
   },
@@ -35647,7 +35617,7 @@
    "price": 197.9
   },
   "amz-B0GT67337H": {
-   "t": 1796901385,
+   "t": 1796904822,
    "why": "solo -16% frente a su precio mediano de los 90 días (93,90 €)",
    "price": 79.0
   },
@@ -35822,7 +35792,7 @@
    "price": 19.99
   },
   "amz-B0BXQ68BFN": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "precio fuera de rango (14.43 €)",
    "price": 14.43
   },
@@ -36007,7 +35977,7 @@
    "price": 399.0
   },
   "amz-B09WH2BXSH": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "precio fuera de rango (8.99 €)",
    "price": 8.99
   },
@@ -36227,7 +36197,7 @@
    "price": 119.0
   },
   "amz-B07KTYD2PQ": {
-   "t": 1796882765,
+   "t": 1796904702,
    "why": "marca poco conocida (CIARRA): su precio anterior no es fiable",
    "price": 109.99
   },
@@ -36562,7 +36532,7 @@
    "price": 129.0
   },
   "amz-B0DXKM9NRJ": {
-   "t": 1796901985,
+   "t": 1796905422,
    "why": "solo -35% frente a su PVP recomendado (149,99 €)",
    "price": 97.5
   },
@@ -37107,7 +37077,7 @@
    "price": 40.92
   },
   "amz-B0CFYJSQ62": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 36.99
   },
@@ -37157,7 +37127,7 @@
    "price": 10.99
   },
   "amz-B09HH6XG4T": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (WOLFANG): su precio anterior no es fiable",
    "price": 62.69
   },
@@ -37242,7 +37212,7 @@
    "price": 249.99
   },
   "amz-B0G4CNSZ35": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 349.99
   },
@@ -37357,7 +37327,7 @@
    "price": 96.44
   },
   "amz-B0GGSBK9FM": {
-   "t": 1796901865,
+   "t": 1796905182,
    "why": "solo -27% frente a su PVP recomendado (189,99 €)",
    "price": 137.99
   },
@@ -37567,7 +37537,7 @@
    "price": 69.99
   },
   "amz-B0BYYX15GN": {
-   "t": 1796901385,
+   "t": 1796904822,
    "why": "solo -25% frente a su PVP recomendado (383,99 €)",
    "price": 289.0
   },
@@ -37617,7 +37587,7 @@
    "price": 99.99
   },
   "amz-B0CJ9HJS2C": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (CELIMS): su precio anterior no es fiable",
    "price": 48.99
   },
@@ -37637,7 +37607,7 @@
    "price": 16.99
   },
   "amz-B0GWN3VW7G": {
-   "t": 1796215898,
+   "t": 1796905542,
    "why": "solo -16% frente a su PVP recomendado (296,90 €)",
    "price": 249.0
   },
@@ -37672,7 +37642,7 @@
    "price": 15.99
   },
   "amz-B0CZPM5HSZ": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 109.0
   },
@@ -37712,12 +37682,12 @@
    "price": 17.99
   },
   "amz-B0BG5DWY74": {
-   "t": 1796901625,
+   "t": 1796904942,
    "why": "solo -20% frente a su precio mediano de los 90 días (49,99 €)",
    "price": 39.99
   },
   "amz-B0BG5HX693": {
-   "t": 1796901625,
+   "t": 1796904942,
    "why": "solo -7% frente a su precio mediano de los 90 días (29,99 €)",
    "price": 27.99
   },
@@ -37792,7 +37762,7 @@
    "price": 126.99
   },
   "amz-B0DV94V6SS": {
-   "t": 1796901745,
+   "t": 1796905182,
    "why": "solo -38% frente a su PVP recomendado (79,95 €)",
    "price": 49.95
   },
@@ -37802,12 +37772,12 @@
    "price": 27.07
   },
   "amz-B07ZRR8LJF": {
-   "t": 1796901745,
+   "t": 1796905062,
    "why": "solo -26% frente a su PVP recomendado (26,90 €)",
    "price": 19.9
   },
   "amz-B0814YP958": {
-   "t": 1796901745,
+   "t": 1796905062,
    "why": "solo -17% frente a su PVP recomendado (23,90 €)",
    "price": 19.9
   },
@@ -37847,7 +37817,7 @@
    "price": 11.43
   },
   "amz-B0CSDXYQ57": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "marca poco conocida (Drasanvi): su precio anterior no es fiable",
    "price": 22.75
   },
@@ -37887,7 +37857,7 @@
    "price": 14.1
   },
   "amz-B0GHM14SQ3": {
-   "t": 1796882525,
+   "t": 1796904462,
    "why": "marca poco conocida (SANMEIHO): su precio anterior no es fiable",
    "price": 27.64
   },
@@ -37907,7 +37877,7 @@
    "price": 63.99
   },
   "amz-B091B6PTRD": {
-   "t": 1796901985,
+   "t": 1796905422,
    "why": "solo -30% frente a su PVP recomendado (60,90 €)",
    "price": 42.9
   },
@@ -38022,12 +37992,12 @@
    "price": 9.85
   },
   "amz-B07DFM6761": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (M&M's): su precio anterior no es fiable",
    "price": 19.11
   },
   "amz-B0FZC6KBF6": {
-   "t": 1796814018,
+   "t": 1796905542,
    "why": "marca poco conocida (NARVI): su precio anterior no es fiable",
    "price": 63.16
   },
@@ -38067,7 +38037,7 @@
    "price": 57.84
   },
   "amz-B0CL6ZMTCG": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (ULTIMEA): su precio anterior no es fiable",
    "price": 66.49
   },
@@ -38142,7 +38112,7 @@
    "price": 40.9
   },
   "amz-B081HFWWSV": {
-   "t": 1796901505,
+   "t": 1796904822,
    "why": "solo -7% frente a su PVP recomendado (26,99 €)",
    "price": 24.99
   },
@@ -38152,7 +38122,7 @@
    "price": 49.99
   },
   "amz-B0BPZTP1LR": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "precio fuera de rango (14.9 €)",
    "price": 14.9
   },
@@ -38252,7 +38222,7 @@
    "price": 232.5
   },
   "amz-B0GGSNB27S": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -25% frente a su PVP recomendado (59,99 €)",
    "price": 44.99
   },
@@ -38267,7 +38237,7 @@
    "price": 99.99
   },
   "amz-B0FRGC3L45": {
-   "t": 1796882765,
+   "t": 1796904702,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 69.9
   },
@@ -38317,7 +38287,7 @@
    "price": 108.99
   },
   "amz-B007CFTD9K": {
-   "t": 1796898307,
+   "t": 1796905422,
    "why": "solo -5% frente a su PVP recomendado (23,00 €)",
    "price": 21.9
   },
@@ -38357,7 +38327,7 @@
    "price": 99.0
   },
   "amz-B0F9PD8SXK": {
-   "t": 1796902225,
+   "t": 1796904702,
    "why": "solo -5% frente a su precio mediano de los 90 días (159,99 €)",
    "price": 152.15
   },
@@ -38422,27 +38392,27 @@
    "price": 14.1
   },
   "amz-B0BXNTG99R": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Uliptz): su precio anterior no es fiable",
    "price": 23.13
   },
   "amz-B0F4KJT9LJ": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (RCB): su precio anterior no es fiable",
    "price": 139.99
   },
   "amz-B0DXQ2L9SN": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (RCB): su precio anterior no es fiable",
    "price": 119.99
   },
   "amz-B0F4KHJY7W": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (RCB): su precio anterior no es fiable",
    "price": 139.99
   },
   "amz-B0H99QMGHT": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (jiokfdn): su precio anterior no es fiable",
    "price": 36.09
   },
@@ -38462,7 +38432,7 @@
    "price": 20.99
   },
   "amz-B0CB8BSQ7R": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "precio fuera de rango (2.99 €)",
    "price": 2.99
   },
@@ -38497,7 +38467,7 @@
    "price": 399.0
   },
   "amz-B0CN1FPXGW": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 69.9
   },
@@ -38542,7 +38512,7 @@
    "price": 19.94
   },
   "amz-B0CVS7RNNF": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "precio fuera de rango (8.95 €)",
    "price": 8.95
   },
@@ -38557,7 +38527,7 @@
    "price": 40.84
   },
   "amz-B0F8NY642L": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Gofunly): su precio anterior no es fiable",
    "price": 23.12
   },
@@ -38587,17 +38557,17 @@
    "price": 19.97
   },
   "amz-B0H3NVV27Z": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (xuoisvo): su precio anterior no es fiable",
    "price": 45.12
   },
   "amz-B07K1JWRGR": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "precio fuera de rango (5.95 €)",
    "price": 5.95
   },
   "amz-B0FVS2H3FG": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (GarageRock): su precio anterior no es fiable",
    "price": 51.29
   },
@@ -38657,7 +38627,7 @@
    "price": 22.99
   },
   "amz-B0GX5MMJ4T": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (14.99 €)",
    "price": 14.99
   },
@@ -38672,7 +38642,7 @@
    "price": 29.99
   },
   "amz-B0G4NB3PGB": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (SELECTA PLAY): su precio anterior no es fiable",
    "price": 24.9
   },
@@ -38687,12 +38657,12 @@
    "price": 15.99
   },
   "amz-B0HSXWYNSS": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Hupoaf): su precio anterior no es fiable",
    "price": 26.99
   },
   "amz-B08H97WTBL": {
-   "t": 1796901505,
+   "t": 1796904942,
    "why": "solo -22% frente a su PVP recomendado (29,99 €)",
    "price": 23.49
   },
@@ -38702,7 +38672,7 @@
    "price": 598.99
   },
   "amz-B0H75STNSC": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (8.99 €)",
    "price": 8.99
   },
@@ -38737,7 +38707,7 @@
    "price": 39.9
   },
   "amz-B0HPVQ8SZY": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (14.72 €)",
    "price": 14.72
   },
@@ -38787,7 +38757,7 @@
    "price": 249.99
   },
   "amz-B0DLHD5663": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "marca poco conocida (Bestherm): su precio anterior no es fiable",
    "price": 94.9
   },
@@ -38797,12 +38767,12 @@
    "price": 129.98
   },
   "amz-B0GTNM9ZTL": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (6.49 €)",
    "price": 6.49
   },
   "amz-B0BQ13YSVT": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -22% frente a su PVP recomendado (42,20 €)",
    "price": 32.9
   },
@@ -38812,7 +38782,7 @@
    "price": 229.0
   },
   "amz-B0CB8GWMPM": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "precio fuera de rango (2.99 €)",
    "price": 2.99
   },
@@ -38927,7 +38897,7 @@
    "price": 99.97
   },
   "amz-B0GYS25MTP": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "marca poco conocida (DEKIT GRUPO RIMOBEL): su precio anterior no es fiable",
    "price": 280.97
   },
@@ -38942,7 +38912,7 @@
    "price": 23.99
   },
   "amz-B0C77JRT7R": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "marca poco conocida (HEMSO): su precio anterior no es fiable",
    "price": 17.09
   },
@@ -38957,7 +38927,7 @@
    "price": 39.9
   },
   "amz-B0HBC3WXXN": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (11.39 €)",
    "price": 11.39
   },
@@ -39007,7 +38977,7 @@
    "price": 38.38
   },
   "amz-B0H99NRXM8": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (jiokfdn): su precio anterior no es fiable",
    "price": 39.99
   },
@@ -39037,7 +39007,7 @@
    "price": 17.99
   },
   "amz-B00IOEEOCE": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Diesel): su precio anterior no es fiable",
    "price": 22.52
   },
@@ -39087,7 +39057,7 @@
    "price": 9.9
   },
   "amz-B0GWCK7HQL": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "calidad: solo -29% (mínimo -35%)",
    "price": 199.99
   },
@@ -39117,12 +39087,12 @@
    "price": 140.9
   },
   "amz-B0GXDF9V5V": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (finade): su precio anterior no es fiable",
    "price": 54.14
   },
   "amz-B0HSQP4K5Y": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 23.99
   },
@@ -39167,7 +39137,7 @@
    "price": 389.0
   },
   "amz-B0H8MQ1F4G": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "marca poco conocida (Vividora): su precio anterior no es fiable",
    "price": 90.99
   },
@@ -39272,7 +39242,7 @@
    "price": 19.9
   },
   "amz-B0G3X75YWJ": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Barbie): su precio anterior no es fiable",
    "price": 16.62
   },
@@ -39322,7 +39292,7 @@
    "price": 9.99
   },
   "amz-B0FGCTNQKM": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Gofunly): su precio anterior no es fiable",
    "price": 23.45
   },
@@ -39337,7 +39307,7 @@
    "price": 25.71
   },
   "amz-B07H9B7D8F": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Jennifer Lopez): su precio anterior no es fiable",
    "price": 19.55
   },
@@ -39347,7 +39317,7 @@
    "price": 129.0
   },
   "amz-B08B3YG2Y9": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "marca poco conocida (Matnature): su precio anterior no es fiable",
    "price": 132.98
   },
@@ -39362,7 +39332,7 @@
    "price": 158.35
   },
   "amz-B0D45LWWP3": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -17% frente a su PVP recomendado (489,00 €)",
    "price": 405.0
   },
@@ -39382,7 +39352,7 @@
    "price": 211.0
   },
   "amz-B0GL8DM2SM": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (INSMEER): su precio anterior no es fiable",
    "price": 31.99
   },
@@ -39457,7 +39427,7 @@
    "price": 89.76
   },
   "amz-B016Q26QDA": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "marca poco conocida (Toblerone): su precio anterior no es fiable",
    "price": 23.3
   },
@@ -39472,7 +39442,7 @@
    "price": 398.0
   },
   "amz-B0HT3LSX7Q": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (Matast): su precio anterior no es fiable",
    "price": 26.99
   },
@@ -39482,7 +39452,7 @@
    "price": 56.99
   },
   "amz-B0H39RN493": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (Oiadek): su precio anterior no es fiable",
    "price": 72.19
   },
@@ -39492,17 +39462,17 @@
    "price": 9.99
   },
   "amz-B0B74QBPBW": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (Eightree): su precio anterior no es fiable",
    "price": 28.49
   },
   "amz-B0GTNZ7ZQT": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (RCB): su precio anterior no es fiable",
    "price": 275.49
   },
   "amz-B0GTNKJZZC": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (RCB): su precio anterior no es fiable",
    "price": 275.49
   },
@@ -39517,7 +39487,7 @@
    "price": 77.2
   },
   "amz-B0F4PKRJF6": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "marca poco conocida (GAMEMAX): su precio anterior no es fiable",
    "price": 79.99
   },
@@ -39552,7 +39522,7 @@
    "price": 32.9
   },
   "amz-B0G7TMHWV6": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -20% frente a su precio mediano de los 90 días (249,99 €)",
    "price": 199.99
   },
@@ -39582,7 +39552,7 @@
    "price": 94.99
   },
   "amz-B0FLJ8CJVS": {
-   "t": 1796883005,
+   "t": 1796904942,
    "why": "marca poco conocida (QRD): su precio anterior no es fiable",
    "price": 39.99
   },
@@ -39592,7 +39562,7 @@
    "price": 99.99
   },
   "amz-B07X667XHS": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "precio fuera de rango (11.88 €)",
    "price": 11.88
   },
@@ -39612,7 +39582,7 @@
    "price": 69.0
   },
   "amz-B0GPY1S3G9": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "marca poco conocida (DEKIT GRUPO RIMOBEL): su precio anterior no es fiable",
    "price": 215.97
   },
@@ -39622,12 +39592,12 @@
    "price": 140.0
   },
   "amz-B0CM68CYZ3": {
-   "t": 1796902105,
+   "t": 1796905542,
    "why": "solo -11% frente a su precio mediano de los 90 días (890,82 €)",
    "price": 794.2
   },
   "amz-B08LR3G17D": {
-   "t": 1796901625,
+   "t": 1796904942,
    "why": "solo -42% frente a su PVP recomendado (59,99 €)",
    "price": 34.99
   },
@@ -39637,7 +39607,7 @@
    "price": 47.48
   },
   "amz-B0H98G786R": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (Faszin): su precio anterior no es fiable",
    "price": 69.99
   },
@@ -39652,7 +39622,7 @@
    "price": 42.99
   },
   "amz-B0FJMHHTBF": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -33% frente a su PVP recomendado (29,99 €)",
    "price": 19.99
   },
@@ -39662,7 +39632,7 @@
    "price": 155.28
   },
   "amz-B0HRTLPWGQ": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (IKT): su precio anterior no es fiable",
    "price": 15.19
   },
@@ -39712,7 +39682,7 @@
    "price": 59.9
   },
   "amz-B0H876SMVK": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (RayNeo): su precio anterior no es fiable",
    "price": 279.0
   },
@@ -39722,22 +39692,22 @@
    "price": 62.99
   },
   "amz-B0FP4FZ2CR": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "precio fuera de rango (7.92 €)",
    "price": 7.92
   },
   "amz-B0FP4HGNFJ": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "precio fuera de rango (7.1 €)",
    "price": 7.1
   },
   "amz-B08BXZY1D2": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (Imou): su precio anterior no es fiable",
    "price": 29.99
   },
   "amz-B0H86ZYVR8": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (RayNeo): su precio anterior no es fiable",
    "price": 415.65
   },
@@ -39752,7 +39722,7 @@
    "price": 63.51
   },
   "amz-B0GCFDYG7C": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (BLUETTI): su precio anterior no es fiable",
    "price": 499.0
   },
@@ -39772,47 +39742,47 @@
    "price": 206.99
   },
   "amz-B078Y2Q34Q": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "precio fuera de rango (8.88 €)",
    "price": 8.88
   },
   "amz-B078XXP3RH": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "precio fuera de rango (10.79 €)",
    "price": 10.79
   },
   "amz-B0DMDG9CC3": {
-   "t": 1796901745,
+   "t": 1796905062,
    "why": "solo -25% frente a su precio mediano de los 90 días (29,97 €)",
    "price": 22.49
   },
   "amz-B0FZ9T8RGL": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (SONGMICS): su precio anterior no es fiable",
    "price": 25.49
   },
   "amz-B0GQ913BN6": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (SONGMICS): su precio anterior no es fiable",
    "price": 29.74
   },
   "amz-B09TW31SND": {
-   "t": 1796901745,
+   "t": 1796905062,
    "why": "solo -40% frente a su PVP recomendado (34,99 €)",
    "price": 20.89
   },
   "amz-B0785MRPH6": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "calidad: solo -30% (mínimo -35%)",
    "price": 80.89
   },
   "amz-B0GSW2BQB8": {
-   "t": 1796901745,
+   "t": 1796905062,
    "why": "solo -39% frente a su PVP recomendado (69,99 €)",
    "price": 42.74
   },
   "amz-B0GL85TGF7": {
-   "t": 1796901745,
+   "t": 1796905182,
    "why": "solo -39% frente a su PVP recomendado (39,99 €)",
    "price": 24.42
   },
@@ -39837,22 +39807,22 @@
    "price": 127.49
   },
   "amz-B09GYGQ6BR": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (SONGMICS): su precio anterior no es fiable",
    "price": 49.99
   },
   "amz-B01LWP8AL2": {
-   "t": 1796901865,
+   "t": 1796905182,
    "why": "solo -25% frente a su precio mediano de los 90 días (32,47 €)",
    "price": 24.35
   },
   "amz-B0D2KHHKZ9": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Yaheetech): su precio anterior no es fiable",
    "price": 256.49
   },
   "amz-B09ZLVN5HS": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "precio fuera de rango (14.79 €)",
    "price": 14.79
   },
@@ -39872,7 +39842,7 @@
    "price": 9.01
   },
   "amz-B0C8NVBGV6": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "calidad: solo 7,40 € de ahorro (mínimo 10,00 €)",
    "price": 17.25
   },
@@ -39892,7 +39862,7 @@
    "price": 56.8
   },
   "amz-B0BQ1K3WVT": {
-   "t": 1796901985,
+   "t": 1796905302,
    "why": "solo -5% frente a su precio mediano de los 90 días (20,90 €)",
    "price": 19.9
   },
@@ -39902,7 +39872,7 @@
    "price": 69.99
   },
   "amz-B08TJ1Z1NP": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -43% frente a su PVP recomendado (57,99 €)",
    "price": 32.99
   },
@@ -39932,12 +39902,12 @@
    "price": 79.0
   },
   "amz-B08XZ7CVCJ": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -43% frente a su PVP recomendado (99,99 €)",
    "price": 56.99
   },
   "amz-B0CX24SVFY": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -31% frente a su PVP recomendado (74,99 €)",
    "price": 51.99
   },
@@ -39947,7 +39917,7 @@
    "price": 378.1
   },
   "amz-B0DFHHJBV5": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "marca poco conocida (Comfee): su precio anterior no es fiable",
    "price": 239.99
   },
@@ -39957,27 +39927,27 @@
    "price": 209.0
   },
   "amz-B0DBVQ42NX": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "marca poco conocida (Toshiba): su precio anterior no es fiable",
    "price": 66.49
   },
   "amz-B0G73682RZ": {
-   "t": 1796902225,
+   "t": 1796904702,
    "why": "solo -8% frente a su PVP recomendado (119,00 €)",
    "price": 108.99
   },
   "amz-B0DGXFNVLD": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "marca poco conocida (UGREEN): su precio anterior no es fiable",
    "price": 22.74
   },
   "amz-B0GH7HVQV4": {
-   "t": 1796883125,
+   "t": 1796905062,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 759.0
   },
   "amz-B0CPQ58P42": {
-   "t": 1796883125,
+   "t": 1796905062,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 163.9
   },
@@ -39987,7 +39957,7 @@
    "price": 42.74
   },
   "amz-B08NWVJNZS": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (VASAGLE): su precio anterior no es fiable",
    "price": 35.61
   },
@@ -40017,7 +39987,7 @@
    "price": 31.34
   },
   "amz-B0CKBY2NGV": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "calidad: solo -27% (mínimo -35%)",
    "price": 399.99
   },
@@ -40027,12 +39997,12 @@
    "price": 9.99
   },
   "amz-B00J3XI6Y2": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "marca poco conocida (PowerBar): su precio anterior no es fiable",
    "price": 37.99
   },
   "amz-B0FJRZCBHY": {
-   "t": 1796901985,
+   "t": 1796905422,
    "why": "solo -36% frente a su PVP recomendado (69,99 €)",
    "price": 44.99
   },
@@ -40057,7 +40027,7 @@
    "price": 42.99
   },
   "amz-B07R59FHVG": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "precio fuera de rango (5.99 €)",
    "price": 5.99
   },
@@ -40072,7 +40042,7 @@
    "price": 142.39
   },
   "amz-B0798NZYGP": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "precio fuera de rango (11.99 €)",
    "price": 11.99
   },
@@ -40097,7 +40067,7 @@
    "price": 76.99
   },
   "amz-B0FXGCDLM2": {
-   "t": 1796902225,
+   "t": 1796904702,
    "why": "solo -4% frente a su mínimo de los 30 días anteriores (789,00 €)",
    "price": 758.0
   },
@@ -40122,7 +40092,7 @@
    "price": 135.37
   },
   "amz-B0H8MR25FS": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "marca poco conocida (Vividora): su precio anterior no es fiable",
    "price": 89.99
   },
@@ -40132,7 +40102,7 @@
    "price": 549.0
   },
   "amz-B0HJQT8898": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (IKT): su precio anterior no es fiable",
    "price": 16.99
   },
@@ -40147,17 +40117,17 @@
    "price": 29.99
   },
   "amz-B0D9HDG4PL": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "precio fuera de rango (9.65 €)",
    "price": 9.65
   },
   "amz-B0C53DNY4X": {
-   "t": 1796883005,
+   "t": 1796904822,
    "why": "marca poco conocida (Lexar): su precio anterior no es fiable",
    "price": 49.99
   },
   "amz-B0H7JX2S2Z": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (Ubisoft): su precio anterior no es fiable",
    "price": 24.3
   },
@@ -40202,7 +40172,7 @@
    "price": 282.99
   },
   "amz-B0HD7VZQ2N": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "marca poco conocida (waterdrop MICRODRINK): su precio anterior no es fiable",
    "price": 26.24
   },
@@ -40227,7 +40197,7 @@
    "price": 53.99
   },
   "amz-B0F9B66J9B": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (Alienware): su precio anterior no es fiable",
    "price": 1249.0
   },
@@ -40237,12 +40207,12 @@
    "price": 8.91
   },
   "amz-B0HCC53V4R": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Sillbird): su precio anterior no es fiable",
    "price": 52.66
   },
   "amz-B0FM8DFG39": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Sillbird): su precio anterior no es fiable",
    "price": 58.55
   },
@@ -40257,7 +40227,7 @@
    "price": 129.99
   },
   "amz-B0HCNZPS6L": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (5.59 €)",
    "price": 5.59
   },
@@ -40272,7 +40242,7 @@
    "price": 72.19
   },
   "amz-B0GCZL91V7": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (ZIPRO): su precio anterior no es fiable",
    "price": 149.0
   },
@@ -40307,7 +40277,7 @@
    "price": 66.99
   },
   "amz-B0D4R2DVLR": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (DKNY): su precio anterior no es fiable",
    "price": 17.9
   },
@@ -40317,12 +40287,12 @@
    "price": 118.75
   },
   "amz-B0HJ5P7BFX": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (Popglory): su precio anterior no es fiable",
    "price": 29.99
   },
   "amz-B0CHYVN2D7": {
-   "t": 1796883245,
+   "t": 1796905182,
    "why": "marca poco conocida (Vimmk): su precio anterior no es fiable",
    "price": 26.49
   },
@@ -40342,12 +40312,12 @@
    "price": 171.0
   },
   "amz-B0H4ZCB2TY": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Sillbird): su precio anterior no es fiable",
    "price": 48.86
   },
   "amz-B0HF8SMV7T": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -26% frente a su precio mediano de los 90 días (107,38 €)",
    "price": 79.99
   },
@@ -40357,7 +40327,7 @@
    "price": 67.99
   },
   "amz-B0BFBHRWQM": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -20% frente a su precio mediano de los 90 días (99,99 €)",
    "price": 79.98
   },
@@ -40377,7 +40347,7 @@
    "price": 18.1
   },
   "amz-B004MKNBSW": {
-   "t": 1796901625,
+   "t": 1796904942,
    "why": "solo -28% frente a su PVP recomendado (219,00 €)",
    "price": 158.0
   },
@@ -40397,12 +40367,12 @@
    "price": 66.99
   },
   "amz-B08H56PYJ6": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 86.99
   },
   "amz-B0HBC5SPGY": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -33% frente a su PVP recomendado (599,00 €)",
    "price": 399.0
   },
@@ -40417,7 +40387,7 @@
    "price": 19.19
   },
   "amz-B0FWKM8PQK": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 75.99
   },
@@ -40427,12 +40397,12 @@
    "price": 353.0
   },
   "amz-B0C73HJ6LY": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "precio fuera de rango (7.76 €)",
    "price": 7.76
   },
   "amz-B0GTQ4JFVT": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (MAXYOYO): su precio anterior no es fiable",
    "price": 176.66
   },
@@ -40447,7 +40417,7 @@
    "price": 149.99
   },
   "amz-B07J264ZHY": {
-   "t": 1796901625,
+   "t": 1796905062,
    "why": "solo -28% frente a su precio mediano de los 90 días (26,22 €)",
    "price": 19.0
   },
@@ -40472,12 +40442,12 @@
    "price": 108.07
   },
   "amz-B0F6YV9GL1": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "precio fuera de rango (12.05 €)",
    "price": 12.05
   },
   "amz-B0GK1NPSXJ": {
-   "t": 1796856561,
+   "t": 1796904822,
    "why": "solo -28% frente a su PVP recomendado (919,00 €)",
    "price": 659.0
   },
@@ -40487,12 +40457,12 @@
    "price": 72.99
   },
   "amz-B0C68XMQGV": {
-   "t": 1796882405,
+   "t": 1796904222,
    "why": "marca poco conocida (Cybex): su precio anterior no es fiable",
    "price": 106.13
   },
   "amz-B0DHCPQSFS": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "precio fuera de rango (14.73 €)",
    "price": 14.73
   },
@@ -40507,12 +40477,12 @@
    "price": 273.99
   },
   "amz-B08BZHPQPG": {
-   "t": 1796882525,
+   "t": 1796904342,
    "why": "marca poco conocida (RENOVA): su precio anterior no es fiable",
    "price": 31.99
   },
   "amz-B0BJWZ6MGP": {
-   "t": 1796901865,
+   "t": 1796905302,
    "why": "solo -10% frente a su precio mediano de los 90 días (36,48 €)",
    "price": 32.99
   },
@@ -40522,7 +40492,7 @@
    "price": 8.19
   },
   "amz-B0DCFP3Z14": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -40% frente a su PVP recomendado (49,99 €)",
    "price": 29.99
   },
@@ -40532,7 +40502,7 @@
    "price": 7.99
   },
   "amz-B0H6Y277D3": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (13.49 €)",
    "price": 13.49
   },
@@ -40542,22 +40512,22 @@
    "price": 14.99
   },
   "amz-B0B359H6LF": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (5.05 €)",
    "price": 5.05
   },
   "amz-B0FFBPZCLM": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (5.91 €)",
    "price": 5.91
   },
   "amz-B09KR3BQFC": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (GUESS): su precio anterior no es fiable",
    "price": 18.4
   },
   "amz-B0FHJ461S6": {
-   "t": 1796882765,
+   "t": 1796904582,
    "why": "marca poco conocida (IsEasy): su precio anterior no es fiable",
    "price": 102.88
   },
@@ -40567,12 +40537,12 @@
    "price": 152.1
   },
   "amz-B0096W1P5W": {
-   "t": 1796901625,
+   "t": 1796904942,
    "why": "solo -5% frente a su precio mediano de los 90 días (297,32 €)",
    "price": 282.0
   },
   "amz-B0DB4H2L74": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (HUGO BOSS): su precio anterior no es fiable",
    "price": 40.7
   },
@@ -40582,12 +40552,12 @@
    "price": 34.03
   },
   "amz-B07ZFDC9D8": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (GUESS): su precio anterior no es fiable",
    "price": 20.19
   },
   "amz-B0FVG16DB7": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (MILLET): su precio anterior no es fiable",
    "price": 77.62
   },
@@ -40602,17 +40572,17 @@
    "price": 9.91
   },
   "amz-B0D5R63386": {
-   "t": 1796902225,
+   "t": 1796904702,
    "why": "solo -14% frente a su PVP recomendado (416,95 €)",
    "price": 358.0
   },
   "amz-B0H9R8FDPZ": {
-   "t": 1796815218,
+   "t": 1796904942,
    "why": "marca poco conocida (SUDEHO): su precio anterior no es fiable",
    "price": 29.71
   },
   "amz-B08CZYQRCS": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "precio fuera de rango (8.49 €)",
    "price": 8.49
   },
@@ -40637,12 +40607,12 @@
    "price": 19.9
   },
   "amz-B08B4447MW": {
-   "t": 1796882525,
+   "t": 1796904462,
    "why": "marca poco conocida (Monix): su precio anterior no es fiable",
    "price": 66.99
   },
   "amz-B0DK1N6LJY": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (11.99 €)",
    "price": 11.99
   },
@@ -40657,7 +40627,7 @@
    "price": 119.99
   },
   "amz-B00DQGBYDC": {
-   "t": 1796883005,
+   "t": 1796904942,
    "why": "precio fuera de rango (13.95 €)",
    "price": 13.95
   },
@@ -40667,7 +40637,7 @@
    "price": 50.39
   },
   "amz-B0FRSN8MK5": {
-   "t": 1796901385,
+   "t": 1796904702,
    "why": "solo -25% frente a su PVP recomendado (25,99 €)",
    "price": 19.5
   },
@@ -40677,12 +40647,12 @@
    "price": 506.01
   },
   "amz-B0GHPTPL1F": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "precio fuera de rango (13.65 €)",
    "price": 13.65
   },
   "amz-B0FLJ7XX9D": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (Baseus): su precio anterior no es fiable",
    "price": 94.04
   },
@@ -40697,22 +40667,22 @@
    "price": 94.99
   },
   "amz-B0HH3W9DXF": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (Toladrone): su precio anterior no es fiable",
    "price": 49.99
   },
   "amz-B0HDPGCHL2": {
-   "t": 1796882405,
+   "t": 1796904342,
    "why": "marca poco conocida (TOTTO): su precio anterior no es fiable",
    "price": 64.37
   },
   "amz-B07ZZCC1TL": {
-   "t": 1796882765,
+   "t": 1796904702,
    "why": "marca poco conocida (KLARSTEIN): su precio anterior no es fiable",
    "price": 199.99
   },
   "amz-B09HQQ9M4N": {
-   "t": 1796882765,
+   "t": 1796904702,
    "why": "marca poco conocida (KLARSTEIN): su precio anterior no es fiable",
    "price": 179.99
   },
@@ -40722,12 +40692,12 @@
    "price": 100.49
   },
   "amz-B01CGNBM7S": {
-   "t": 1796902105,
+   "t": 1796905542,
    "why": "solo -27% frente a su precio mediano de los 90 días (35,70 €)",
    "price": 26.1
   },
   "amz-B0FQ5FD99D": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (TOTTO): su precio anterior no es fiable",
    "price": 39.17
   },
@@ -40747,12 +40717,12 @@
    "price": 33.14
   },
   "amz-B0GMQPL71J": {
-   "t": 1796882525,
+   "t": 1796904462,
    "why": "marca poco conocida (YASHE): su precio anterior no es fiable",
    "price": 20.21
   },
   "amz-B08VDRBH1C": {
-   "t": 1796882645,
+   "t": 1796904582,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 64.49
   },
@@ -40762,7 +40732,7 @@
    "price": 99.0
   },
   "amz-B0GWZPNJK8": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (INSMEER): su precio anterior no es fiable",
    "price": 46.99
   },
@@ -40772,27 +40742,27 @@
    "price": 14.4
   },
   "amz-B00S9RGM7Q": {
-   "t": 1796882645,
+   "t": 1796904462,
    "why": "marca poco conocida (CAPTAIN PLAY): su precio anterior no es fiable",
    "price": 19.99
   },
   "amz-B0HN6L7263": {
-   "t": 1796882885,
+   "t": 1796904702,
    "why": "marca poco conocida (CASCHO): su precio anterior no es fiable",
    "price": 34.19
   },
   "amz-B0G5N98LBK": {
-   "t": 1796901385,
+   "t": 1796904702,
    "why": "solo -34% frente a su PVP recomendado (75,99 €)",
    "price": 49.99
   },
   "amz-B0B8SDLTKC": {
-   "t": 1796883125,
+   "t": 1796904942,
    "why": "marca poco conocida (meross): su precio anterior no es fiable",
    "price": 52.25
   },
   "amz-B083HCM96X": {
-   "t": 1796901625,
+   "t": 1796905062,
    "why": "solo -25% frente a su precio mediano de los 90 días (56,96 €)",
    "price": 42.7
   },
@@ -40802,17 +40772,17 @@
    "price": 133.59
   },
   "amz-B0GV3B27DH": {
-   "t": 1796883245,
+   "t": 1796905062,
    "why": "marca poco conocida (Naturehike): su precio anterior no es fiable",
    "price": 137.22
   },
   "amz-B09PF5M4X3": {
-   "t": 1796901865,
+   "t": 1796905182,
    "why": "solo -2% frente a su mínimo de los 30 días anteriores (41,39 €)",
    "price": 40.36
   },
   "amz-B0F2FTTXLZ": {
-   "t": 1796902105,
+   "t": 1796905422,
    "why": "solo -12% frente a su precio mediano de los 90 días (83,95 €)",
    "price": 73.49
   },
@@ -40882,7 +40852,7 @@
    "price": 27.07
   },
   "amz-B0DJBPRNDS": {
-   "t": 1796902225,
+   "t": 1796905542,
    "why": "solo -31% frente a su PVP recomendado (479,00 €)",
    "price": 329.0
   },
@@ -40963,9 +40933,9 @@
   "rapido"
  ],
  "jl_paused_until": 1794513122.695286,
- "amazon_search_index": 45,
+ "amazon_search_index": 36,
  "api_calls": {
-  "2026-12-10": 2964
+  "2026-12-10": 3528
  },
  "price_history": {
   "B0CKZBS1DT": [
@@ -62987,7 +62957,7 @@
    [
     20261210,
     19.8,
-    19.8
+    19.9
    ]
   ],
   "B0DXKQY8XT": [
@@ -66958,7 +66928,7 @@
    [
     20261210,
     29.17,
-    29.17
+    29.18
    ]
   ],
   "B0F7Y1RRGV": [
@@ -67288,7 +67258,7 @@
    [
     20261210,
     199.17,
-    199.18
+    199.19
    ]
   ],
   "B0HHN6GWLV": [
@@ -83950,7 +83920,7 @@
    [
     20261210,
     54.95,
-    54.95
+    64.9
    ]
   ],
   "B0FNWCQ1CY": [
@@ -84398,7 +84368,7 @@
    [
     20261210,
     26.84,
-    26.84
+    29.9
    ]
   ],
   "B086YXMFYZ": [
@@ -87160,7 +87130,7 @@
    [
     20261210,
     429.0,
-    429.0
+    431.43
    ]
   ],
   "B0D7V1FCLD": [
@@ -91780,7 +91750,7 @@
    ],
    [
     20261210,
-    703.55,
+    656.0,
     703.55
    ]
   ],
@@ -94353,7 +94323,7 @@
    ],
    [
     20261210,
-    453.34,
+    450.5,
     529.9
    ]
   ],
@@ -101881,7 +101851,7 @@
    ],
    [
     20261210,
-    281.13,
+    278.25,
     283.97
    ]
   ],
@@ -105801,7 +105771,7 @@
    [
     20261210,
     87.99,
-    87.99
+    99.99
    ]
   ],
   "B0F9W4946B": [
@@ -110592,7 +110562,7 @@
    [
     20261210,
     107.31,
-    107.41
+    107.43
    ]
   ],
   "B00UG59I5C": [
@@ -136527,7 +136497,7 @@
    ],
    [
     20261210,
-    319.0,
+    227.93,
     319.0
    ]
   ],
@@ -136536,6 +136506,242 @@
     20261210,
     338.99,
     338.99
+   ]
+  ],
+  "B0DF7PK9RV": [
+   [
+    20261210,
+    99.98,
+    99.98
+   ]
+  ],
+  "B0HFMZ8Y1G": [
+   [
+    20261210,
+    56.99,
+    56.99
+   ]
+  ],
+  "B0FJSDBZWB": [
+   [
+    20261112,
+    19.53,
+    19.53
+   ],
+   [
+    20261113,
+    19.53,
+    19.53
+   ],
+   [
+    20261114,
+    19.53,
+    19.53
+   ],
+   [
+    20261115,
+    19.53,
+    19.53
+   ],
+   [
+    20261116,
+    19.53,
+    19.53
+   ],
+   [
+    20261117,
+    19.53,
+    19.53
+   ],
+   [
+    20261118,
+    19.53,
+    19.53
+   ],
+   [
+    20261119,
+    19.53,
+    19.53
+   ],
+   [
+    20261120,
+    19.53,
+    19.53
+   ],
+   [
+    20261201,
+    19.53,
+    19.53
+   ],
+   [
+    20261210,
+    19.53,
+    19.53
+   ]
+  ],
+  "B0GWN3VW7G": [
+   [
+    20261201,
+    239.0,
+    239.0
+   ],
+   [
+    20261210,
+    249.0,
+    249.0
+   ]
+  ],
+  "B0CHS658D5": [
+   [
+    20261115,
+    36.09,
+    36.09
+   ],
+   [
+    20261126,
+    36.09,
+    36.09
+   ],
+   [
+    20261127,
+    36.09,
+    36.09
+   ],
+   [
+    20261128,
+    36.09,
+    36.09
+   ],
+   [
+    20261129,
+    36.09,
+    36.09
+   ],
+   [
+    20261130,
+    36.09,
+    36.09
+   ],
+   [
+    20261210,
+    38.99,
+    38.99
+   ]
+  ],
+  "B0GK1NPSXJ": [
+   [
+    20261210,
+    659.0,
+    659.0
+   ]
+  ],
+  "B0HJ4HCYLS": [
+   [
+    20261210,
+    45.12,
+    45.12
+   ]
+  ],
+  "B0G87QRTH4": [
+   [
+    20261210,
+    17.81,
+    17.81
+   ]
+  ],
+  "B0BPYQ51KL": [
+   [
+    20261117,
+    92.82,
+    92.82
+   ],
+   [
+    20261118,
+    67.61,
+    92.82
+   ],
+   [
+    20261119,
+    67.61,
+    67.61
+   ],
+   [
+    20261120,
+    66.92,
+    66.92
+   ],
+   [
+    20261210,
+    119.0,
+    119.0
+   ]
+  ],
+  "B0H9R8FDPZ": [
+   [
+    20261210,
+    29.71,
+    29.71
+   ]
+  ],
+  "B0BH84CF4G": [
+   [
+    20261112,
+    334.0,
+    334.0
+   ],
+   [
+    20261113,
+    334.0,
+    334.0
+   ],
+   [
+    20261114,
+    334.0,
+    334.0
+   ],
+   [
+    20261115,
+    334.0,
+    334.0
+   ],
+   [
+    20261116,
+    334.0,
+    334.0
+   ],
+   [
+    20261117,
+    334.0,
+    334.0
+   ],
+   [
+    20261118,
+    334.0,
+    334.0
+   ],
+   [
+    20261201,
+    334.0,
+    334.0
+   ],
+   [
+    20261210,
+    334.0,
+    334.0
+   ]
+  ],
+  "B0FRLZ3QH1": [
+   [
+    20261210,
+    79.99,
+    79.99
+   ]
+  ],
+  "B07N6VCRD5": [
+   [
+    20261210,
+    19.97,
+    19.97
    ]
   ],
   "B09G9LHBWF": [
@@ -147631,58 +147837,6 @@
     38.99
    ]
   ],
-  "B0FJSDBZWB": [
-   [
-    20261112,
-    19.53,
-    19.53
-   ],
-   [
-    20261113,
-    19.53,
-    19.53
-   ],
-   [
-    20261114,
-    19.53,
-    19.53
-   ],
-   [
-    20261115,
-    19.53,
-    19.53
-   ],
-   [
-    20261116,
-    19.53,
-    19.53
-   ],
-   [
-    20261117,
-    19.53,
-    19.53
-   ],
-   [
-    20261118,
-    19.53,
-    19.53
-   ],
-   [
-    20261119,
-    19.53,
-    19.53
-   ],
-   [
-    20261120,
-    19.53,
-    19.53
-   ],
-   [
-    20261201,
-    19.53,
-    19.53
-   ]
-  ],
   "B0FKT5TSCR": [
    [
     20261112,
@@ -152268,48 +152422,6 @@
     20261201,
     30.1,
     30.1
-   ]
-  ],
-  "B0BH84CF4G": [
-   [
-    20261112,
-    334.0,
-    334.0
-   ],
-   [
-    20261113,
-    334.0,
-    334.0
-   ],
-   [
-    20261114,
-    334.0,
-    334.0
-   ],
-   [
-    20261115,
-    334.0,
-    334.0
-   ],
-   [
-    20261116,
-    334.0,
-    334.0
-   ],
-   [
-    20261117,
-    334.0,
-    334.0
-   ],
-   [
-    20261118,
-    334.0,
-    334.0
-   ],
-   [
-    20261201,
-    334.0,
-    334.0
    ]
   ],
   "B006J8BIKI": [
@@ -162049,6 +162161,11 @@
     20261201,
     66.48,
     66.48
+   ],
+   [
+    20261210,
+    63.16,
+    63.16
    ]
   ],
   "B0GBSCBN4D": [
@@ -163940,13 +164057,6 @@
     20261201,
     248.63,
     248.63
-   ]
-  ],
-  "B0GWN3VW7G": [
-   [
-    20261201,
-    239.0,
-    239.0
    ]
   ],
   "B0BQ1DFLQ8": [
@@ -188120,38 +188230,6 @@
     20261130,
     29.61,
     29.61
-   ]
-  ],
-  "B0CHS658D5": [
-   [
-    20261115,
-    36.09,
-    36.09
-   ],
-   [
-    20261126,
-    36.09,
-    36.09
-   ],
-   [
-    20261127,
-    36.09,
-    36.09
-   ],
-   [
-    20261128,
-    36.09,
-    36.09
-   ],
-   [
-    20261129,
-    36.09,
-    36.09
-   ],
-   [
-    20261130,
-    36.09,
-    36.09
    ]
   ],
   "B0HJWWYMJT": [
@@ -234822,6 +234900,11 @@
     20261127,
     39.99,
     39.99
+   ],
+   [
+    20261210,
+    39.99,
+    39.99
    ]
   ],
   "B0H3B1MRGT": [
@@ -258265,28 +258348,6 @@
     20261120,
     96.99,
     96.99
-   ]
-  ],
-  "B0BPYQ51KL": [
-   [
-    20261117,
-    92.82,
-    92.82
-   ],
-   [
-    20261118,
-    67.61,
-    92.82
-   ],
-   [
-    20261119,
-    67.61,
-    67.61
-   ],
-   [
-    20261120,
-    66.92,
-    66.92
    ]
   ],
   "B0HHRTXX17": [
@@ -299556,67 +299617,11 @@
     328.9,
     328.9
    ]
-  ],
-  "B07NH2JRZZ": [
-   [
-    20261112,
-    276.37,
-    276.37
-   ]
-  ],
-  "B0FV88H1RK": [
-   [
-    20261112,
-    99.99,
-    99.99
-   ]
-  ],
-  "B008TYIEVQ": [
-   [
-    20261112,
-    55.8,
-    55.8
-   ]
-  ],
-  "B0BF5GZQT5": [
-   [
-    20261112,
-    515.59,
-    515.59
-   ]
-  ],
-  "B00M0KILOA": [
-   [
-    20261112,
-    43.6,
-    43.6
-   ]
-  ],
-  "B0HDYZ427D": [
-   [
-    20261112,
-    49.98,
-    49.98
-   ]
-  ],
-  "B002FOPUXG": [
-   [
-    20261112,
-    129.38,
-    129.38
-   ]
-  ],
-  "B096YSSTM3": [
-   [
-    20261112,
-    29.89,
-    29.89
-   ]
   ]
  },
  "api_error": "HTTP 429 en searchItems: {\"message\":\"Request rate limit exceeded. Learn more: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates\",\"type\":\"ThrottleException\"}",
- "amazon_search_lap": 821,
- "silence_alert_t": 1796891899,
+ "amazon_search_lap": 824,
+ "silence_alert_t": 1796905182,
  "whatsapp": {
   "requests": {
    "2026-11-17": 23,
