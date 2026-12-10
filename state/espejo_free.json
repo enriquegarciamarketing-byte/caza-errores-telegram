@@ -1,12 +1,12 @@
 {
  "ultimo": {
-  "canalninja": 184954,
+  "canalninja": 184955,
   "canaldescuentos": 47651,
   "canaldechollos": 40297,
   "chollometro": 90579,
   "Chollos": 20987,
   "erroresychollos": 180,
-  "erroresychollospeques": 196,
+  "erroresychollospeques": 197,
   "hotdealsspain": 516
  },
  "publicados": [
@@ -1791,7 +1791,24 @@
    "origen": "https://t.me/canalninja/184955",
    "message_id": 1323,
    "t": 1796932574
+  },
+  {
+   "asin": "B0DW4DVZKZ",
+   "origen": "https://t.me/erroresychollospeques/197",
+   "message_id": 1324,
+   "t": 1796932773
   }
  ],
- "cola": []
+ "cola": [
+  {
+   "asin": "B0DW4DVZKZ",
+   "segunda": false,
+   "t": 1796932677,
+   "post": {
+    "canal": "erroresychollospeques",
+    "id": 197,
+    "texto": "🤯 ¡PRECIAZO!\n\n🧸 Fisher-Price Peluche Monito morado\n\n🅰️ Vendido por Amazon · ✅ En stock\n\nPrecio a las 20:57 del 10/12 (Madrid). Puede cambiar; vale el que veas en Amazon.es."
+   }
+  }
+ ]
 }
