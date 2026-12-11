@@ -20720,6 +20720,26 @@
    "brand": "playmobil",
    "espejo": "canalninja",
    "origen": "https://t.me/canalninja/184991"
+  },
+  {
+   "asin": "B0GZZTG9VS",
+   "jl_id": "",
+   "price": 299.0,
+   "reference": 689.0,
+   "t": 1797028299,
+   "url": "https://www.amazon.es/dp/B0GZZTG9VS?tag=cazachollos0c-21",
+   "chat": "@cazachollos_com",
+   "message_id": 1354,
+   "caption": "🔥 <b>#CHOLLAZO #AMAZON (-57%)</b>\n\n<b>roborock Qrevo 2 Pro Robot Aspirador Succión Extrema de 25000 Pa,Blanco</b>\n\n💶 PRECIO: <b>299€</b>\n❌ (Antes: <s>689€</s>)\n🔥 ¡Te ahorras <b>390€</b>! (57 % dto.)\n\n🕒 Precio a las 23:31 · puede cambiar\n\n🛒 <a href=\"https://www.amazon.es/dp/B0GZZTG9VS?tag=cazachollos0c-21\">amazon.es/dp/B0GZZTG9VS</a>\n\nVisto en @cazachollos_com #Publicidad #Chollazo",
+   "title": "roborock Qrevo 2 Pro Robot Aspirador Succión Extrema de 25000 Pa,Blanco | Mopa FlexiArm, Secado con Aire Caliente a 45 °C, autolimpieza a Al",
+   "photo_message_id": null,
+   "slides": [],
+   "label": "Aspiradoras",
+   "texto_arriba": false,
+   "vista_previa": "https://raw.githubusercontent.com/enriquegarciamarketing-byte/caza-errores-telegram/imagenes/img/202612/B0GZZTG9VS-03fdef69a4.jpg",
+   "brand": "roborock",
+   "espejo": "chollometro",
+   "origen": "https://t.me/chollometro/90621"
   }
  ],
  "seen": {
@@ -21578,11 +21598,6 @@
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 44.95
   },
-  "amz-B0FCCB583S": {
-   "t": 1794435116,
-   "why": "modo listado: solo -37% frente a su PVP (149,90 €)",
-   "price": 93.99
-  },
   "amz-B0B3527F48": {
    "t": 1794511726,
    "why": "modo listado: solo -13% frente a su PVP (58,92 €)",
@@ -21783,18 +21798,8 @@
    "why": "modo listado: solo categorías top",
    "price": 39.99
   },
-  "amz-B0DJTXZDHS": {
-   "t": 1794436196,
-   "why": "modo listado: solo categorías top",
-   "price": 49.69
-  },
   "amz-B07FNXHG6S": {
    "t": 1794468506,
-   "why": "modo listado: solo categorías top",
-   "price": 32.99
-  },
-  "amz-B07FDVZW31": {
-   "t": 1794436196,
    "why": "modo listado: solo categorías top",
    "price": 32.99
   },
@@ -22223,11 +22228,6 @@
    "why": "marca poco conocida (ARNSSIEN): su precio anterior no es fiable",
    "price": 39.99
   },
-  "amz-B0DNNXRCMK": {
-   "t": 1794435116,
-   "why": "modo listado: solo categorías top",
-   "price": 27.81
-  },
   "amz-B0FRGKQ62N": {
    "t": 1794511486,
    "why": "modo listado: solo categorías top",
@@ -22518,25 +22518,10 @@
    "why": "solo -5% frente a su precio mediano de los 90 días (139,99 €)",
    "price": 132.99
   },
-  "amz-B00VGIPQ1S": {
-   "t": 1794435116,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 39.3
-  },
-  "amz-B08D571DP6": {
-   "t": 1794435116,
-   "why": "modo listado: solo categorías top",
-   "price": 32.45
-  },
   "amz-B0DXQCMZKV": {
    "t": 1794488065,
    "why": "modo listado: solo categorías top",
    "price": 162.86
-  },
-  "amz-B0B2B1ZG7J": {
-   "t": 1794435116,
-   "why": "modo listado: solo categorías top",
-   "price": 29.08
   },
   "amz-B0BPDXS89Y": {
    "t": 1794465545,
@@ -22738,11 +22723,6 @@
    "why": "modo listado: solo categorías top",
    "price": 51.08
   },
-  "amz-B0DNNYGK5P": {
-   "t": 1794435116,
-   "why": "ya publicado hace poco y no ha bajado más",
-   "price": 42.77
-  },
   "amz-B0BQ1JD74H": {
    "t": 1795154885,
    "why": "ya publicado hace poco y no ha bajado más",
@@ -22768,11 +22748,6 @@
    "why": "solo -43% frente a su PVP recomendado (439,99 €)",
    "price": 249.99
   },
-  "amz-B0GJSX4WJX": {
-   "t": 1794436196,
-   "why": "modo listado: solo categorías top",
-   "price": 18.1
-  },
   "amz-B08J4NMBL2": {
    "t": 1794606869,
    "why": "solo -40% frente a su PVP recomendado (29,99 €)",
@@ -22782,11 +22757,6 @@
    "t": 1794782944,
    "why": "ya publicado hace poco y no ha bajado más",
    "price": 299.95
-  },
-  "amz-B0G4CSZGBC": {
-   "t": 1794436196,
-   "why": "modo listado: solo categorías top",
-   "price": 126.44
   },
   "amz-B0B59Z1X62": {
    "t": 1794782944,
@@ -297360,7 +297330,7 @@
    "2026-12-08": 15,
    "2026-12-09": 18,
    "2026-12-10": 15,
-   "2026-12-11": 15
+   "2026-12-11": 16
   },
   "channel": "120363432803344106@newsletter",
   "invite": "0029VbE063mEwEk5M7m9Xe17",
@@ -297388,8 +297358,8 @@
    "2026-12-08": 15,
    "2026-12-09": 18,
    "2026-12-10": 15,
-   "2026-12-11": 14
+   "2026-12-11": 15
   },
-  "last_deal": 1797026165
+  "last_deal": 1797028299
  }
 }
