@@ -2,20 +2,20 @@
  "problemas": {
   "AZ News": {
    "desde": 1796994521.84568,
-   "avisado": 1796998926.114025,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.5 h (máximo 2 h)",
+   "avisado": 1796999292.75875,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1796998926.114025,
- "revisado": "2026-12-11T14:22:06.114025+00:00",
+ "ultima_revision": 1796999292.75875,
+ "revisado": "2026-12-11T14:28:12.758750+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48701665274"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48746740026"
   },
   {
    "nombre": "Vigía de Caza Chollos",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48799228970"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48801546344"
   },
   {
    "nombre": "Resumen de la noche",
@@ -78,13 +78,13 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48798256294"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48801554548"
   },
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.5 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48767597577"
   },
   {
