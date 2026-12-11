@@ -4,7 +4,7 @@
   "erroresycholloswarehouse": 107,
   "ErroresRutaYChollos": 403,
   "erroresychollosropa": 255,
-  "erroresychollosbasicos": 234,
+  "erroresychollosbasicos": 235,
   "ZorroAhorrador": 548
  },
  "publicados": [
@@ -2251,6 +2251,12 @@
    "origen": "https://t.me/erroresychollosropa/255",
    "message_id": 921,
    "t": 1796984222
+  },
+  {
+   "asin": "B0FDGLBK28",
+   "origen": "https://t.me/erroresychollosropa/256",
+   "message_id": 923,
+   "t": 1796990971
   }
  ],
  "sin_vista": [],
