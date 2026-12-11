@@ -3,7 +3,7 @@
   "canalninja": 184983,
   "canaldescuentos": 47659,
   "canaldechollos": 40300,
-  "chollometro": 90613,
+  "chollometro": 90614,
   "Chollos": 20990,
   "erroresychollos": 182,
   "erroresychollospeques": 202,
@@ -1851,18 +1851,13 @@
    "origen": "https://t.me/chollometro/90613",
    "message_id": 1347,
    "t": 1797012218
+  },
+  {
+   "asin": "B07ZJKRK7P",
+   "origen": "https://t.me/canalninja/184984",
+   "message_id": 1348,
+   "t": 1797013559
   }
  ],
- "cola": [
-  {
-   "asin": "B07CWD7F94",
-   "segunda": false,
-   "t": 1797012161,
-   "post": {
-    "canal": "chollometro",
-    "id": 90613,
-    "texto": "AHORRA 28€❗️🔥#Ollas #Amazon\n\n🔹Set Amazon Basics sartenes y ollas inducción 11 piezas solo 66€❗️🔥 (PVP: +94.28€)\n✨Acero inoxidable plateado, tapas de vidrio, vaporera, apto para horno y lavavajillas.\n\n        🛒https://chollo.to/2oi1j\n\n🗣 Compartido por willy1980\n🔎 146 ofertas más de Ollas\n🔥 Más chollos: @chollos / @descuentos"
-   }
-  }
- ]
+ "cola": []
 }
