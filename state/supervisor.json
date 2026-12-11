@@ -1,14 +1,7 @@
 {
- "problemas": {
-  "Posts de X": {
-   "desde": 1796953319.038703,
-   "avisado": 1796953319.038703,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.0 h (máximo 26 h)",
-   "estado": "aviso"
-  }
- },
- "ultima_revision": 1796953319.038703,
- "revisado": "2026-12-11T01:41:59.038703+00:00",
+ "problemas": {},
+ "ultima_revision": 1796954827.370887,
+ "revisado": "2026-12-11T02:07:07.370887+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -62,9 +55,9 @@
   {
    "nombre": "Posts de X",
    "repo": "caza-errores-telegram",
-   "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 26.0 h (máximo 26 h)",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48432622339"
+   "estado": "ok",
+   "detalle": "Funciona con normalidad",
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48694000097"
   },
   {
    "nombre": "Resumen de la semana",
