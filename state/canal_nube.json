@@ -20842,16 +20842,6 @@
    "why": "marca poco conocida (DAVIDOFF): su precio anterior no es fiable",
    "price": 27.94
   },
-  "amz-B0HFMSL1VB": {
-   "t": 1794385628,
-   "why": "marca poco conocida (FLEXISPOT): su precio anterior no es fiable",
-   "price": 169.99
-  },
-  "amz-B0H147D63X": {
-   "t": 1794385628,
-   "why": "marca poco conocida (FLEXISPOT): su precio anterior no es fiable",
-   "price": 108.28
-  },
   "amz-B0BMGN89G3": {
    "t": 1794593647,
    "why": "marca poco conocida (Graco): su precio anterior no es fiable",
@@ -20871,11 +20861,6 @@
    "t": 1796683357,
    "why": "solo -10% frente a su precio mediano de los 90 días (29,92 €)",
    "price": 27.07
-  },
-  "amz-B0DTG69RDW": {
-   "t": 1794385628,
-   "why": "modo listado: solo categorías top",
-   "price": 23.67
   },
   "amz-B0976XNCQ5": {
    "t": 1794593647,
@@ -20897,20 +20882,10 @@
    "why": "marca poco conocida (DODOT): su precio anterior no es fiable",
    "price": 30.49
   },
-  "amz-B0F8BDX3SB": {
-   "t": 1794385748,
-   "why": "modo listado: solo -21% frente a su PVP (39,98 €)",
-   "price": 31.69
-  },
   "amz-B0976XRMGM": {
    "t": 1794593647,
    "why": "marca poco conocida (DODOT): su precio anterior no es fiable",
    "price": 46.39
-  },
-  "amz-B0F8BDVPBW": {
-   "t": 1794385748,
-   "why": "modo listado: solo -20% frente a su PVP (39,98 €)",
-   "price": 31.99
   },
   "amz-B0F8BC88D1": {
    "t": 1794681198,
