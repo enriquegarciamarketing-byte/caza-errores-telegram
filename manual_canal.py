@@ -96,6 +96,37 @@ def ids_del_bot(state: dict) -> set[int]:
     return {i for i in ids if i}
 
 
+ASIN_EN_PAGINA = re.compile(r'(?:/dp/|/gp/product/|"asin"\s*:\s*"|data-asin=")([A-Z0-9]{10})')
+
+
+def resolver(url: str) -> str:
+    """El enlace corto (link.amazon…) → enlace de Amazon con el ASIN. Primero como siempre; si Amazon no contesta al
+    bot, como un navegador y, si hace falta, buscando el ASIN en la página (12/12/2026: link.amazon no resolvía)."""
+    import affiliate
+    import urllib.request
+    try:
+        final = affiliate.resolve_redirects(url)
+        if affiliate.extract_asin(final):
+            return final
+        log(f"  {url} → {final} (sin ASIN), pruebo como navegador")
+    except Exception as exc:
+        log(f"  {url}: {exc}, pruebo como navegador")
+    import espejo_canales as ec
+    req = urllib.request.Request(url, headers={"User-Agent": ec.UA, "Accept-Language": "es-ES,es;q=0.9",
+                                               "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        final = resp.geturl() or url
+        if affiliate.extract_asin(final):
+            return final
+        page = resp.read(2_000_000).decode("utf-8", "replace")
+    m = ASIN_EN_PAGINA.search(page)
+    if m:
+        log(f"  {url}: ASIN {m.group(1)} sacado de la página ({final})")
+        return f"https://www.amazon.es/dp/{m.group(1)}"
+    log(f"  {url}: la página ({final}) no trae el ASIN")
+    return final
+
+
 def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str:
     """Rehace un post a mano de @caza_errores. Devuelve qué ha pasado (para el log)."""
     import espejo_canales as ec
@@ -112,8 +143,11 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str
     texto = post.get("texto") or ""
     raw = ec.enlace_amazon(post)
     try:
-        link = clean_link(raw)
+        link = clean_link(raw, resolve=resolver)
     except ValueError as exc:
+        if seco:
+            log(f"  {exc}")
+            return "sin ASIN"
         ec.avisar(tg, f"⚠️ Tu post {origen}: no saco el producto del enlace ({exc}). Lo dejo como está.")
         return "sin ASIN"
     asin = link.split("/dp/")[1][:10]
