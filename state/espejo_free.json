@@ -3,7 +3,7 @@
   "canalninja": 184994,
   "canaldescuentos": 47662,
   "canaldechollos": 40301,
-  "chollometro": 90622,
+  "chollometro": 90623,
   "Chollos": 20991,
   "erroresychollos": 184,
   "erroresychollospeques": 205,
@@ -1887,6 +1887,12 @@
    "origen": "https://t.me/chollometro/90621",
    "message_id": 1354,
    "t": 1797028299
+  },
+  {
+   "asin": "B09J5G336P",
+   "origen": "https://t.me/canaldechollos/40302",
+   "message_id": 1359,
+   "t": 1797059271
   }
  ],
  "cola": []
