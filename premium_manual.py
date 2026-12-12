@@ -158,6 +158,8 @@ def edit_media(token: str, chat, message_id: int, card: Path, caption: str, mark
         return
     boundary = "----premium" + uuid.uuid4().hex
     media = {"type": "photo", "media": "attach://photo", "caption": caption, "parse_mode": "HTML"}
+    if post and post.get("texto_arriba"):  # 12/12/2026: posts a mano con foto, texto encima como el resto
+        media["show_caption_above_media"] = True
     fields = {"chat_id": str(chat), "message_id": str(message_id), "media": json.dumps(media, ensure_ascii=False)}
     if markup:  # sin reply_markup Telegram quita los botones del post
         fields["reply_markup"] = json.dumps(markup, ensure_ascii=False)

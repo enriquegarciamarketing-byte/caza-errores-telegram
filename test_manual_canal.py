@@ -125,31 +125,33 @@ class Rehacer(unittest.TestCase):
         # el del bot (900) no se toca
         self.assertFalse(any(p.get("message_id") == 900 for _, p in tg.calls))
 
-    def test_sin_permiso_publica_y_borra(self):
+    def test_sin_permiso_avisa_y_no_publica(self):
         tg = FakeTG(falla_editar=True)
         state, manual = self._run(tg)
         metodos = [m for m, _ in tg.calls]
-        self.assertIn("sendMessage", metodos)
-        self.assertIn(("deleteMessage", {"chat_id": ec.PREMIUM, "message_id": 901}), tg.calls)
-        self.assertEqual(manual["posts"][-1]["message_id"], 999)
+        self.assertNotIn("deleteMessage", metodos)
+        self.assertFalse(any(m == "sendMessage" and p.get("chat_id") == ec.PREMIUM for m, p in tg.calls))
+        self.assertTrue(any(str(p.get("chat_id")) == "123" for m, p in tg.calls))  # aviso a tu privado
+        self.assertEqual(manual.get("posts", []), [])
 
-    def test_post_con_foto_se_sustituye(self):
+    def test_post_con_foto_se_edita_con_texto_encima(self):
         global PAGE
         antes = PAGE
         PAGE = PAGE.replace('<div class="tgme_widget_message_text js-message_text" dir="auto">⚡️',
                             '<a class="tgme_widget_message_photo_wrap" style="background-image:url(\'https://cdn/f.jpg\')"></a>'
                             '<div class="tgme_widget_message_text js-message_text" dir="auto">⚡️')
+        medios = []
         try:
             tg = FakeTG()
-            _, manual = self._run(tg)
+            with mock.patch("premium_manual.edit_media", lambda *a, **k: medios.append(a)):
+                _, manual = self._run(tg)
         finally:
             PAGE = antes
-        metodos = [m for m, _ in tg.calls]
-        self.assertNotIn("editMessageText", metodos)
-        envio = next(p for m, p in tg.calls if m == "sendMessage")
-        self.assertEqual(envio["link_preview_options"]["url"], "https://raw.githubusercontent.com/r/imagenes/c.jpg")
-        self.assertIn(("deleteMessage", {"chat_id": ec.PREMIUM, "message_id": 901}), tg.calls)
-        self.assertEqual(manual["posts"][-1]["message_id"], 999)
+        self.assertEqual([m for m, _ in tg.calls if m in ("sendMessage", "deleteMessage", "editMessageText")], [])
+        self.assertEqual(medios[0][2], 901)
+        self.assertEqual(medios[0][6], {"texto_arriba": True})
+        self.assertEqual(manual["posts"][-1]["message_id"], 901)
+        self.assertTrue(manual["posts"][-1]["texto_arriba"])
 
     def test_privado_no_toca_el_canal(self):
         tg = FakeTG()

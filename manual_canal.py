@@ -18,8 +18,9 @@ Cómo funciona (dentro del vigía de canales, espejo_canales.py, que da una vuel
 - Copy y tarjeta: los mismos del vigía (espejo_canales.hacer_copy + tarjeta_premium), con reventa estimada,
   botones «Comprar en Amazon» / Caza Chollos / 🦅 Cazado · ⛔️ Agotado y el pie «Visto en t.me/caza_errores».
   Lo que sube él a mano sale siempre: no pasa por el filtro de reventa.
-- Edita ESE MISMO mensaje: texto con la imagen dentro (como Chollometro). Si su post era una foto, cambia la foto
-  por la tarjeta. Si Telegram no deja editarlo, publica el bueno y borra el suyo (y te avisa si no puede).
+- Edita SIEMPRE ESE MISMO mensaje, nunca publica uno nuevo: texto con la imagen dentro (como Chollometro). Si su
+  post era una foto (Telegram no deja pasarla a texto), cambia la foto por la tarjeta con el texto encima.
+  Si no puede editarlo, se lo dice al privado y lo deja como está.
 - Queda en state/premium_manual.json para la vigilancia de AGOTADO y los botones, y te llega el tweet de X.
 - Si falla algo (sin ASIN, sin foto…), deja su post como está y le avisa al privado.
 """
@@ -213,29 +214,23 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool, tweet:
     chat = ec.PREMIUM
     markup = botones_premium.teclado(link, post["id"])
     message_id, vista = post["id"], ""
-    como = ""
-    if not post.get("foto"):  # post de texto: se edita el mismo mensaje con la imagen incrustada
-        try:
+    # 12/12/2026 (Enrique: «lo que quiero es que edites ese mensaje, no lo publiques de 0»): SIEMPRE el mismo mensaje.
+    # Texto → imagen incrustada como el resto. Foto → Telegram no deja pasarla a texto con vista previa: se cambia la
+    # foto por la tarjeta con el texto encima (mismo orden que el resto de posts).
+    try:
+        if post.get("foto"):
+            premium_manual.edit_media(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), chat, message_id, card,
+                                      caption, markup, {"texto_arriba": True})
+            como = "editado (foto con el texto encima)"
+        else:
             vista = imagen_publica.subir(card, f"{asin}-mano-{int(time.time())}", log) or ""
             if not vista:
                 raise RuntimeError("no he podido subir la imagen")
             imagen_publica.editar(tg, chat, message_id, caption, vista, markup)
             como = "editado"
-        except Exception as exc:
-            log(f"  No puedo editar {origen} ({exc}); publico el bueno y borro el tuyo")
-    else:  # 12/12/2026: un post con foto no se puede pasar a texto con la imagen incrustada (límite de Telegram)
-        log(f"  {origen} es una foto: publico el bueno con la imagen incrustada y borro el tuyo")
-    if not como:
-        msg = imagen_publica.enviar(tg, chat, card, caption, botones_premium.teclado(link), asin) \
-            or tg.send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(link)})
-        message_id, vista = msg["message_id"], msg.get("vista_previa") or ""
-        try:
-            tg.call("deleteMessage", {"chat_id": chat, "message_id": post["id"]})
-            como = "sustituido"
-        except Exception as exc2:
-            como = "publicado aparte"
-            ec.avisar(tg, f"⚠️ No he podido borrar tu post {origen} ({exc2}). He publicado el bueno aparte: "
-                          "bórralo tú.")
+    except Exception as exc:
+        ec.avisar(tg, f"⚠️ No he podido editar tu post {origen} ({exc}). Lo dejo como está.")
+        return f"sin editar ({exc})"
 
     propios = state.setdefault("propios", {})
     propios.setdefault("hechos", []).append(message_id)
@@ -245,7 +240,7 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool, tweet:
     manual["posts"].append({"message_id": message_id, "asin": asin, "link": link, "image": live["image"],
                             "reference": live.get("reference"), "current": float(live["price"]), "when": when,
                             "ref_label": ref_label, "caption": caption, "t": int(time.time()),
-                            "a_mano": origen, "vista_previa": vista})
+                            "a_mano": origen, "vista_previa": vista, "texto_arriba": bool(post.get("foto"))})
     premium_manual.save_state(manual)
     ec.subir_memoria(f"Post a mano {asin} rehecho en el premium")
     if not tweet:
