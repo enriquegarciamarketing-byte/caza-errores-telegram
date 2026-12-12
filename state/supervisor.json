@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1797040815.145958,
-   "avisado": 1797045822.532686,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.4 h (máximo 2 h)",
+   "avisado": 1797046247.466457,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1797045822.532686,
- "revisado": "2026-12-12T03:23:42.532686+00:00",
+ "ultima_revision": 1797046247.466457,
+ "revisado": "2026-12-12T03:30:47.466457+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48921862685"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48924827538"
   },
   {
    "nombre": "Resumen de la noche",
@@ -84,7 +84,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.4 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 3.6 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48901955419"
   },
   {
