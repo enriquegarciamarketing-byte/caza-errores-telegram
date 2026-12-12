@@ -304,6 +304,8 @@ def main() -> int:
     parser.add_argument("--mensaje", type=int)
     parser.add_argument("--privado", action="store_true")
     parser.add_argument("--seco", action="store_true")
+    parser.add_argument("--ver", action="store_true", help="diagnóstico: enseña el HTML del post en t.me/s")
+    parser.add_argument("--forzar", action="store_true", help="rehacer aunque ya tenga el formato del canal")
     args = parser.parse_args()
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
@@ -312,7 +314,13 @@ def main() -> int:
     url = f"https://t.me/s/{CANAL}" + (f"?before={args.mensaje + 1}" if args.mensaje else "")
     req = urllib.request.Request(url, headers={"User-Agent": ec.UA, "Accept-Language": "es-ES"})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        posts = [p for p in ec.parse_canal(resp.read().decode("utf-8", "replace")) if p["canal"].lower() == CANAL]
+        pagina = resp.read().decode("utf-8", "replace")
+    posts = [p for p in ec.parse_canal(pagina) if p["canal"].lower() == CANAL]
+    if args.ver and args.mensaje:
+        i = pagina.find(f'data-post="{CANAL}/{args.mensaje}"')
+        j = pagina.find('data-post="', i + 20)
+        print(pagina[i:j if j > 0 else i + 8000])
+        return 0
     state = ec.cargar_estado()
     if args.mensaje:
         posts = [p for p in posts if p["id"] == args.mensaje]
@@ -323,7 +331,7 @@ def main() -> int:
         print("No encuentro ese post (o no hay ninguno tuyo a mano con enlace de Amazon entre los recientes).")
         return 1
     post = posts[0]
-    if DEL_BOT.search(post.get("texto") or ""):
+    if DEL_BOT.search(post.get("texto") or "") and not args.forzar:
         print(f"El post {post['id']} ya tiene el formato del canal.")
         return 0
     log(f"Rehago el post {post['id']}:\n{post['texto']}")

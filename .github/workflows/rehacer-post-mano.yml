@@ -14,7 +14,7 @@ on:
         required: false
         default: canal
         type: choice
-        options: [canal, privado, seco]
+        options: [canal, privado, seco, ver, forzar]
 
 permissions:
   contents: write
@@ -46,6 +46,8 @@ jobs:
           [ -n "${{ inputs.mensaje }}" ] && ARGS+=(--mensaje "${{ inputs.mensaje }}")
           [ "${{ inputs.modo }}" = "privado" ] && ARGS+=(--privado)
           [ "${{ inputs.modo }}" = "seco" ] && ARGS+=(--seco)
+          [ "${{ inputs.modo }}" = "ver" ] && ARGS+=(--ver)
+          [ "${{ inputs.modo }}" = "forzar" ] && ARGS+=(--forzar)
           python -u manual_canal.py "${ARGS[@]}"
       - name: Guardar memoria
         if: always() && inputs.modo == 'canal'
