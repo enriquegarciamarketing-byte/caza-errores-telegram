@@ -4,8 +4,8 @@
   "erroresycholloswarehouse": 117,
   "ErroresRutaYChollos": 411,
   "erroresychollosropa": 264,
-  "erroresychollosbasicos": 240,
-  "ZorroAhorrador": 557
+  "erroresychollosbasicos": 241,
+  "ZorroAhorrador": 559
  },
  "publicados": [
   {
@@ -3233,6 +3233,9 @@
   "cola": []
  },
  "propios": {
-  "ultimo": 963
+  "ultimo": 965,
+  "hechos": [
+   966
+  ]
  }
 }
