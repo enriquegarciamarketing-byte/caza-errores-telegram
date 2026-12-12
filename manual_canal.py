@@ -73,6 +73,7 @@ def precios(texto: str) -> dict | None:
 
 def tipo_post(texto: str) -> str:
     low = (texto or "").lower()
+    low = re.sub(r"en segunda mano ronda[^\n]*", "", low)  # la línea de reventa de nuestro copy no es segunda mano
     if re.search(r"segunda mano|reacondicionad|como nuevo|warehouse", low):
         return "warehouse"
     if re.search(r"\btallas?\b", low):
@@ -309,6 +310,7 @@ def main() -> int:
     parser.add_argument("--seco", action="store_true")
     parser.add_argument("--ver", action="store_true", help="diagnóstico: enseña el HTML del post en t.me/s")
     parser.add_argument("--forzar", action="store_true", help="rehacer aunque ya tenga el formato del canal")
+    parser.add_argument("--texto", default="", help="con --forzar: tu texto original (precios, talla…)")
     args = parser.parse_args()
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
@@ -337,6 +339,8 @@ def main() -> int:
     if DEL_BOT.search(post.get("texto") or "") and not args.forzar:
         print(f"El post {post['id']} ya tiene el formato del canal.")
         return 0
+    if args.texto:
+        post["texto"] = args.texto
     log(f"Rehago el post {post['id']}:\n{post['texto']}")
     log(rehacer(post, CreatorsAPI.from_env(ec.TAG), Telegram(token), state, args.privado, args.seco,
                 tweet=not args.forzar))  # al forzar (ya rehecho antes) no se repite el tweet
