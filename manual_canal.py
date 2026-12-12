@@ -251,3 +251,51 @@ def vuelta(api, tg, state: dict, privado_: bool, seco: bool) -> None:
                 ec.avisar(tg, f"⚠️ No he podido rehacer tu post https://t.me/{CANAL}/{post['id']} ({exc}).")
         propios["ultimo"] = max(propios.get("ultimo") or 0, post["id"])
         ec.guardar_estado(state)
+
+
+def main() -> int:
+    """Rehacer a mano un post tuyo que ya estaba en el canal (el vigía solo coge los nuevos).
+
+    python manual_canal.py                 → el último post tuyo a mano (con enlace de Amazon) de los recientes
+    python manual_canal.py --mensaje 1234  → ese post concreto
+    --privado  te llega cómo quedaría, sin tocar el canal · --seco  solo lo dice en el log
+    """
+    import argparse
+    import sys
+    import urllib.request
+    import espejo_canales as ec
+    from scanner import Telegram
+    from amazon_api import CreatorsAPI
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mensaje", type=int)
+    parser.add_argument("--privado", action="store_true")
+    parser.add_argument("--seco", action="store_true")
+    args = parser.parse_args()
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        print("Falta TELEGRAM_BOT_TOKEN", file=sys.stderr)
+        return 2
+    url = f"https://t.me/s/{CANAL}" + (f"?before={args.mensaje + 1}" if args.mensaje else "")
+    req = urllib.request.Request(url, headers={"User-Agent": ec.UA, "Accept-Language": "es-ES"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        posts = [p for p in ec.parse_canal(resp.read().decode("utf-8", "replace")) if p["canal"].lower() == CANAL]
+    state = ec.cargar_estado()
+    if args.mensaje:
+        posts = [p for p in posts if p["id"] == args.mensaje]
+    else:
+        bot = ids_del_bot(state)
+        posts = [p for p in sorted(posts, key=lambda p: -p["id"]) if es_a_mano(p, bot)][:1]
+    if not posts:
+        print("No encuentro ese post (o no hay ninguno tuyo a mano con enlace de Amazon entre los recientes).")
+        return 1
+    post = posts[0]
+    if DEL_BOT.search(post.get("texto") or ""):
+        print(f"El post {post['id']} ya tiene el formato del canal.")
+        return 0
+    log(f"Rehago el post {post['id']}:\n{post['texto']}")
+    log(rehacer(post, CreatorsAPI.from_env(ec.TAG), Telegram(token), state, args.privado, args.seco))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

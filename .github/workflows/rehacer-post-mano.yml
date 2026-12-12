@@ -1,0 +1,52 @@
+name: Rehacer post a mano @caza_errores
+
+# 12/12/2026: rehace con la tarjeta y el copy del canal un post que subiste a mano en @caza_errores y que ya estaba
+# antes de que el vigía lo viera (los nuevos los rehace solo el vigía de canales). Sin número: el último tuyo.
+on:
+  workflow_dispatch:
+    inputs:
+      mensaje:
+        description: "Número del mensaje (vacío = el último post tuyo a mano)"
+        required: false
+        default: ""
+      modo:
+        description: "canal (edita el post) · privado (te llega cómo quedaría) · seco (solo log)"
+        required: false
+        default: canal
+        type: choice
+        options: [canal, privado, seco]
+
+permissions:
+  contents: write
+
+jobs:
+  rehacer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Rehacer
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID || secrets.AMAZON_CREATORS_CLIENT_ID }}
+          AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET || secrets.AMAZON_CREATORS_CLIENT_SECRET }}
+          PREMIUM_CHAT_ID: ${{ vars.PREMIUM_CHAT_ID }}
+        run: |
+          ARGS=()
+          [ -n "${{ inputs.mensaje }}" ] && ARGS+=(--mensaje "${{ inputs.mensaje }}")
+          [ "${{ inputs.modo }}" = "privado" ] && ARGS+=(--privado)
+          [ "${{ inputs.modo }}" = "seco" ] && ARGS+=(--seco)
+          python -u manual_canal.py "${ARGS[@]}"
+      - name: Guardar memoria
+        if: always() && inputs.modo == 'canal'
+        run: bash tools/guardar_espejo.sh "Post a mano rehecho"
