@@ -2,27 +2,27 @@
  "problemas": {
   "AZ News": {
    "desde": 1797070156.55475,
-   "avisado": 1797071205.082152,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.6 h (máximo 2 h)",
+   "avisado": 1797071551.266241,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.7 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1797071338.177349,
- "revisado": "2026-12-12T10:28:58.177349+00:00",
+ "ultima_revision": 1797071551.266241,
+ "revisado": "2026-12-12T10:32:31.266241+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48961920122"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48962932518"
   },
   {
    "nombre": "Vigía de Caza Chollos",
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48962641290"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48963138581"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48962861111"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48963353613"
   },
   {
    "nombre": "Resumen de la noche",
@@ -78,13 +78,13 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48963161649"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48963357213"
   },
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.6 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 2.7 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48949173110"
   },
   {
