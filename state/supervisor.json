@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1797070156.55475,
-   "avisado": 1797084205.550724,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 6.2 h (máximo 2 h)",
+   "avisado": 1797086024.675294,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 6.7 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1797084328.392122,
- "revisado": "2026-12-12T14:05:28.392122+00:00",
+ "ultima_revision": 1797086024.675294,
+ "revisado": "2026-12-12T14:33:44.675294+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +29,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48973981019"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48979147635"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48980505636"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48983340483"
   },
   {
    "nombre": "Resumen de la noche",
@@ -78,13 +78,13 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48980510326"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48986063800"
   },
   {
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 6.2 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 6.7 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48949173110"
   },
   {
