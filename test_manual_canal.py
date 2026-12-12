@@ -133,6 +133,24 @@ class Rehacer(unittest.TestCase):
         self.assertIn(("deleteMessage", {"chat_id": ec.PREMIUM, "message_id": 901}), tg.calls)
         self.assertEqual(manual["posts"][-1]["message_id"], 999)
 
+    def test_post_con_foto_se_sustituye(self):
+        global PAGE
+        antes = PAGE
+        PAGE = PAGE.replace('<div class="tgme_widget_message_text js-message_text" dir="auto">⚡️',
+                            '<a class="tgme_widget_message_photo_wrap" style="background-image:url(\'https://cdn/f.jpg\')"></a>'
+                            '<div class="tgme_widget_message_text js-message_text" dir="auto">⚡️')
+        try:
+            tg = FakeTG()
+            _, manual = self._run(tg)
+        finally:
+            PAGE = antes
+        metodos = [m for m, _ in tg.calls]
+        self.assertNotIn("editMessageText", metodos)
+        envio = next(p for m, p in tg.calls if m == "sendMessage")
+        self.assertEqual(envio["link_preview_options"]["url"], "https://raw.githubusercontent.com/r/imagenes/c.jpg")
+        self.assertIn(("deleteMessage", {"chat_id": ec.PREMIUM, "message_id": 901}), tg.calls)
+        self.assertEqual(manual["posts"][-1]["message_id"], 999)
+
     def test_privado_no_toca_el_canal(self):
         tg = FakeTG()
         self._run(tg, privado=True)

@@ -127,7 +127,7 @@ def resolver(url: str) -> str:
     return final
 
 
-def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str:
+def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool, tweet: bool = True) -> str:
     """Rehace un post a mano de @caza_errores. Devuelve qué ha pasado (para el log)."""
     import espejo_canales as ec
     import premium_manual
@@ -212,18 +212,19 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str
     chat = ec.PREMIUM
     markup = botones_premium.teclado(link, post["id"])
     message_id, vista = post["id"], ""
-    try:
-        if post.get("foto"):  # su post era una foto: se cambia por la tarjeta
-            premium_manual.edit_media(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), chat, message_id, card,
-                                      caption, markup)
-        else:
+    como = ""
+    if not post.get("foto"):  # post de texto: se edita el mismo mensaje con la imagen incrustada
+        try:
             vista = imagen_publica.subir(card, f"{asin}-mano-{int(time.time())}", log) or ""
             if not vista:
                 raise RuntimeError("no he podido subir la imagen")
             imagen_publica.editar(tg, chat, message_id, caption, vista, markup)
-        como = "editado"
-    except Exception as exc:  # sin permiso para editar: publica el bueno y quita el suyo
-        log(f"  No puedo editar {origen} ({exc}); publico el bueno y borro el tuyo")
+            como = "editado"
+        except Exception as exc:
+            log(f"  No puedo editar {origen} ({exc}); publico el bueno y borro el tuyo")
+    else:  # 12/12/2026: un post con foto no se puede pasar a texto con la imagen incrustada (límite de Telegram)
+        log(f"  {origen} es una foto: publico el bueno con la imagen incrustada y borro el tuyo")
+    if not como:
         msg = imagen_publica.enviar(tg, chat, card, caption, botones_premium.teclado(link), asin) \
             or tg.send_photo(chat, card, caption, {"reply_markup": botones_premium.teclado(link)})
         message_id, vista = msg["message_id"], msg.get("vista_previa") or ""
@@ -232,8 +233,8 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str
             como = "sustituido"
         except Exception as exc2:
             como = "publicado aparte"
-            ec.avisar(tg, f"⚠️ No he podido editar ni borrar tu post {origen} ({exc2}). He publicado el bueno "
-                          "aparte: borra tú el tuyo. Dale al bot permiso de «Editar mensajes de otros» en el canal.")
+            ec.avisar(tg, f"⚠️ No he podido borrar tu post {origen} ({exc2}). He publicado el bueno aparte: "
+                          "bórralo tú.")
 
     propios = state.setdefault("propios", {})
     propios.setdefault("hechos", []).append(message_id)
@@ -246,6 +247,8 @@ def rehacer(post: dict, api, tg, state: dict, privado_: bool, seco: bool) -> str
                             "a_mano": origen, "vista_previa": vista})
     premium_manual.save_state(manual)
     ec.subir_memoria(f"Post a mano {asin} rehecho en el premium")
+    if not tweet:
+        return f"{como} → mensaje {message_id} ({ec.eur(float(live['price']))})"
     import aviso_x, secciones  # el tweet de X, como el resto de posts del canal
     aviso_x.avisar(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), nombre, float(live["price"]),
                    live.get("reference"), raw or link, ref_label,
@@ -335,7 +338,8 @@ def main() -> int:
         print(f"El post {post['id']} ya tiene el formato del canal.")
         return 0
     log(f"Rehago el post {post['id']}:\n{post['texto']}")
-    log(rehacer(post, CreatorsAPI.from_env(ec.TAG), Telegram(token), state, args.privado, args.seco))
+    log(rehacer(post, CreatorsAPI.from_env(ec.TAG), Telegram(token), state, args.privado, args.seco,
+                tweet=not args.forzar))  # al forzar (ya rehecho antes) no se repite el tweet
     return 0
 
 
