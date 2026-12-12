@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1797053485.685656,
- "revisado": "2026-12-12T05:31:25.685656+00:00",
+ "ultima_revision": 1797054863.419465,
+ "revisado": "2026-12-12T05:54:23.419465+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -85,7 +85,7 @@
    "repo": "azp-bot",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/48849665332"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/azp-bot/actions/runs/48903661948"
   }
  ]
 }
