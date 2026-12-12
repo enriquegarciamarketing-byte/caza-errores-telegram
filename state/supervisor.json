@@ -2,13 +2,13 @@
  "problemas": {
   "AZ News": {
    "desde": 1797070156.55475,
-   "avisado": 1797076964.001899,
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.2 h (máximo 2 h)",
+   "avisado": 1797078764.393718,
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.7 h (máximo 2 h)",
    "estado": "aviso"
   }
  },
- "ultima_revision": 1797077093.984269,
- "revisado": "2026-12-12T12:04:53.984269+00:00",
+ "ultima_revision": 1797078764.393718,
+ "revisado": "2026-12-12T12:32:44.393718+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -29,7 +29,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48964015830"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48968952498"
   },
   {
    "nombre": "Agotados de Caza Errores",
@@ -43,7 +43,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48970680734"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48972058277"
   },
   {
    "nombre": "Resumen de la noche",
@@ -84,7 +84,7 @@
    "nombre": "AZ News",
    "repo": "az-alertas-bot",
    "estado": "aviso",
-   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.2 h (máximo 2 h)",
+   "detalle": "Lleva demasiado sin trabajar: última vez bien hace 4.7 h (máximo 2 h)",
    "enlace": "https://github.com/enriquegarciamarketing-byte/az-alertas-bot/actions/runs/48949173110"
   },
   {
