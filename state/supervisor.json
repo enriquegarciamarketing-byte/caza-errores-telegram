@@ -1,7 +1,7 @@
 {
  "problemas": {},
- "ultima_revision": 1797039975.265525,
- "revisado": "2026-12-12T01:46:15.265525+00:00",
+ "ultima_revision": 1797040402.158621,
+ "revisado": "2026-12-12T01:53:22.158621+00:00",
  "sistemas": [
   {
    "nombre": "Vigía de Caza Errores",
@@ -15,7 +15,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48801114705"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48865056889"
   },
   {
    "nombre": "Canal normal de Caza Chollos",
@@ -57,7 +57,7 @@
    "repo": "caza-errores-telegram",
    "estado": "ok",
    "detalle": "Funciona con normalidad",
-   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48694000097"
+   "enlace": "https://github.com/enriquegarciamarketing-byte/caza-errores-telegram/actions/runs/48915398698"
   },
   {
    "nombre": "Resumen de la semana",
