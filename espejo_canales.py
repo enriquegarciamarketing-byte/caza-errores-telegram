@@ -19,6 +19,9 @@ Cómo funciona
 - Si algo falla (sin ASIN, sin precio, agotado), no publica y avisa a Enrique en su privado con el enlace.
 - La primera vez que ve un canal solo apunta por dónde va: no republica lo antiguo.
 
+12/12/2026: en cada vuelta mira también tu canal @caza_errores y los posts que subas a mano con un enlace de
+Amazon los rehace en el mismo mensaje con la tarjeta y el copy del canal (manual_canal.py).
+
 Uso:  python espejo_canales.py --minutos 345 [--privado] [--seco]
   --privado  manda los posts a tu chat (prueba) en vez de al canal
   --seco     solo lee los canales y dice qué publicaría
@@ -645,6 +648,8 @@ def al_premium(post: dict, tipo: str, api, tg, state: dict, privado_: bool, seco
 
 
 def vuelta(api, tg, state: dict, privado_: bool, seco: bool, lector: "LectorCuenta | None" = None) -> None:
+    import manual_canal  # 12/12/2026: tus posts a mano en @caza_errores se rehacen con el formato del canal
+    manual_canal.vuelta(api, tg, state, privado_, seco)
     cola_free(api, tg, state, privado_, seco)
     for canal, tipo in CANALES.items():
         try:
